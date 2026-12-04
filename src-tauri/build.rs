@@ -14,18 +14,22 @@ mod vosk {
     use std::path::{Path, PathBuf};
 
     const VERSION: &str = "0.3.45";
+    /// The last release with a macOS build (universal: Apple silicon and
+    /// Intel); its C API is the one the app uses on the other systems
+    const MACOS_VERSION: &str = "0.3.42";
 
     /// Bundled so the app understands English out of the box
     const BUNDLED_MODEL: &str = "vosk-model-small-en-us-0.15";
 
     /// The release folder for the target system, the file the linker needs
     /// from it and the libraries the app loads at run time
-    fn release() -> (&'static str, &'static str, &'static [&'static str]) {
+    fn release() -> (&'static str, &'static str, &'static str, &'static [&'static str]) {
         let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap();
         let arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
         match (os.as_str(), arch.as_str()) {
             ("windows", "x86_64") => (
                 "win64",
+                VERSION,
                 "libvosk.lib",
                 &[
                     "libvosk.dll",
@@ -34,20 +38,21 @@ mod vosk {
                     "libwinpthread-1.dll",
                 ],
             ),
-            ("linux", "x86_64") => ("linux-x86_64", "libvosk.so", &["libvosk.so"]),
-            ("linux", "aarch64") => ("linux-aarch64", "libvosk.so", &["libvosk.so"]),
+            ("linux", "x86_64") => ("linux-x86_64", VERSION, "libvosk.so", &["libvosk.so"]),
+            ("linux", "aarch64") => ("linux-aarch64", VERSION, "libvosk.so", &["libvosk.so"]),
+            ("macos", _) => ("osx", MACOS_VERSION, "libvosk.dylib", &["libvosk.dylib"]),
             _ => panic!("Vosk has no build for {os} on {arch}"),
         }
     }
 
     pub fn provide() {
-        let (name, link, libs) = release();
+        let (name, version, link, libs) = release();
         let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-        let dir = manifest.join("vosk").join(format!("vosk-{name}-{VERSION}"));
+        let dir = manifest.join("vosk").join(format!("vosk-{name}-{version}"));
         if !dir.join(link).exists() {
             download(
                 &format!(
-                    "https://github.com/alphacep/vosk-api/releases/download/v{VERSION}/vosk-{name}-{VERSION}.zip"
+                    "https://github.com/alphacep/vosk-api/releases/download/v{version}/vosk-{name}-{version}.zip"
                 ),
                 &manifest.join("vosk"),
             );
@@ -56,6 +61,32 @@ mod vosk {
             // Next to the executable while developing, and in the folder the
             // .deb and the AppImage put the app's resources in once installed
             println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN:$ORIGIN/../lib/vocal-teleprompter");
+        }
+        if std::env::var("CARGO_CFG_TARGET_OS").unwrap() == "macos" {
+            // The release names the library by itself only, which macOS
+            // looks for in a few system folders; through @rpath it is found
+            // where the rpaths below say
+            let status = std::process::Command::new("install_name_tool")
+                .args(["-id", "@rpath/libvosk.dylib"])
+                .arg(dir.join(link))
+                .status()
+                .expect("run install_name_tool");
+            assert!(status.success(), "install_name_tool failed");
+            // Apple silicon loads no library whose signature no longer
+            // matches it: signed again, ad hoc
+            let status = std::process::Command::new("codesign")
+                .args(["--force", "--sign", "-"])
+                .arg(dir.join(link))
+                .status()
+                .expect("run codesign");
+            assert!(status.success(), "codesign failed");
+            // Next to the executable while developing; Tauri already adds
+            // the app bundle's Frameworks folder, where it is once installed
+            println!("cargo:rustc-link-arg=-Wl,-rpath,@executable_path");
+            // and where it was downloaded, for test binaries built elsewhere
+            if std::env::var("PROFILE").unwrap() != "release" {
+                println!("cargo:rustc-link-arg=-Wl,-rpath,{}", dir.display());
+            }
         }
         let models = manifest.join("vosk").join("models");
         if !models.join(BUNDLED_MODEL).join("am").exists() {

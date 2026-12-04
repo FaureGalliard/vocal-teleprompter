@@ -1,0 +1,9 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "bundle": {
+        "macOS": {
+            "frameworks": ["vosk/vosk-osx-0.3.42/libvosk.dylib"],
+            "minimumSystemVersion": "11.0"
+        }
+    }
+}
