@@ -22,7 +22,8 @@ ureq = "3"
 zip = { version = "4", default-features = false, features = ["deflate"] }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon"] }
+# macos-private-api: a see-through window needs it on macOS (nothing elsewhere)
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
 serde = { version = "1", features = ["derive"] }
 # preserve_order: rewriting an assistant's config keeps its keys in place
 serde_json = { version = "1", features = ["preserve_order"] }
