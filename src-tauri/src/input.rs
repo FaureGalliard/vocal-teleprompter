@@ -2,6 +2,8 @@
 //! what: Windows tells when the last input happened and whether a mouse
 //! button is down, which is enough to know the screen may be about to change
 //! (a click or a key is what moves most slides on). No input hooks, no keys.
+//! macOS tells how long ago each kind of input last happened, which says
+//! as much.
 
 use tauri::AppHandle;
 
@@ -46,6 +48,66 @@ pub fn watch(app: AppHandle) {
             buttons = down;
         }
     });
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    std::thread::spawn(move || {
+        use std::time::Duration;
+        use tauri::Emitter;
+
+        let mut last = mac::seconds_since();
+        loop {
+            std::thread::sleep(Duration::from_millis(30));
+            let now = mac::seconds_since();
+            if mac::happened(&last, &now) {
+                let _ = app.emit("user-input", ());
+            }
+            last = now;
+        }
+    });
+    #[cfg(not(any(windows, target_os = "macos")))]
     let _ = app;
+}
+
+/// Seconds since each kind of input, as the session's event source counts
+/// them: no permission needed, nothing about what was typed
+#[cfg(any(target_os = "macos", test))]
+mod mac {
+    // CGEventType: mouse buttons down and up, keys down, the wheel
+    pub const KINDS: [u32; 8] = [1, 2, 3, 4, 25, 26, 10, 22];
+
+    #[cfg(target_os = "macos")]
+    pub fn seconds_since() -> [f64; KINDS.len()] {
+        #[link(name = "CoreGraphics", kind = "framework")]
+        extern "C" {
+            fn CGEventSourceSecondsSinceLastEventType(state: i32, kind: u32) -> f64;
+        }
+        // kCGEventSourceStateCombinedSessionState
+        const SESSION: i32 = 0;
+        KINDS.map(|kind| unsafe { CGEventSourceSecondsSinceLastEventType(SESSION, kind) })
+    }
+
+    /// Some kind of input happened between two readings: its count went
+    /// back toward zero instead of growing
+    pub fn happened(before: &[f64], now: &[f64]) -> bool {
+        before.iter().zip(now).any(|(b, n)| n < b)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::mac::happened;
+
+    #[test]
+    fn time_growing_is_no_input() {
+        assert!(!happened(&[5.0, 9.0], &[5.03, 9.03]));
+    }
+
+    #[test]
+    fn a_count_going_back_is_input() {
+        assert!(happened(&[5.0, 9.0], &[5.03, 0.01]));
+    }
+
+    #[test]
+    fn a_reading_unchanged_is_no_input() {
+        assert!(!happened(&[5.0, 9.0], &[5.0, 9.0]));
+    }
 }
