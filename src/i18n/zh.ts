@@ -223,6 +223,14 @@ export const zh: Messages = {
     textFiles: '文本',
     microphone: (id: string) => `麦克风 ${id}`,
 
+    errorNotice: {
+        title: '无法开始收听',
+        general:
+            '请检查麦克风是否已连接、是否被其他应用占用，然后再次按开始。也可以在麦克风菜单中选择其他麦克风。',
+        details: '详情',
+        close: '关闭',
+    },
+
     errors: {
         unsupported: '语音识别不可用',
         microphone: '无法访问麦克风',

@@ -253,7 +253,7 @@ function App() {
                             clickThrough={settings.clickThrough}
                             heard={isSpeechActive && !isPaused ? heardText : ''}
                             listening={isRecognizing && !isPaused}
-                            error={error ? (t.errors[error] ?? error) : null}
+                            error={error}
                             countdown={countdown}
                             classicMinutes={classicMode ? minutes : null}
                             onSpeed={changeSpeed}

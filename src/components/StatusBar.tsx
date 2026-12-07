@@ -12,7 +12,8 @@ import {
 import { useT } from '../i18n'
 import { formatDuration, type PaceStatus } from '../hooks/usePace'
 import { useMicLevel } from '../hooks/useMicLevel'
-import { barsLit } from '../lib/levelBars'
+import ErrorNotice from './ErrorNotice'
+import LevelMeter from './LevelMeter'
 import { CLASSIC_MINUTES } from '../lib/classic'
 
 interface StatusBarProps {
@@ -87,6 +88,12 @@ export default function StatusBar({
 
     return (
         <>
+            {error && (
+                <ErrorNotice
+                    error={error}
+                    bottom={bottom + 30}
+                />
+            )}
             {progress > 0 && (
                 // How much of the script is behind, along the bottom edge
                 <div
@@ -177,12 +184,6 @@ export default function StatusBar({
                     )}
                 </div>
 
-                {error && (
-                    <div className={`${pill} px-2.5 text-red-300 min-w-0 max-w-[40%]`}>
-                        <span className="truncate">{error}</span>
-                    </div>
-                )}
-
                 {(heard || listening) && !error && (
                     <div
                         className={`${pill} px-2.5 gap-1.5 min-w-0 max-w-[40%]`}
@@ -261,32 +262,5 @@ export default function StatusBar({
                 )}
             </div>
         </>
-    )
-}
-
-// How loud the microphone hears the speaker: five bars that light up from
-// the left, so a silent or too-quiet microphone shows at a glance
-function LevelMeter({ level }: { level: number }) {
-    const t = useT()
-    const lit = barsLit(level, 5)
-    return (
-        <span
-            className="flex flex-shrink-0 items-end gap-[2px] h-3"
-            role="meter"
-            aria-label={t.mic.level}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(level * 100)}>
-            {[0, 1, 2, 3, 4].map((i) => (
-                <span
-                    key={i}
-                    className="w-[3px] rounded-full transition-colors duration-75"
-                    style={{
-                        height: `${40 + i * 15}%`,
-                        backgroundColor: i < lit ? '#4ade80' : 'rgb(255 255 255 / 0.2)',
-                    }}
-                />
-            ))}
-        </span>
     )
 }

@@ -230,6 +230,14 @@ export const en = {
     textFiles: 'Text',
     microphone: (id: string) => `Microphone ${id}`,
 
+    errorNotice: {
+        title: "Couldn't start listening",
+        general:
+            'Check that the microphone is plugged in and no other app is using it, then press Start again. You can pick another one in the microphone menu.',
+        details: 'Details',
+        close: 'Close',
+    },
+
     errors: {
         unsupported: 'Speech recognition is not available',
         microphone: 'Could not access the microphone',

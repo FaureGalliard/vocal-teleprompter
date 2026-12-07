@@ -233,6 +233,14 @@ export const de: Messages = {
     textFiles: 'Text',
     microphone: (id: string) => `Mikrofon ${id}`,
 
+    errorNotice: {
+        title: 'Zuhören konnte nicht starten',
+        general:
+            'Prüfen Sie, ob das Mikrofon angeschlossen ist und keine andere App es nutzt, und drücken Sie dann erneut Start. Im Mikrofonmenü können Sie ein anderes wählen.',
+        details: 'Details',
+        close: 'Schließen',
+    },
+
     errors: {
         unsupported: 'Spracherkennung ist nicht verfügbar',
         microphone: 'Kein Zugriff auf das Mikrofon',

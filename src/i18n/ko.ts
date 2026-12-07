@@ -230,6 +230,14 @@ export const ko: Messages = {
     textFiles: '텍스트',
     microphone: (id: string) => `마이크 ${id}`,
 
+    errorNotice: {
+        title: '듣기를 시작할 수 없습니다',
+        general:
+            '마이크가 연결되어 있고 다른 앱이 사용 중이지 않은지 확인한 뒤 다시 시작을 누르세요. 마이크 메뉴에서 다른 마이크를 고를 수도 있습니다.',
+        details: '자세히',
+        close: '닫기',
+    },
+
     errors: {
         unsupported: '음성 인식을 사용할 수 없습니다',
         microphone: '마이크에 접근할 수 없습니다',

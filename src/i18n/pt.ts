@@ -231,6 +231,14 @@ export const pt: Messages = {
     textFiles: 'Texto',
     microphone: (id: string) => `Microfone ${id}`,
 
+    errorNotice: {
+        title: 'Não foi possível começar a ouvir',
+        general:
+            'Verifique se o microfone está conectado e se nenhum outro app o está usando, e pressione Iniciar de novo. Você pode escolher outro no menu do microfone.',
+        details: 'Detalhes',
+        close: 'Fechar',
+    },
+
     errors: {
         unsupported: 'Reconhecimento de voz indisponível',
         microphone: 'Não foi possível acessar o microfone',

@@ -230,6 +230,14 @@ export const ja: Messages = {
     textFiles: 'テキスト',
     microphone: (id: string) => `マイク ${id}`,
 
+    errorNotice: {
+        title: '聞き取りを開始できませんでした',
+        general:
+            'マイクが接続されていて、ほかのアプリが使っていないか確認してから、もう一度スタートを押してください。マイクメニューで別のマイクも選べます。',
+        details: '詳細',
+        close: '閉じる',
+    },
+
     errors: {
         unsupported: '音声認識を利用できません',
         microphone: 'マイクにアクセスできません',
