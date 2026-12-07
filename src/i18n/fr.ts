@@ -77,6 +77,8 @@ export const fr: Messages = {
         canvas: 'Cliquez sur un mot pour reprendre la lecture à partir de lui. Cliquez-le à nouveau, ou cliquez entre deux mots, pour modifier le texte à cet endroit.',
         menuTitle: "Barre d'outils",
         menu: 'Ouvrez ou fermez la barre ici. Maintenez le bouton pour déplacer la fenêtre.',
+        modeTitle: 'Voix ou défilement continu',
+        mode: 'Le texte suit votre voix pendant la lecture. Cliquez ici pour le mode classique : il défile tout seul, sur la durée choisie, sans micro.',
     },
 
     cards: {

@@ -75,6 +75,8 @@ export const en = {
         canvas: 'Click a word to continue reading from it. Click it again, or click between words, to edit the script right there.',
         menuTitle: 'Toolbar',
         menu: 'Open or close the toolbar here. Hold the button to drag the window.',
+        modeTitle: 'Voice or steady scroll',
+        mode: 'The text follows your voice as you read. Click here for classic mode instead: it scrolls on its own, taking as long as you set, with no microphone.',
     },
 
     cards: {

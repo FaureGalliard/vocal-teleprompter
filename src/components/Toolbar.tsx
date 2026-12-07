@@ -123,6 +123,7 @@ function ToolbarBar({
             {divider}
 
             <BarButton
+                tour="mode"
                 // Says how the text moves now; a click switches
                 label={classic ? t.classic.modeClassic : t.classic.modeVoice}
                 onClick={() => settings.setReadingMode(classic ? 'voice' : 'classic')}

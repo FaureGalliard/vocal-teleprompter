@@ -14,7 +14,7 @@ export function useTour(t: Messages, settings: Settings, prepare: () => void) {
         setActive(true)
         setTimeout(
             () =>
-                startTour(t, () => {
+                startTour(t, settings.readingMode === 'classic', () => {
                     setActive(false)
                     settings.setTourSeen(true)
                 }),

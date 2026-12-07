@@ -77,6 +77,8 @@ export const it: Messages = {
         canvas: 'Fai clic su una parola per riprendere a leggere da lì. Fai di nuovo clic su di essa, o tra due parole, per modificare il copione proprio lì.',
         menuTitle: 'Barra degli strumenti',
         menu: 'Apri o chiudi la barra da qui. Tieni premuto il pulsante per spostare la finestra.',
+        modeTitle: 'Voce o scorrimento costante',
+        mode: 'Il testo segue la tua voce mentre leggi. Clicca qui per la modalità classica: scorre da solo, nel tempo scelto, senza microfono.',
     },
 
     cards: {

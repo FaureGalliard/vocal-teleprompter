@@ -77,6 +77,8 @@ export const de: Messages = {
         canvas: 'Klicke auf ein Wort, um ab dort weiterzulesen. Klicke es erneut an, oder klicke zwischen zwei Wörter, um das Skript genau dort zu bearbeiten.',
         menuTitle: 'Werkzeugleiste',
         menu: 'Öffne oder schließe die Leiste hier. Halte die Taste gedrückt, um das Fenster zu verschieben.',
+        modeTitle: 'Stimme oder gleichmäßiger Lauf',
+        mode: 'Der Text folgt Ihrer Stimme beim Lesen. Klicken Sie hier für den klassischen Modus: Er läuft von selbst, in der gewählten Zeit, ohne Mikrofon.',
     },
 
     cards: {

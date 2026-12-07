@@ -77,6 +77,8 @@ export const es: Messages = {
         canvas: 'Haz click en una palabra para seguir leyendo desde ella. Vuelve a hacer click en ella, o haz click entre palabras, para editar el guion justo ahí.',
         menuTitle: 'Barra de herramientas',
         menu: 'Abre o cierra la barra aquí. Mantén pulsado el botón para mover la ventana.',
+        modeTitle: 'Voz o desplazamiento continuo',
+        mode: 'El texto sigue tu voz mientras lees. Haz clic aquí para el modo clásico: se desplaza solo, en el tiempo que elijas, sin micrófono.',
     },
 
     cards: {

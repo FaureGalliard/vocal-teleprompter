@@ -77,6 +77,8 @@ export const pt: Messages = {
         canvas: 'Clique em uma palavra para continuar lendo a partir dela. Clique nela de novo, ou entre as palavras, para editar o roteiro ali mesmo.',
         menuTitle: 'Barra de ferramentas',
         menu: 'Abra ou feche a barra aqui. Segure o botão para mover a janela.',
+        modeTitle: 'Voz ou rolagem contínua',
+        mode: 'O texto segue sua voz enquanto você lê. Clique aqui para o modo clássico: ele rola sozinho, no tempo escolhido, sem microfone.',
     },
 
     cards: {
