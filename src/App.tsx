@@ -252,6 +252,7 @@ function App() {
                             {...pace}
                             clickThrough={settings.clickThrough}
                             heard={isSpeechActive && !isPaused ? heardText : ''}
+                            listening={isRecognizing && !isPaused}
                             error={error ? (t.errors[error] ?? error) : null}
                             countdown={countdown}
                             classicMinutes={classicMode ? minutes : null}
