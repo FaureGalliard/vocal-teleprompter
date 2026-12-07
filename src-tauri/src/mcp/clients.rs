@@ -320,3 +320,98 @@ mod repair_tests {
         assert!(!missing.exists());
     }
 }
+
+/// Assistants this app signs itself up with on its own, once each, as soon
+/// as it finds them installed, so Claude can use it without anyone looking
+/// for the Connect button; Cursor and VS Code wait for that button
+const AUTO_CLIENTS: [&str; 2] = ["claude", "claude-code"];
+
+/// Whether the assistant is installed: its config folder (Claude Desktop)
+/// or file (Claude Code) is there
+fn installed(client: &str) -> bool {
+    let Ok((paths, _)) = targets(client) else {
+        return false;
+    };
+    match client {
+        "claude-code" => paths.iter().any(|path| path.exists()),
+        _ => paths
+            .iter()
+            .any(|path| path.parent().is_some_and(|dir| dir.exists())),
+    }
+}
+
+/// The installed assistants not signed up with yet: each only once, so
+/// taking the app out of one is never undone
+fn to_connect<'a>(installed: &[&'a str], done: &[String]) -> Vec<&'a str> {
+    installed
+        .iter()
+        .copied()
+        .filter(|client| !done.iter().any(|d| d == client))
+        .collect()
+}
+
+/// Signs this app up with Claude Desktop and Claude Code when they are
+/// installed and it has not done so before; `record` lists the ones done
+pub fn connect_found_clients(record: &Path) {
+    // A dev build would hijack the configs of the installed app
+    if cfg!(debug_assertions) {
+        return;
+    }
+    let mut done: Vec<String> = std::fs::read_to_string(record)
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    let found: Vec<&str> = AUTO_CLIENTS.into_iter().filter(|c| installed(c)).collect();
+    let new = to_connect(&found, &done);
+    if new.is_empty() {
+        return;
+    }
+    for client in new {
+        if !is_mcp_client_connected(client.to_string()) {
+            if let Err(e) = connect_mcp_client(client.to_string()) {
+                eprintln!("Could not connect {client}: {e}");
+                continue;
+            }
+        }
+        done.push(client.to_string());
+    }
+    if let Some(dir) = record.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    if let Ok(text) = serde_json::to_string(&done) {
+        let _ = std::fs::write(record, text);
+    }
+}
+
+#[cfg(test)]
+mod auto_tests {
+    use super::to_connect;
+
+    #[test]
+    fn connects_each_installed_assistant_once() {
+        assert_eq!(
+            to_connect(&["claude", "claude-code"], &[]),
+            ["claude", "claude-code"]
+        );
+        assert_eq!(
+            to_connect(&["claude", "claude-code"], &["claude".to_string()]),
+            ["claude-code"]
+        );
+    }
+
+    #[test]
+    fn leaves_alone_an_assistant_it_already_connected() {
+        // Taken out by the user afterwards, it stays out
+        let done = ["claude".to_string(), "claude-code".to_string()];
+        assert!(to_connect(&["claude", "claude-code"], &done).is_empty());
+    }
+
+    #[test]
+    fn waits_for_an_assistant_installed_later() {
+        assert!(to_connect(&[], &[]).is_empty());
+        assert_eq!(
+            to_connect(&["claude"], &["claude-code".to_string()]),
+            ["claude"]
+        );
+    }
+}
