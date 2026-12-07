@@ -16,7 +16,7 @@ export default function UpdatesSection({
 }) {
     const t = useT()
     return (
-        <div className="border-t border-white/10">
+        <div>
             <Row
                 icon={<RefreshCw size={14} />}
                 label={t.updates.autoCheck}

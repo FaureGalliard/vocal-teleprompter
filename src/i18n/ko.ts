@@ -52,6 +52,9 @@ export const ko: Messages = {
         sectionReading: '읽기',
         sectionWindow: '창',
         sectionGeneral: '일반',
+        sectionShortcuts: '단축키',
+        sectionAssistants: 'AI 어시스턴트',
+        sectionUpdates: '업데이트',
     },
 
     tour: {

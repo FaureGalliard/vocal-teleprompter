@@ -50,6 +50,9 @@ export const en = {
         sectionReading: 'Reading',
         sectionWindow: 'Window',
         sectionGeneral: 'General',
+        sectionShortcuts: 'Shortcuts',
+        sectionAssistants: 'AI assistants',
+        sectionUpdates: 'Updates',
     },
 
     tour: {

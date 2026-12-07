@@ -52,6 +52,9 @@ export const ja: Messages = {
         sectionReading: '読み上げ',
         sectionWindow: 'ウィンドウ',
         sectionGeneral: '一般',
+        sectionShortcuts: 'ショートカット',
+        sectionAssistants: 'AIアシスタント',
+        sectionUpdates: 'アップデート',
     },
 
     tour: {

@@ -69,7 +69,7 @@ export default function ShortcutsSection({
     )
 
     return (
-        <div className="border-t border-white/10 mt-1 px-4 py-2.5">
+        <div className="px-4 py-2.5">
             <div className="flex items-center gap-2 mb-1.5">
                 <Keyboard
                     size={12}

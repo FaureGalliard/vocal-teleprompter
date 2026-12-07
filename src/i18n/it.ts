@@ -52,6 +52,9 @@ export const it: Messages = {
         sectionReading: 'Lettura',
         sectionWindow: 'Finestra',
         sectionGeneral: 'Generale',
+        sectionShortcuts: 'Scorciatoie',
+        sectionAssistants: 'Assistenti IA',
+        sectionUpdates: 'Aggiornamenti',
     },
 
     tour: {

@@ -27,7 +27,7 @@ level meter to test it.
 - Appearance (palette icon): text size, background color and opacity, text \
 color, automatic contrast, and typography (font, weight, line spacing, text \
 width, alignment).
-- Settings (gear) holds the rest.
+- Settings (gear) opens a settings window that holds the rest, in pages: \nGeneral (interface language, tutorial, reset), Reading, Window, Shortcuts, \nAI assistants and Updates.
 - Script menu (document icon): New script, Edit script (write in place; \
 the same button, now a check mark, or Esc finishes), Paste from clipboard, \
 Import a .txt file, Clear script, the saved scripts (My scripts, latest \

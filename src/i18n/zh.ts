@@ -51,6 +51,9 @@ export const zh: Messages = {
         sectionReading: '朗读',
         sectionWindow: '窗口',
         sectionGeneral: '通用',
+        sectionShortcuts: '快捷键',
+        sectionAssistants: 'AI 助手',
+        sectionUpdates: '更新',
     },
 
     tour: {

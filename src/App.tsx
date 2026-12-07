@@ -1,11 +1,11 @@
 import { useState, useRef, useLayoutEffect, useEffect } from 'react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import TitleBar, { TITLE_BAR_HEIGHT } from './components/TitleBar'
+import TitleBar from './components/TitleBar'
 import Toolbar from './components/Toolbar'
 import ToolbarToggle from './components/ToolbarToggle'
 import { OpenTowardsContext } from './components/Popover'
 import AppearancePanel from './components/AppearancePanel'
-import SettingsPanel from './components/SettingsPanel'
+import SettingsButton from './components/SettingsButton'
 import Canvas from './components/Canvas'
 import Frame from './components/Frame'
 import ModelDownloadCard from './components/ModelDownloadCard'
@@ -26,11 +26,12 @@ import { useWindowKeys } from './hooks/useWindowKeys'
 import { useWindowBehavior } from './hooks/useWindowBehavior'
 import { useTour } from './hooks/useTour'
 import { useTextColors } from './hooks/useTextColors'
-import { clearPersistentState } from './hooks/usePersistentState'
+import { useSharedState } from './hooks/usePersistentState'
+import { useSettingsBridge } from './hooks/useSettingsBridge'
 import { LANGUAGES } from './constants/languages'
 import { useClassicMode } from './hooks/useClassicMode'
 import { useAdjusting } from './hooks/useAdjusting'
-import { I18nProvider, UI_LANGUAGES, getMessages } from './i18n'
+import { I18nProvider, getMessages } from './i18n'
 
 function App() {
     const settings = useSettings()
@@ -43,7 +44,8 @@ function App() {
     const { isAdjusting, startAdjusting } = useAdjusting()
     const [isEditing, setIsEditing] = useState(false)
     const [editCaret, setEditCaret] = useState<number | null>(null)
-    const [recordingShortcut, setRecordingShortcut] = useState(false)
+    // Set by the settings window while it records a new combination
+    const [recordingShortcut] = useSharedState('recordingShortcut', false)
     const titleBarRef = useRef<HTMLDivElement>(null)
     const updater = useUpdater(settings.autoUpdate)
     useWindowBehavior(settings, t)
@@ -157,6 +159,15 @@ function App() {
         dragBottom,
     } = useWindowExpansion(toolbarVisible, settings.clickThrough)
     useWindowPlacement(toolbarVisible || expansion !== null)
+
+    useSettingsBridge({
+        settings,
+        content,
+        loadScript: actions.load,
+        resizeFrame,
+        failedShortcuts,
+        onShowTutorial: tour.show,
+    })
     usePassThroughGaps(expansion !== null && (toolbarVisible || !KEEPS_ROOM))
     const toolbarPlacement: React.CSSProperties = expansion
         ? { left: expansion.frame.width / 2, top: expansion.frame.height + (BAR_ROOM - 40) / 2 }
@@ -292,40 +303,7 @@ function App() {
                                 onAdjustStart={startAdjusting}
                             />
                         }
-                        settingsPanel={
-                            <SettingsPanel
-                                settings={settings}
-                                updater={updater}
-                                failedShortcuts={failedShortcuts}
-                                onRecordingShortcut={setRecordingShortcut}
-                                onUiLanguageChange={(val) => {
-                                    // Swap the welcome script along with the language, unless it was edited
-                                    if (
-                                        UI_LANGUAGES.some(
-                                            (l) => l.messages.sampleScript === content,
-                                        )
-                                    )
-                                        actions.load(getMessages(val).sampleScript, false)
-                                    settings.setUiLanguage(val)
-                                }}
-                                // The window gives up (or takes back) just the title bar's
-                                // height, so the text stays where it is on screen
-                                onToggleTitleBar={() => {
-                                    const delta = titleBarVisible
-                                        ? -TITLE_BAR_HEIGHT
-                                        : TITLE_BAR_HEIGHT
-                                    resizeFrame(delta, titleBarPosition).catch((e) =>
-                                        console.error(e),
-                                    )
-                                    settings.setTitleBarVisible((v) => !v)
-                                }}
-                                onShowTutorial={tour.show}
-                                onReset={() => {
-                                    clearPersistentState()
-                                    window.location.reload()
-                                }}
-                            />
-                        }
+                        settingsButton={<SettingsButton hidden={settings.hiddenFromCapture} />}
                     />
                 </OpenTowardsContext.Provider>
             </div>

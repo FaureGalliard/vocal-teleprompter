@@ -52,6 +52,9 @@ export const pt: Messages = {
         sectionReading: 'Leitura',
         sectionWindow: 'Janela',
         sectionGeneral: 'Geral',
+        sectionShortcuts: 'Atalhos',
+        sectionAssistants: 'Assistentes de IA',
+        sectionUpdates: 'Atualizações',
     },
 
     tour: {

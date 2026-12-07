@@ -52,6 +52,9 @@ export const de: Messages = {
         sectionReading: 'Lesen',
         sectionWindow: 'Fenster',
         sectionGeneral: 'Allgemein',
+        sectionShortcuts: 'Tastenkürzel',
+        sectionAssistants: 'KI-Assistenten',
+        sectionUpdates: 'Updates',
     },
 
     tour: {

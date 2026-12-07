@@ -40,7 +40,7 @@ interface ToolbarProps {
     onShowTutorial: () => void
     // Panels built by App, which owns their state
     appearance: ReactNode
-    settingsPanel: ReactNode
+    settingsButton: ReactNode
 }
 
 const divider = <div className="h-5 w-px mx-0.5 bg-white/15" />
@@ -73,7 +73,7 @@ function ToolbarBar({
     onToggleEdit,
     onShowTutorial,
     appearance,
-    settingsPanel,
+    settingsButton,
 }: ToolbarProps) {
     const t = useT()
     const towards = useOpenTowards()
@@ -155,7 +155,7 @@ function ToolbarBar({
 
             <div data-tour="look">{appearance}</div>
 
-            {settingsPanel}
+            {settingsButton}
 
             {divider}
 

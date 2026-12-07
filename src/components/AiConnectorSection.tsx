@@ -54,7 +54,7 @@ export default function AiConnectorSection({ enabled, onToggleEnabled }: AiConne
     }
 
     return (
-        <div className="border-t border-white/10 px-4 py-2.5">
+        <div className="px-4 py-2.5">
             <div className="flex items-center gap-2 mb-1">
                 <Sparkles
                     size={12}

@@ -50,10 +50,11 @@ Back to the [README](../README.md).
 - 📚 **A library of your scripts**: the script menu lists them, latest first, to switch
   between them, start a new one or delete one. The script on screen is saved as you edit.
 - 🌐 **Interface in the same 9 languages** (English by default), tray menu included.
-- ⚙️ **Settings panel** behind the gear button, grouped into **Reading** (voice or classic
-  mode, scrolling, reading line, countdown, target duration), **Window** (hiding from screen sharing,
-  click-through, title bar) and **General** (interface language, AI connector, global
-  shortcuts, updates and a reset to defaults).
+- ⚙️ **Settings window** behind the gear button, with its pages on the left like most desktop
+  apps: **General** (interface language, tutorial, reset to defaults), **Reading** (voice or
+  classic mode, scrolling, reading line, countdown, target duration), **Window** (hiding from
+  screen sharing, click-through, title bar), **Shortcuts**, **AI assistants** and **Updates**.
+  Changes apply to the prompter at once.
 - 🎓 **Guided tour** on first launch (replay it any time from the script menu).
 - 🔄 **Automatic updates**: the app tells you when a new version is out and updates itself
   in one click.

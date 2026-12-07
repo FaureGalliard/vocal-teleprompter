@@ -138,6 +138,36 @@ fn set_input_region(
     }
 }
 
+/// Opens the settings in a window of their own, like most desktop apps, or
+/// brings it to the front when it is already open. It stays above the
+/// prompter, which is always on top, and out of screen shares like it when
+/// `hidden`. `title` is in the interface language.
+#[tauri::command]
+async fn open_settings(app: tauri::AppHandle, title: String, hidden: bool) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("settings") {
+        let _ = win.unminimize();
+        win.show().map_err(|e| e.to_string())?;
+        return win.set_focus().map_err(|e| e.to_string());
+    }
+    let win = tauri::WebviewWindowBuilder::new(
+        &app,
+        "settings",
+        tauri::WebviewUrl::App("index.html?view=settings".into()),
+    )
+    .title(title)
+    .inner_size(780.0, 560.0)
+    .min_inner_size(560.0, 400.0)
+    .center()
+    .always_on_top(true)
+    .content_protected(hidden)
+    // Dark from the first frame, before the page paints
+    .theme(Some(tauri::Theme::Dark))
+    .background_color(tauri::window::Color(28, 28, 28, 255))
+    .build()
+    .map_err(|e| e.to_string())?;
+    win.set_focus().map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 fn set_tray_labels(
     items: tauri::State<'_, TrayItems>,
@@ -182,6 +212,7 @@ pub fn run() {
         .manage(speech::SpeechEngine::default())
         .invoke_handler(tauri::generate_handler![
             set_tray_labels,
+            open_settings,
             set_hidden_from_capture,
             set_input_region,
             set_glass,
@@ -201,10 +232,14 @@ pub fn run() {
             mcp::clients::mcp_config_snippet
         ])
         .on_window_event(|window, event| {
+            // Closing the prompter quits the app, settings window included
+            if window.label() == "main" && matches!(event, tauri::WindowEvent::Destroyed) {
+                if let Some(settings) = window.app_handle().get_webview_window("settings") {
+                    let _ = settings.close();
+                }
+            }
             #[cfg(target_os = "linux")]
             gnome_shell::on_shown(window, event);
-            #[cfg(not(target_os = "linux"))]
-            let _ = (window, event);
         })
         .setup(|app| {
             // Most Linux desktops have no tray, so the window has to stay in
