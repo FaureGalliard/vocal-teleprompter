@@ -95,6 +95,7 @@ function ToolbarBar({
             className="fixed z-40 flex items-center gap-1 px-1.5 rounded-full bg-[#1a1a1a] border border-white/10 shadow-lg">
             <BarButton
                 tour="start"
+                expands
                 label={
                     isDownloadingModel
                         ? t.speechModel.waiting
