@@ -14,6 +14,7 @@ export const de: Messages = {
         clearScript: 'Skript leeren',
         newScript: 'Neues Skript',
         myScripts: 'Meine Skripte',
+        allScripts: (n: number) => `Alle anzeigen (${n})`,
         untitled: 'Skript ohne Titel',
         deleteScript: 'Dieses Skript löschen',
         start: 'STARTEN',
@@ -52,6 +53,9 @@ export const de: Messages = {
         sectionReading: 'Lesen',
         sectionWindow: 'Fenster',
         sectionGeneral: 'Allgemein',
+        sectionShortcuts: 'Tastenkürzel',
+        sectionAssistants: 'KI-Assistenten',
+        sectionUpdates: 'Updates',
     },
 
     tour: {
@@ -68,15 +72,15 @@ export const de: Messages = {
         language: 'Wähle die Sprache, in der du sprechen wirst.',
         micTitle: 'Mikrofon',
         mic: 'Wähle das Mikrofon, auf das er hört, und prüfe den Pegel.',
-        lookTitle: 'Mach es dir passend',
-        look: 'Textgröße, Farben, automatischer Kontrast und Typografie.',
         settingsTitle: 'Einstellungen',
         settings:
-            'Wie der Text scrollt, Countdown, Ausblenden bei Bildschirmfreigabe, Sprache der Oberfläche und mehr.',
+            'Textgröße, Farben und Typografie, wie der Text scrollt, alle deine Skripte, Tastenkürzel und mehr, in einem eigenen Fenster.',
         canvasTitle: 'Bearbeiten oder springen',
         canvas: 'Klicke auf ein Wort, um ab dort weiterzulesen. Klicke es erneut an, oder klicke zwischen zwei Wörter, um das Skript genau dort zu bearbeiten.',
         menuTitle: 'Werkzeugleiste',
         menu: 'Öffne oder schließe die Leiste hier. Halte die Taste gedrückt, um das Fenster zu verschieben.',
+        modeTitle: 'Stimme oder gleichmäßiger Lauf',
+        mode: 'Der Text folgt Ihrer Stimme beim Lesen. Klicken Sie hier für den klassischen Modus: Er läuft von selbst, in der gewählten Zeit, ohne Mikrofon.',
     },
 
     cards: {
@@ -155,6 +159,16 @@ export const de: Messages = {
         restart: (app: string) => `Fertig. Starte ${app} neu, um ihn zu nutzen`,
     },
 
+    library: {
+        search: 'In deinen Skripten suchen',
+        noMatches: 'Kein Skript enthält diese Wörter',
+        empty: 'Noch keine Skripte',
+        open: 'Im Teleprompter öffnen',
+        onScreen: 'Auf dem Bildschirm',
+        words: (n: number) => (n === 1 ? '1 Wort' : `${n} Wörter`),
+        confirmDelete: 'Löschen?',
+    },
+
     appearance: {
         title: 'Darstellung',
         opacity: 'Deckkraft des Hintergrunds',
@@ -179,6 +193,22 @@ export const de: Messages = {
         failedTitle: 'Das Sprachmodell wurde nicht geladen',
         retry: 'Erneut versuchen',
         waiting: 'Warte auf das Sprachmodell…',
+    },
+
+    classic: {
+        title: 'Lesemodus',
+        voice: 'Meiner Stimme folgen',
+        classic: 'Gleichmäßiger Lauf',
+        voiceHint: 'Der Text bewegt sich, während Sie ihn vorlesen',
+        classicHint: 'Der Text läuft von selbst in der gewählten Zeit, ohne Mikrofon',
+        speed: 'Dauer',
+        speedHint: 'Wie lange das ganze Skript dauert, das bestimmt das Tempo (↑ ↓ im Fenster)',
+        faster: 'Kürzer (schneller)',
+        slower: 'Länger (langsamer)',
+        modeVoice: 'Folgt Ihrer Stimme · klicken für gleichmäßigen Lauf',
+        modeClassic: 'Gleichmäßiger Lauf · klicken, um Ihrer Stimme zu folgen',
+        auto: 'auto',
+        minutesHint: 'Leer: so lange, wie das Skript bei normalem Tempo dauert',
     },
 
     scrolling: {
@@ -214,6 +244,14 @@ export const de: Messages = {
 
     textFiles: 'Text',
     microphone: (id: string) => `Mikrofon ${id}`,
+
+    errorNotice: {
+        title: 'Zuhören konnte nicht starten',
+        general:
+            'Prüfen Sie, ob das Mikrofon angeschlossen ist und keine andere App es nutzt, und drücken Sie dann erneut Start. Im Mikrofonmenü können Sie ein anderes wählen.',
+        details: 'Details',
+        close: 'Schließen',
+    },
 
     errors: {
         unsupported: 'Spracherkennung ist nicht verfügbar',

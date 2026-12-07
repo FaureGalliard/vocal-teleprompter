@@ -14,6 +14,7 @@ export const zh: Messages = {
         clearScript: '清空稿子',
         newScript: '新建稿子',
         myScripts: '我的稿子',
+        allScripts: (n: number) => `查看全部 (${n})`,
         untitled: '未命名稿子',
         deleteScript: '删除这份稿子',
         start: '开始',
@@ -51,6 +52,9 @@ export const zh: Messages = {
         sectionReading: '朗读',
         sectionWindow: '窗口',
         sectionGeneral: '通用',
+        sectionShortcuts: '快捷键',
+        sectionAssistants: 'AI 助手',
+        sectionUpdates: '更新',
     },
 
     tour: {
@@ -67,14 +71,14 @@ export const zh: Messages = {
         language: '选择你要说的语言。',
         micTitle: '麦克风',
         mic: '选择要使用的麦克风，并查看输入音量。',
-        lookTitle: '按你的喜好',
-        look: '字号、颜色、自动对比度和字体排版。',
         settingsTitle: '设置',
-        settings: '文字滚动方式、倒计时、共享屏幕时隐藏、界面语言等。',
+        settings: '字号、颜色和字体排版、文字滚动方式、你的所有稿子、快捷键等，都在单独的窗口中。',
         canvasTitle: '编辑或跳转',
         canvas: '点击一个词即可从这个词继续朗读。再点一次，或点击词与词之间，即可在那里编辑稿子。',
         menuTitle: '工具栏',
         menu: '在这里打开或关闭工具栏。按住按钮可以拖动窗口。',
+        modeTitle: '声音或匀速滚动',
+        mode: '朗读时文本跟随你的声音。点击这里切换到经典模式：无需麦克风，按设定的时长自动滚动。',
     },
 
     cards: {
@@ -147,6 +151,16 @@ export const zh: Messages = {
         restart: (app: string) => `完成。重启 ${app} 后即可使用`,
     },
 
+    library: {
+        search: '搜索你的稿子',
+        noMatches: '没有稿子包含这些词',
+        empty: '还没有稿子',
+        open: '在提词器中打开',
+        onScreen: '正在显示',
+        words: (n: number) => `${n} 个词`,
+        confirmDelete: '删除？',
+    },
+
     appearance: {
         title: '外观',
         opacity: '背景不透明度',
@@ -170,6 +184,22 @@ export const zh: Messages = {
         failedTitle: '语音模型下载失败',
         retry: '重试',
         waiting: '正在等待语音模型…',
+    },
+
+    classic: {
+        title: '阅读模式',
+        voice: '跟随我的声音',
+        classic: '匀速滚动',
+        voiceHint: '朗读时文本随之前进',
+        classicHint: '文本按设定的时长自动滚动，无需麦克风',
+        speed: '时长',
+        speedHint: '整篇稿子的时长决定滚动速度（在窗口中按 ↑ ↓）',
+        faster: '更短（更快）',
+        slower: '更长（更慢）',
+        modeVoice: '跟随你的声音 · 点击切换为匀速滚动',
+        modeClassic: '匀速滚动 · 点击切换为跟随声音',
+        auto: '自动',
+        minutesHint: '留空：按正常语速读完所需的时间',
     },
 
     scrolling: {
@@ -204,6 +234,14 @@ export const zh: Messages = {
 
     textFiles: '文本',
     microphone: (id: string) => `麦克风 ${id}`,
+
+    errorNotice: {
+        title: '无法开始收听',
+        general:
+            '请检查麦克风是否已连接、是否被其他应用占用，然后再次按开始。也可以在麦克风菜单中选择其他麦克风。',
+        details: '详情',
+        close: '关闭',
+    },
 
     errors: {
         unsupported: '语音识别不可用',

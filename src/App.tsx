@@ -1,11 +1,10 @@
 import { useState, useRef, useLayoutEffect, useEffect } from 'react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import TitleBar, { TITLE_BAR_HEIGHT } from './components/TitleBar'
+import TitleBar from './components/TitleBar'
 import Toolbar from './components/Toolbar'
 import ToolbarToggle from './components/ToolbarToggle'
 import { OpenTowardsContext } from './components/Popover'
-import AppearancePanel from './components/AppearancePanel'
-import SettingsPanel from './components/SettingsPanel'
+import SettingsButton from './components/SettingsButton'
 import Canvas from './components/Canvas'
 import Frame from './components/Frame'
 import ModelDownloadCard from './components/ModelDownloadCard'
@@ -26,9 +25,12 @@ import { useWindowKeys } from './hooks/useWindowKeys'
 import { useWindowBehavior } from './hooks/useWindowBehavior'
 import { useTour } from './hooks/useTour'
 import { useTextColors } from './hooks/useTextColors'
-import { clearPersistentState } from './hooks/usePersistentState'
+import { useSharedState } from './hooks/usePersistentState'
+import { useSettingsBridge } from './hooks/useSettingsBridge'
+import { openSettings } from './lib/openSettings'
 import { LANGUAGES } from './constants/languages'
-import { I18nProvider, UI_LANGUAGES, getMessages } from './i18n'
+import { useClassicMode } from './hooks/useClassicMode'
+import { I18nProvider, getMessages } from './i18n'
 
 function App() {
     const settings = useSettings()
@@ -38,10 +40,10 @@ function App() {
     const { content, currentWordIndex, currentCard } = script
     const [toolbarVisible, setToolbarVisible] = useState(false)
     const [titleBarHeight, setTitleBarHeight] = useState(0)
-    const [isAdjusting, setIsAdjusting] = useState(false)
     const [isEditing, setIsEditing] = useState(false)
     const [editCaret, setEditCaret] = useState<number | null>(null)
-    const [recordingShortcut, setRecordingShortcut] = useState(false)
+    // Set by the settings window while it records a new combination
+    const [recordingShortcut] = useSharedState('recordingShortcut', false)
     const titleBarRef = useRef<HTMLDivElement>(null)
     const updater = useUpdater(settings.autoUpdate)
     useWindowBehavior(settings, t)
@@ -50,6 +52,8 @@ function App() {
     const { session, pace, activeMic, model: speechModel } = speech
     const { isSpeechActive, isPaused, countdown } = session
     const { listening: isRecognizing, error, heard: heardText } = speech.recognition
+
+    const { classicMode, classic, minutes, changeSpeed } = useClassicMode(settings, session, script)
 
     // Listening and editing exclude each other: the script must hold still
     const editAt = (caret: number | null) => {
@@ -114,6 +118,7 @@ function App() {
         onMove: (words) => script.jumpTo(currentWordIndex + words),
         onPage: script.page,
         onTextSize: (change) => settings.setFontSize((v) => Math.max(6, Math.min(200, v + change))),
+        onSpeed: classicMode ? changeSpeed : undefined,
     })
 
     useLayoutEffect(() => {
@@ -131,17 +136,6 @@ function App() {
             session.stopListening()
             script.reset()
         } else session.startListening()
-    }
-
-    const handleAdjustStart = () => {
-        setIsAdjusting(true)
-        const onUp = () => {
-            setIsAdjusting(false)
-            window.removeEventListener('mouseup', onUp)
-            window.removeEventListener('touchend', onUp)
-        }
-        window.addEventListener('mouseup', onUp)
-        window.addEventListener('touchend', onUp)
     }
 
     const colors = useTextColors(settings, isEditing)
@@ -163,6 +157,20 @@ function App() {
         dragBottom,
     } = useWindowExpansion(toolbarVisible, settings.clickThrough)
     useWindowPlacement(toolbarVisible || expansion !== null)
+
+    useSettingsBridge({
+        settings,
+        content,
+        loadScript: actions.load,
+        resizeFrame,
+        failedShortcuts,
+        onShowTutorial: tour.show,
+        library: {
+            open: actions.openScript,
+            remove: actions.library.remove,
+            create: actions.newScript,
+        },
+    })
     usePassThroughGaps(expansion !== null && (toolbarVisible || !KEEPS_ROOM))
     const toolbarPlacement: React.CSSProperties = expansion
         ? { left: expansion.frame.width / 2, top: expansion.frame.height + (BAR_ROOM - 40) / 2 }
@@ -219,6 +227,7 @@ function App() {
                         seen={colors.seen}
                         readingLine={settings.readingLine}
                         scrolling={settings.scrolling}
+                        classic={classic}
                         typography={settings.typography}
                         titleBarHeight={titleBarRoom}
                         bottomInset={bottomInset}
@@ -253,12 +262,15 @@ function App() {
                             onPreviousCard={() => script.goToCard(currentCard - 1)}
                             onNextCard={() => script.goToCard(currentCard + 1)}
                             sessionActive={isSpeechActive}
-                            targetMinutes={settings.targetMinutes}
+                            targetMinutes={classicMode ? 0 : settings.targetMinutes}
                             {...pace}
                             clickThrough={settings.clickThrough}
                             heard={isSpeechActive && !isPaused ? heardText : ''}
-                            error={error ? (t.errors[error] ?? error) : null}
+                            listening={isRecognizing && !isPaused}
+                            error={error}
                             countdown={countdown}
+                            classicMinutes={classicMode ? minutes : null}
+                            onSpeed={changeSpeed}
                         />
                     )}
                 </Frame>
@@ -268,7 +280,6 @@ function App() {
                         // Shown once the window has made room, so it does not
                         // flash over the text first
                         visible={toolbarVisible && toolbarReady}
-                        isAdjusting={isAdjusting}
                         placement={toolbarPlacement}
                         session={session}
                         isRecognizing={isRecognizing}
@@ -288,45 +299,9 @@ function App() {
                         onClear={actions.clear}
                         onToggleEdit={() => (isEditing ? setIsEditing(false) : editAt(null))}
                         onShowTutorial={tour.show}
-                        appearance={
-                            <AppearancePanel
-                                settings={settings}
-                                onAdjustStart={handleAdjustStart}
-                            />
-                        }
-                        settingsPanel={
-                            <SettingsPanel
-                                settings={settings}
-                                updater={updater}
-                                failedShortcuts={failedShortcuts}
-                                onRecordingShortcut={setRecordingShortcut}
-                                onUiLanguageChange={(val) => {
-                                    // Swap the welcome script along with the language, unless it was edited
-                                    if (
-                                        UI_LANGUAGES.some(
-                                            (l) => l.messages.sampleScript === content,
-                                        )
-                                    )
-                                        actions.load(getMessages(val).sampleScript, false)
-                                    settings.setUiLanguage(val)
-                                }}
-                                // The window gives up (or takes back) just the title bar's
-                                // height, so the text stays where it is on screen
-                                onToggleTitleBar={() => {
-                                    const delta = titleBarVisible
-                                        ? -TITLE_BAR_HEIGHT
-                                        : TITLE_BAR_HEIGHT
-                                    resizeFrame(delta, titleBarPosition).catch((e) =>
-                                        console.error(e),
-                                    )
-                                    settings.setTitleBarVisible((v) => !v)
-                                }}
-                                onShowTutorial={tour.show}
-                                onReset={() => {
-                                    clearPersistentState()
-                                    window.location.reload()
-                                }}
-                            />
+                        settingsButton={<SettingsButton hidden={settings.hiddenFromCapture} />}
+                        onShowAllScripts={() =>
+                            openSettings(t.settings.title, settings.hiddenFromCapture, 'scripts')
                         }
                     />
                 </OpenTowardsContext.Provider>

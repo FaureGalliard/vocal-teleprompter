@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byRecent, saveScript, scriptTitle } from './library'
+import { byRecent, findScripts, saveScript, scriptTitle, wordCount } from './library'
 
 describe('scriptTitle', () => {
     it('takes the first line with words in it', () => {
@@ -43,5 +43,32 @@ describe('byRecent', () => {
             { id: 'new', text: '', updatedAt: 3 },
         ]
         expect(byRecent(list).map((s) => s.id)).toEqual(['new', 'old'])
+    })
+})
+
+describe('findScripts', () => {
+    const list = [
+        { id: 'a', text: 'Camión rojo\nPresentación del lunes', updatedAt: 2 },
+        { id: 'b', text: 'Quarterly results', updatedAt: 1 },
+    ]
+
+    it('lists every script when the search is empty', () => {
+        expect(findScripts(list, '  ')).toEqual(list)
+    })
+
+    it('finds words anywhere, ignoring case and accents', () => {
+        expect(findScripts(list, 'camion LUNES').map((s) => s.id)).toEqual(['a'])
+        expect(findScripts(list, 'results').map((s) => s.id)).toEqual(['b'])
+    })
+
+    it('needs every word to match', () => {
+        expect(findScripts(list, 'camion results')).toEqual([])
+    })
+})
+
+describe('wordCount', () => {
+    it('counts words, not slide breaks', () => {
+        expect(wordCount('one two\n---\nthree')).toBe(3)
+        expect(wordCount('   ')).toBe(0)
     })
 })

@@ -14,6 +14,7 @@ export const ja: Messages = {
         clearScript: '原稿を消去',
         newScript: '新しい原稿',
         myScripts: 'マイ原稿',
+        allScripts: (n: number) => `すべて表示 (${n})`,
         untitled: '無題の原稿',
         deleteScript: 'この原稿を削除',
         start: '開始',
@@ -52,6 +53,9 @@ export const ja: Messages = {
         sectionReading: '読み上げ',
         sectionWindow: 'ウィンドウ',
         sectionGeneral: '一般',
+        sectionShortcuts: 'ショートカット',
+        sectionAssistants: 'AIアシスタント',
+        sectionUpdates: 'アップデート',
     },
 
     tour: {
@@ -68,14 +72,15 @@ export const ja: Messages = {
         language: '話す言語を選んでください。',
         micTitle: 'マイク',
         mic: '聞き取るマイクを選び、入力レベルを確認します。',
-        lookTitle: 'お好みに',
-        look: '文字サイズ、色、自動コントラスト、タイポグラフィ。',
         settingsTitle: '設定',
-        settings: 'テキストのスクロール、カウントダウン、画面共有時に隠す、表示言語など。',
+        settings:
+            '文字サイズ、色、タイポグラフィ、テキストのスクロール、すべての台本、ショートカットなどを専用のウィンドウで。',
         canvasTitle: '編集またはジャンプ',
         canvas: '単語をクリックするとその単語から読み進めます。もう一度クリックするか、単語の間をクリックすると、その場所で原稿を編集できます。',
         menuTitle: 'ツールバー',
         menu: 'ここでツールバーを開閉します。ボタンを長押しするとウィンドウを移動できます。',
+        modeTitle: '声か一定速度か',
+        mode: '読むと文章が声に合わせて進みます。ここをクリックするとクラシックモードになり、マイクなしで設定した時間に合わせて自動でスクロールします。',
     },
 
     cards: {
@@ -154,6 +159,16 @@ export const ja: Messages = {
         restart: (app: string) => `完了しました。${app} を再起動してください`,
     },
 
+    library: {
+        search: '台本を検索',
+        noMatches: 'その言葉を含む台本はありません',
+        empty: 'まだ台本がありません',
+        open: 'プロンプターで開く',
+        onScreen: '表示中',
+        words: (n: number) => `${n} 語`,
+        confirmDelete: '削除しますか？',
+    },
+
     appearance: {
         title: '表示',
         opacity: '背景の不透明度',
@@ -177,6 +192,22 @@ export const ja: Messages = {
         failedTitle: '音声モデルをダウンロードできませんでした',
         retry: '再試行',
         waiting: '音声モデルを待っています…',
+    },
+
+    classic: {
+        title: '読み上げモード',
+        voice: '声に合わせる',
+        classic: '一定速度でスクロール',
+        voiceHint: '声に出して読むと文章が進みます',
+        classicHint: 'マイクなしで、設定した時間で自動的にスクロールします',
+        speed: '所要時間',
+        speedHint: '原稿全体の所要時間で速さが決まります（ウィンドウ内で ↑ ↓）',
+        faster: '短く（速く）',
+        slower: '長く（遅く）',
+        modeVoice: '声に合わせて進行 · クリックで一定速度に',
+        modeClassic: '一定速度でスクロール · クリックで声に合わせる',
+        auto: '自動',
+        minutesHint: '空欄：普通の速さで読んだ場合の時間',
     },
 
     scrolling: {
@@ -211,6 +242,14 @@ export const ja: Messages = {
 
     textFiles: 'テキスト',
     microphone: (id: string) => `マイク ${id}`,
+
+    errorNotice: {
+        title: '聞き取りを開始できませんでした',
+        general:
+            'マイクが接続されていて、ほかのアプリが使っていないか確認してから、もう一度スタートを押してください。マイクメニューで別のマイクも選べます。',
+        details: '詳細',
+        close: '閉じる',
+    },
 
     errors: {
         unsupported: '音声認識を利用できません',

@@ -1,0 +1,23 @@
+pkgbase = vocal-teleprompter-bin
+	pkgdesc = Voice-synced teleprompter that scrolls your script as you speak
+	pkgver = 1.8.0
+	pkgrel = 1
+	url = https://github.com/FaureGalliard/vocal-teleprompter
+	arch = x86_64
+	license = MIT
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = alsa-lib
+	optdepends = gnome-shell: frosted glass, adaptive letters and hiding from screen sharing on GNOME
+	provides = vocal-teleprompter
+	conflicts = vocal-teleprompter
+	noextract = vocal-teleprompter@faure-galliard.github.io.shell-extension.zip
+	source = https://github.com/FaureGalliard/vocal-teleprompter/releases/download/v1.8.0/vocal-teleprompter_1.8.0_amd64.deb
+	source = https://github.com/FaureGalliard/vocal-teleprompter/releases/download/v1.8.0/vocal-teleprompter@faure-galliard.github.io.shell-extension.zip
+	source = LICENSE::https://raw.githubusercontent.com/FaureGalliard/vocal-teleprompter/v1.8.0/LICENSE
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = vocal-teleprompter-bin

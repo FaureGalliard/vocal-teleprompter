@@ -1,6 +1,7 @@
 import { LANGUAGES } from '../constants/languages'
 import type { Settings } from '../hooks/useSettings'
 import { FONTS, type Typography } from './typography'
+import { CLASSIC_MINUTES, type ReadingMode } from './classic'
 
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean'
 const isInt = (v: unknown, min: number, max: number): v is number =>
@@ -26,6 +27,8 @@ export function describeSettings(settings: Settings) {
         lineSpacing: typography.lineHeight,
         textWidth: typography.width,
         textAlign: typography.align,
+        readingMode: settings.readingMode,
+        classicMinutes: settings.classicMinutes,
         scrolling: scrolling.mode,
         linesBelow: scrolling.linesBelow,
         readingLine: settings.readingLine,
@@ -81,6 +84,15 @@ export function applySettings(settings: Settings, changes: Record<string, unknow
     )
     take('textAlign', oneOf(c.textAlign, ['center', 'left'] as const), () =>
         typography({ align: c.textAlign as Typography['align'] }),
+    )
+    take('readingMode', oneOf(c.readingMode, ['voice', 'classic'] as const), () =>
+        settings.setReadingMode(c.readingMode as ReadingMode),
+    )
+    take(
+        'classicMinutes',
+        c.classicMinutes === 0 ||
+            isNumber(c.classicMinutes, CLASSIC_MINUTES.min, CLASSIC_MINUTES.max),
+        () => settings.setClassicMinutes(c.classicMinutes as number),
     )
     take('scrolling', oneOf(c.scrolling, ['ahead', 'fixed'] as const), () =>
         settings.setScrolling((s) => ({ ...s, mode: c.scrolling as 'ahead' | 'fixed' })),

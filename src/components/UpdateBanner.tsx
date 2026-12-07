@@ -32,7 +32,7 @@ export default function UpdateBanner({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="fixed left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 pl-3 pr-1 h-8 rounded-full bg-[#242424] border border-white/10 shadow-xl text-[11px] text-white"
+                    className="fixed left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 pl-3 pr-1 h-8 rounded-full bg-[#242424] border border-white/10 shadow-xl text-ui text-white"
                     style={{ top }}>
                     <Download
                         size={13}

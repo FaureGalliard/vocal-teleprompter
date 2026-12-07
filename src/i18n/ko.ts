@@ -14,6 +14,7 @@ export const ko: Messages = {
         clearScript: '원고 지우기',
         newScript: '새 원고',
         myScripts: '내 원고',
+        allScripts: (n: number) => `모두 보기 (${n})`,
         untitled: '제목 없는 원고',
         deleteScript: '이 원고 삭제',
         start: '시작',
@@ -52,6 +53,9 @@ export const ko: Messages = {
         sectionReading: '읽기',
         sectionWindow: '창',
         sectionGeneral: '일반',
+        sectionShortcuts: '단축키',
+        sectionAssistants: 'AI 어시스턴트',
+        sectionUpdates: '업데이트',
     },
 
     tour: {
@@ -68,14 +72,15 @@ export const ko: Messages = {
         language: '말할 언어를 선택하세요.',
         micTitle: '마이크',
         mic: '들을 마이크를 고르고 입력 레벨을 확인하세요.',
-        lookTitle: '나만의 스타일',
-        look: '글자 크기, 색상, 자동 대비, 타이포그래피.',
         settingsTitle: '설정',
-        settings: '텍스트 스크롤 방식, 카운트다운, 화면 공유 시 숨기기, 인터페이스 언어 등.',
+        settings:
+            '글자 크기, 색상, 타이포그래피, 텍스트 스크롤 방식, 모든 대본, 단축키 등을 별도의 창에서.',
         canvasTitle: '편집 또는 이동',
         canvas: '단어를 클릭하면 그 단어부터 이어서 읽습니다. 다시 클릭하거나 단어 사이를 클릭하면 그 위치에서 원고를 편집합니다.',
         menuTitle: '도구 모음',
         menu: '여기에서 도구 모음을 열고 닫습니다. 버튼을 길게 누르면 창을 옮길 수 있습니다.',
+        modeTitle: '목소리 또는 일정한 스크롤',
+        mode: '읽는 동안 텍스트가 목소리를 따라갑니다. 여기를 클릭하면 클래식 모드로: 마이크 없이 정한 시간에 맞춰 저절로 스크롤됩니다.',
     },
 
     cards: {
@@ -154,6 +159,16 @@ export const ko: Messages = {
         restart: (app: string) => `완료. ${app}을(를) 다시 시작하면 사용할 수 있습니다`,
     },
 
+    library: {
+        search: '대본 검색',
+        noMatches: '그 단어가 있는 대본이 없습니다',
+        empty: '아직 대본이 없습니다',
+        open: '프롬프터에서 열기',
+        onScreen: '화면에 표시 중',
+        words: (n: number) => `${n}단어`,
+        confirmDelete: '삭제할까요?',
+    },
+
     appearance: {
         title: '모양',
         opacity: '배경 불투명도',
@@ -177,6 +192,22 @@ export const ko: Messages = {
         failedTitle: '음성 모델을 다운로드하지 못했습니다',
         retry: '다시 시도',
         waiting: '음성 모델을 기다리는 중…',
+    },
+
+    classic: {
+        title: '읽기 모드',
+        voice: '내 목소리 따라가기',
+        classic: '일정한 시간에 맞춰 스크롤',
+        voiceHint: '소리 내어 읽으면 텍스트가 따라 움직입니다',
+        classicHint: '마이크 없이 정한 속도로 텍스트가 저절로 스크롤됩니다',
+        speed: '길이',
+        speedHint: '원고 전체에 걸리는 시간이 속도를 정합니다 (창에서 ↑ ↓)',
+        faster: '더 짧게 (더 빠르게)',
+        slower: '더 길게 (더 느리게)',
+        modeVoice: '목소리를 따라감 · 클릭하면 일정한 속도로 스크롤',
+        modeClassic: '일정한 속도로 스크롤 · 클릭하면 목소리를 따라감',
+        auto: '자동',
+        minutesHint: '비워 두면: 보통 속도로 읽는 데 걸리는 시간',
     },
 
     scrolling: {
@@ -211,6 +242,14 @@ export const ko: Messages = {
 
     textFiles: '텍스트',
     microphone: (id: string) => `마이크 ${id}`,
+
+    errorNotice: {
+        title: '듣기를 시작할 수 없습니다',
+        general:
+            '마이크가 연결되어 있고 다른 앱이 사용 중이지 않은지 확인한 뒤 다시 시작을 누르세요. 마이크 메뉴에서 다른 마이크를 고를 수도 있습니다.',
+        details: '자세히',
+        close: '닫기',
+    },
 
     errors: {
         unsupported: '음성 인식을 사용할 수 없습니다',

@@ -1,7 +1,20 @@
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Mic, MousePointerClick, Timer } from 'lucide-react'
+import {
+    ChevronLeft,
+    ChevronRight,
+    Gauge,
+    Mic,
+    Minus,
+    MousePointerClick,
+    Plus,
+    Timer,
+} from 'lucide-react'
 import { useT } from '../i18n'
 import { formatDuration, type PaceStatus } from '../hooks/usePace'
+import { useMicLevel } from '../hooks/useMicLevel'
+import ErrorNotice from './ErrorNotice'
+import LevelMeter from './LevelMeter'
+import { CLASSIC_MINUTES } from '../lib/classic'
 
 interface StatusBarProps {
     bottom: number
@@ -14,14 +27,22 @@ interface StatusBarProps {
     wpm: number | null
     remainingMs: number
     estimatedMs: number
+    // Share of the script read so far, 0 to 1
+    progress: number
     targetMinutes: number
     status: PaceStatus | null
     clickThrough: boolean
     // What the recognizer heard last, while listening
     heard: string
+    // The microphone is open and heard, to show how loud it hears the speaker
+    listening: boolean
     error: string | null
     // Seconds left before listening starts
     countdown: number | null
+    // Minutes classic mode takes to go through the script, null while
+    // following the voice
+    classicMinutes: number | null
+    onSpeed: (faster: 1 | -1) => void
 }
 
 const STATUS_COLOR: Record<PaceStatus, string> = {
@@ -34,7 +55,7 @@ const RADIUS = 6
 const RING = 2 * Math.PI * RADIUS
 
 const pill =
-    'flex items-center gap-1 h-6 px-1 rounded-full bg-[#1a1a1a]/80 text-white/70 text-[10px]'
+    'flex items-center gap-1 h-6 px-1 rounded-full bg-[#1a1a1a]/80 text-white/70 text-ui-hint'
 const arrow =
     'flex items-center justify-center w-5 h-5 rounded-full hover:bg-white/15 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors'
 
@@ -50,18 +71,44 @@ export default function StatusBar({
     wpm,
     remainingMs,
     estimatedMs,
+    progress,
     targetMinutes,
     status,
     clickThrough,
     heard,
+    listening,
     error,
     countdown,
+    classicMinutes,
+    onSpeed,
 }: StatusBarProps) {
     const t = useT()
+    const level = useMicLevel(false, listening, null)
     const target = targetMinutes > 0 ? formatDuration(targetMinutes * 60000) : null
 
     return (
         <>
+            {error && (
+                <ErrorNotice
+                    error={error}
+                    bottom={bottom + 30}
+                />
+            )}
+            {progress > 0 && (
+                // How much of the script is behind, along the bottom edge
+                <div
+                    className="fixed left-3 right-3 z-30 h-[2px] rounded-full bg-white/10 overflow-hidden pointer-events-none"
+                    style={{ bottom: Math.max(1, bottom - 4) }}
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(progress * 100)}>
+                    <div
+                        className="h-full rounded-full bg-[#445ade] transition-[width] duration-300 ease-out"
+                        style={{ width: `${progress * 100}%` }}
+                    />
+                </div>
+            )}
             {countdown !== null && (
                 // Centered in the row and in full color, so it is noticed
                 // without covering the text
@@ -96,7 +143,7 @@ export default function StatusBar({
                             transition={{ duration: 1, ease: 'linear' }}
                         />
                     </svg>
-                    <span className="text-[14px] font-semibold tabular-nums">{countdown}</span>
+                    <span className="text-ui-big font-semibold tabular-nums">{countdown}</span>
                 </div>
             )}
             <div
@@ -137,13 +184,7 @@ export default function StatusBar({
                     )}
                 </div>
 
-                {error && (
-                    <div className={`${pill} px-2.5 text-red-300 min-w-0 max-w-[40%]`}>
-                        <span className="truncate">{error}</span>
-                    </div>
-                )}
-
-                {heard && !error && (
+                {(heard || listening) && !error && (
                     <div
                         className={`${pill} px-2.5 gap-1.5 min-w-0 max-w-[40%]`}
                         title={t.mic.heard}>
@@ -151,12 +192,41 @@ export default function StatusBar({
                             size={11}
                             className="flex-shrink-0 text-[#4ade80]"
                         />
+                        <LevelMeter level={level} />
                         {/* Last few words only, newest on the right */}
                         <span
                             className="truncate italic"
                             dir="rtl">
                             <bdi>{heard}</bdi>
                         </span>
+                    </div>
+                )}
+
+                {classicMinutes !== null && (
+                    // How long the scroll takes, and so its speed, at hand
+                    // while the text scrolls: shorter is faster
+                    <div
+                        className={`${pill} pointer-events-auto tabular-nums`}
+                        title={t.classic.speedHint}>
+                        <button
+                            onClick={() => onSpeed(1)}
+                            disabled={classicMinutes <= CLASSIC_MINUTES.min}
+                            title={t.classic.faster}
+                            className={arrow}>
+                            <Minus size={11} />
+                        </button>
+                        <Gauge size={11} />
+                        <span className="px-0.5 text-white">
+                            {formatDuration(classicMinutes * 60000)}
+                        </span>
+                        {wpm !== null && <span>· {t.pace.wpm(Math.round(wpm))}</span>}
+                        <button
+                            onClick={() => onSpeed(-1)}
+                            disabled={classicMinutes >= CLASSIC_MINUTES.max}
+                            title={t.classic.slower}
+                            className={arrow}>
+                            <Plus size={11} />
+                        </button>
                     </div>
                 )}
 
@@ -169,7 +239,9 @@ export default function StatusBar({
                                     {formatDuration(elapsedMs)}
                                     {target && ` / ${target}`}
                                 </span>
-                                {wpm !== null && <span>· {t.pace.wpm(Math.round(wpm))}</span>}
+                                {wpm !== null && classicMinutes === null && (
+                                    <span>· {t.pace.wpm(Math.round(wpm))}</span>
+                                )}
                                 <span>· {t.pace.left(formatDuration(remainingMs))}</span>
                                 {status && (
                                     <span

@@ -14,6 +14,7 @@ export const fr: Messages = {
         clearScript: 'Effacer le texte',
         newScript: 'Nouveau texte',
         myScripts: 'Mes textes',
+        allScripts: (n: number) => `Tout voir (${n})`,
         untitled: 'Texte sans titre',
         deleteScript: 'Supprimer ce texte',
         start: 'DÉMARRER',
@@ -52,6 +53,9 @@ export const fr: Messages = {
         sectionReading: 'Lecture',
         sectionWindow: 'Fenêtre',
         sectionGeneral: 'Général',
+        sectionShortcuts: 'Raccourcis',
+        sectionAssistants: 'Assistants IA',
+        sectionUpdates: 'Mises à jour',
     },
 
     tour: {
@@ -68,15 +72,15 @@ export const fr: Messages = {
         language: 'Choisissez la langue dans laquelle vous allez parler.',
         micTitle: 'Microphone',
         mic: 'Choisissez le microphone à écouter et vérifiez son niveau.',
-        lookTitle: 'Personnalisez',
-        look: 'Taille du texte, couleurs, contraste automatique et typographie.',
         settingsTitle: 'Paramètres',
         settings:
-            "Défilement du texte, compte à rebours, masquage lors du partage d'écran, langue de l'interface et plus.",
+            'Taille du texte, couleurs et typographie, défilement, tous vos scripts, raccourcis et plus, dans une fenêtre à part.',
         canvasTitle: 'Modifier ou sauter',
         canvas: 'Cliquez sur un mot pour reprendre la lecture à partir de lui. Cliquez-le à nouveau, ou cliquez entre deux mots, pour modifier le texte à cet endroit.',
         menuTitle: "Barre d'outils",
         menu: 'Ouvrez ou fermez la barre ici. Maintenez le bouton pour déplacer la fenêtre.',
+        modeTitle: 'Voix ou défilement continu',
+        mode: 'Le texte suit votre voix pendant la lecture. Cliquez ici pour le mode classique : il défile tout seul, sur la durée choisie, sans micro.',
     },
 
     cards: {
@@ -155,6 +159,16 @@ export const fr: Messages = {
         restart: (app: string) => `C'est fait. Redémarrez ${app} pour l'utiliser`,
     },
 
+    library: {
+        search: 'Rechercher dans vos scripts',
+        noMatches: 'Aucun script ne contient ces mots',
+        empty: 'Pas encore de scripts',
+        open: "L'ouvrir dans le prompteur",
+        onScreen: "À l'écran",
+        words: (n: number) => (n === 1 ? '1 mot' : `${n} mots`),
+        confirmDelete: 'Supprimer ?',
+    },
+
     appearance: {
         title: 'Apparence',
         opacity: 'Opacité du fond',
@@ -179,6 +193,22 @@ export const fr: Messages = {
         failedTitle: "Le modèle vocal n'a pas pu être téléchargé",
         retry: 'Réessayer',
         waiting: 'En attente du modèle vocal…',
+    },
+
+    classic: {
+        title: 'Mode de lecture',
+        voice: 'Suivre ma voix',
+        classic: 'Défilement continu',
+        voiceHint: 'Le texte avance pendant que vous le lisez à voix haute',
+        classicHint: 'Le texte défile tout seul sur la durée choisie, sans micro',
+        speed: 'Durée',
+        speedHint: 'Durée du texte entier, qui fixe la vitesse (↑ ↓ dans la fenêtre)',
+        faster: 'Plus court (plus vite)',
+        slower: 'Plus long (plus lent)',
+        modeVoice: 'Suit votre voix · cliquez pour un défilement continu',
+        modeClassic: 'Défilement continu · cliquez pour suivre votre voix',
+        auto: 'auto',
+        minutesHint: 'Vide : la durée du texte à un rythme normal',
     },
 
     scrolling: {
@@ -214,6 +244,14 @@ export const fr: Messages = {
 
     textFiles: 'Texte',
     microphone: (id: string) => `Microphone ${id}`,
+
+    errorNotice: {
+        title: "Impossible de commencer l'écoute",
+        general:
+            "Vérifiez que le micro est branché et qu'aucune autre app ne l'utilise, puis appuyez de nouveau sur Démarrer. Vous pouvez en choisir un autre dans le menu du micro.",
+        details: 'Détail',
+        close: 'Fermer',
+    },
 
     errors: {
         unsupported: "La reconnaissance vocale n'est pas disponible",

@@ -6,6 +6,7 @@ import type { useScript } from './useScript'
 import type { Settings } from './useSettings'
 import { useSpeechModel } from './useSpeechModel'
 import { useSpeechRecognition } from './useSpeechRecognition'
+import { classicMinutes, speedFor } from '../lib/classic'
 
 // Everything between the microphone and the script: the speech model, the
 // listening session, recognition and the speaker's pace
@@ -33,8 +34,10 @@ export function useSpeech({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [model.installed])
 
+    const classic = settings.readingMode === 'classic'
     const session = useListeningSession({
         speechModel: model,
+        needsModel: !classic,
         countdownSeconds: settings.countdownSeconds,
         onStart,
     })
@@ -44,14 +47,22 @@ export function useSpeech({
         deviceId: activeMic,
         vocabulary: script.words,
         onTranscript: script.processTranscript,
-        enabled: running,
+        // The microphone stays closed in classic mode
+        enabled: running && !classic,
     })
     const pace = usePace({
         running,
         sessionActive: session.isSpeechActive,
         spokenWords: script.currentWordIndex + 1,
         totalWords: script.words.length,
-        targetMinutes: settings.targetMinutes,
+        // Classic mode keeps the pace it is set to: no target to tell about
+        targetMinutes: classic ? 0 : settings.targetMinutes,
+        fixedWpm: classic
+            ? speedFor(
+                  classicMinutes(settings.classicMinutes, script.words.length),
+                  script.words.length,
+              )
+            : null,
     })
 
     return { microphones, refreshMicrophones, activeMic, model, session, recognition, pace }

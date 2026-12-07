@@ -20,7 +20,7 @@ runs offline, on Windows and Linux.
 
 ## ⬇️ Download for [Windows](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter-Setup.exe) · [Linux](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage)
 
-Version **1.7.1** · [What's new](CHANGELOG.md)
+Version **1.8.0** · [What's new](CHANGELOG.md)
 
 ![Vocal Teleprompter over a presentation](docs/media/hero.png)
 
@@ -34,7 +34,8 @@ No fixed speed, no foot pedal. Speech recognition finds where you are in the scr
 scrolls there, word by word. Pause, slow down or ad-lib, and it waits for you; skip a
 sentence and it catches up, while a stray word that also comes later never sends it
 jumping ahead. Works with any microphone, in 9 languages, entirely on your computer, with a
-small offline speech model that leaves room for your call.
+small offline speech model that leaves room for your call. A little meter shows the
+microphone hears you.
 
 https://github.com/user-attachments/assets/81646d99-4438-4440-b3b0-1bccc8ea6e0a
 
@@ -73,8 +74,9 @@ prompter's own Shell extension does it (see Download).
 ## 🤖 Ask Claude for your script
 
 Ask *"Prepare a 2-minute talk about Linux, one card per slide"* and the script lands in the
-prompter, split into slides and sized to your time. Connect Claude Desktop, Claude Code,
-Cursor or VS Code in one click from **Settings → AI connector**.
+prompter, split into slides and sized to your time. Claude Desktop and Claude Code find the
+app on their own once it is installed (restart Claude if it was open); Cursor and VS Code
+connect in one click from **Settings → AI assistants**.
 [How it works →](docs/mcp.md)
 
 https://github.com/user-attachments/assets/a4621cb4-0d02-4508-ba94-87fa80212288
@@ -83,14 +85,19 @@ https://github.com/user-attachments/assets/a4621cb4-0d02-4508-ba94-87fa80212288
 
 ![The toolbar, below the prompter](docs/media/toolbar.png)
 
+- ⏯️ **Classic mode**: no microphone, a steady scroll that takes as long as you set.
 - 🃏 **Slide cards**: put `---` between slides; it moves to the next one as you finish.
-- ⏱️ **Pace**: time left, words per minute, and a nudge to speed up or slow down.
+- ⏱️ **Pace**: time left, words per minute, a nudge to speed up or slow down, and a bar
+  that shows how much of the script you have read.
 - ⏳ **Countdown** before it starts listening, so you can look at the camera.
 - 🧊 **Frosted glass**, drawn live behind the window: soften it as much as you like.
-- 📚 **Your scripts in a library**: switch between them, nothing is lost as you edit.
+- 📚 **Your scripts in a library**: search them all, switch between them, nothing is lost
+  as you edit.
 - 🪟 **Stays where you put it**: always on top, remembers its size and spot.
 - ⌨️ **Global shortcuts** that work while Zoom or your slides have the focus.
 - 🖱️ **Click-through**, so clicks reach the app behind the prompter.
+- ⚙️ **Settings in a window of their own**: appearance, reading, your scripts, shortcuts
+  and more, each change shown on the prompter at once.
 - 🔄 **Updates itself** in one click.
 
 [Every feature and shortcut →](docs/features.md)
@@ -118,7 +125,6 @@ macOS is next, see the roadmap. What's new in each version: the [changelog](CHAN
 
 ## 🗺️ Roadmap
 
-- ⏱️ **Classic mode**: a steady scroll at the speed you set, no microphone needed
 - 🍎 **macOS**
 - 🐧 **Linux** on the AUR and Flathub
 - 🪟 **winget** and the **Microsoft Store**

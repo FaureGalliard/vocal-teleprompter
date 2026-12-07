@@ -16,7 +16,7 @@ export default function UpdatesSection({
 }) {
     const t = useT()
     return (
-        <div className="border-t border-white/10">
+        <div>
             <Row
                 icon={<RefreshCw size={14} />}
                 label={t.updates.autoCheck}
@@ -32,18 +32,18 @@ export default function UpdatesSection({
                 {updater.status === 'available' ? (
                     <button
                         onClick={updater.install}
-                        className="text-[11px] px-3 py-1 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-white transition-colors">
+                        className="text-ui px-3 py-1 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-white transition-colors">
                         {t.updates.installVersion(updater.newVersion ?? '')}
                     </button>
                 ) : (
                     <button
                         onClick={updater.checkForUpdates}
                         disabled={updater.status === 'checking' || updater.status === 'downloading'}
-                        className="text-[11px] px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white disabled:opacity-40 transition-colors">
+                        className="text-ui px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white disabled:opacity-40 transition-colors">
                         {t.updates.check}
                     </button>
                 )}
-                <span className="text-[10px] text-white/40">
+                <span className="text-ui-hint text-white/40">
                     {updater.status === 'checking' && t.updates.checking}
                     {updater.status === 'up-to-date' && t.updates.upToDate}
                     {updater.status === 'failed' && t.updates.failed}

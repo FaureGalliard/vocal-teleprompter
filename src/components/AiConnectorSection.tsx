@@ -54,13 +54,13 @@ export default function AiConnectorSection({ enabled, onToggleEnabled }: AiConne
     }
 
     return (
-        <div className="border-t border-white/10 px-4 py-2.5">
+        <div className="px-4 py-2.5">
             <div className="flex items-center gap-2 mb-1">
                 <Sparkles
                     size={12}
                     className="text-white/40"
                 />
-                <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-white/40">
+                <span className="flex-1 text-ui-hint font-medium uppercase tracking-wide text-white/40">
                     {t.ai.title}
                 </span>
                 <Switch
@@ -68,7 +68,7 @@ export default function AiConnectorSection({ enabled, onToggleEnabled }: AiConne
                     onToggle={onToggleEnabled}
                 />
             </div>
-            <div className="text-[10px] text-white/40 leading-snug mb-2">{t.ai.hint}</div>
+            <div className="text-ui-hint text-white/40 leading-snug mb-2">{t.ai.hint}</div>
 
             <div
                 className={
@@ -79,17 +79,17 @@ export default function AiConnectorSection({ enabled, onToggleEnabled }: AiConne
                 {CLIENTS.map((client) => (
                     <div
                         key={client.id}
-                        className="flex items-center justify-between text-[11px]">
+                        className="flex items-center justify-between text-ui">
                         <span className="text-white/70">{client.name}</span>
                         {connected[client.id] ? (
-                            <span className="flex items-center gap-1 text-[10px] text-[#4ade80]">
+                            <span className="flex items-center gap-1 text-ui-hint text-[#4ade80]">
                                 <Check size={11} />
                                 {t.ai.connected}
                             </span>
                         ) : (
                             <button
                                 onClick={() => connect(client)}
-                                className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-white transition-colors">
+                                className="text-ui-hint px-2.5 py-0.5 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-white transition-colors">
                                 {t.ai.connect}
                             </button>
                         )}
@@ -98,14 +98,14 @@ export default function AiConnectorSection({ enabled, onToggleEnabled }: AiConne
 
                 <button
                     onClick={copySnippet}
-                    className="flex items-center gap-1.5 mt-1 text-[10px] text-white/40 hover:text-white transition-colors">
+                    className="flex items-center gap-1.5 mt-1 text-ui-hint text-white/40 hover:text-white transition-colors">
                     {copied ? <Check size={10} /> : <Copy size={10} />}
                     {copied ? t.ai.copied : t.ai.copy}
                 </button>
 
                 {message && (
                     <div
-                        className={`text-[10px] leading-snug mt-1 ${
+                        className={`text-ui-hint leading-snug mt-1 ${
                             message.error ? 'text-red-400' : 'text-white/50'
                         }`}>
                         {message.text}

@@ -25,7 +25,7 @@ export function BarTooltip({ label, hidden }: { label: string; hidden?: boolean 
     if (hidden) return null
     return (
         <span
-            className={`absolute left-1/2 -translate-x-1/2 ${towards === 'down' ? 'top-full mt-2' : 'bottom-full mb-2'} z-50 px-2 py-1 rounded-md bg-[#0d0d0d] border border-white/10 text-[11px] text-white whitespace-nowrap shadow-lg pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150`}>
+            className={`absolute left-1/2 -translate-x-1/2 ${towards === 'down' ? 'top-full mt-2' : 'bottom-full mb-2'} z-50 px-2 py-1 rounded-md bg-[#0d0d0d] border border-white/10 text-ui text-white whitespace-nowrap shadow-lg pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150`}>
             {label}
         </span>
     )

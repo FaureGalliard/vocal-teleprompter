@@ -12,6 +12,7 @@ export const en = {
         clearScript: 'Clear script',
         newScript: 'New script',
         myScripts: 'My scripts',
+        allScripts: (n: number) => `See all (${n})`,
         untitled: 'Untitled script',
         deleteScript: 'Delete this script',
         start: 'START',
@@ -50,6 +51,9 @@ export const en = {
         sectionReading: 'Reading',
         sectionWindow: 'Window',
         sectionGeneral: 'General',
+        sectionShortcuts: 'Shortcuts',
+        sectionAssistants: 'AI assistants',
+        sectionUpdates: 'Updates',
     },
 
     tour: {
@@ -66,15 +70,15 @@ export const en = {
         language: 'Pick the language you are going to speak in.',
         micTitle: 'Microphone',
         mic: 'Choose which microphone to listen to, and check its level.',
-        lookTitle: 'Make it yours',
-        look: 'Text size, colors, automatic contrast and typography.',
         settingsTitle: 'Settings',
         settings:
-            'How the text scrolls, the countdown, hiding from screen sharing, interface language and more.',
+            'Text size, colors and typography, how the text scrolls, all your scripts, shortcuts and more, in a window of their own.',
         canvasTitle: 'Edit or jump',
         canvas: 'Click a word to continue reading from it. Click it again, or click between words, to edit the script right there.',
         menuTitle: 'Toolbar',
         menu: 'Open or close the toolbar here. Hold the button to drag the window.',
+        modeTitle: 'Voice or steady scroll',
+        mode: 'The text follows your voice as you read. Click here for classic mode instead: it scrolls on its own, taking as long as you set, with no microphone.',
     },
 
     cards: {
@@ -153,6 +157,16 @@ export const en = {
         restart: (app: string) => `Done. Restart ${app} to use it`,
     },
 
+    library: {
+        search: 'Search your scripts',
+        noMatches: 'No script has those words',
+        empty: 'No scripts yet',
+        open: 'Open it on the prompter',
+        onScreen: 'On screen',
+        words: (n: number) => (n === 1 ? '1 word' : `${n} words`),
+        confirmDelete: 'Delete?',
+    },
+
     appearance: {
         title: 'Appearance',
         opacity: 'Background opacity',
@@ -177,6 +191,22 @@ export const en = {
         failedTitle: 'The speech model did not download',
         retry: 'Try again',
         waiting: 'Waiting for the speech model…',
+    },
+
+    classic: {
+        title: 'Reading mode',
+        voice: 'Follow my voice',
+        classic: 'Steady scroll',
+        voiceHint: 'The text moves as you read it aloud',
+        classicHint: 'The text scrolls on its own over the time you set, no microphone',
+        speed: 'Duration',
+        speedHint: 'How long the whole script takes, which sets the speed (↑ ↓ in the window)',
+        faster: 'Shorter (faster)',
+        slower: 'Longer (slower)',
+        modeVoice: 'Follows your voice · click for a steady scroll',
+        modeClassic: 'Steady scroll · click to follow your voice',
+        auto: 'auto',
+        minutesHint: 'Empty: as long as the script takes at an ordinary pace',
     },
 
     scrolling: {
@@ -211,6 +241,14 @@ export const en = {
 
     textFiles: 'Text',
     microphone: (id: string) => `Microphone ${id}`,
+
+    errorNotice: {
+        title: "Couldn't start listening",
+        general:
+            'Check that the microphone is plugged in and no other app is using it, then press Start again. You can pick another one in the microphone menu.',
+        details: 'Details',
+        close: 'Close',
+    },
 
     errors: {
         unsupported: 'Speech recognition is not available',

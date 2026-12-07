@@ -14,6 +14,7 @@ export const pt: Messages = {
         clearScript: 'Limpar roteiro',
         newScript: 'Novo roteiro',
         myScripts: 'Meus roteiros',
+        allScripts: (n: number) => `Ver todos (${n})`,
         untitled: 'Roteiro sem título',
         deleteScript: 'Excluir este roteiro',
         start: 'INICIAR',
@@ -52,6 +53,9 @@ export const pt: Messages = {
         sectionReading: 'Leitura',
         sectionWindow: 'Janela',
         sectionGeneral: 'Geral',
+        sectionShortcuts: 'Atalhos',
+        sectionAssistants: 'Assistentes de IA',
+        sectionUpdates: 'Atualizações',
     },
 
     tour: {
@@ -68,15 +72,15 @@ export const pt: Messages = {
         language: 'Escolha o idioma em que você vai falar.',
         micTitle: 'Microfone',
         mic: 'Escolha qual microfone ele escuta e confira o nível.',
-        lookTitle: 'Do seu jeito',
-        look: 'Tamanho do texto, cores, contraste automático e tipografia.',
         settingsTitle: 'Configurações',
         settings:
-            'Como o texto rola, contagem regressiva, ocultar ao compartilhar a tela, idioma da interface e mais.',
+            'Tamanho do texto, cores e tipografia, como o texto rola, todos os seus roteiros, atalhos e mais, em uma janela própria.',
         canvasTitle: 'Editar ou pular',
         canvas: 'Clique em uma palavra para continuar lendo a partir dela. Clique nela de novo, ou entre as palavras, para editar o roteiro ali mesmo.',
         menuTitle: 'Barra de ferramentas',
         menu: 'Abra ou feche a barra aqui. Segure o botão para mover a janela.',
+        modeTitle: 'Voz ou rolagem contínua',
+        mode: 'O texto segue sua voz enquanto você lê. Clique aqui para o modo clássico: ele rola sozinho, no tempo escolhido, sem microfone.',
     },
 
     cards: {
@@ -155,6 +159,16 @@ export const pt: Messages = {
         restart: (app: string) => `Pronto. Reinicie o ${app} para usar`,
     },
 
+    library: {
+        search: 'Pesquise nos seus roteiros',
+        noMatches: 'Nenhum roteiro tem essas palavras',
+        empty: 'Ainda não há roteiros',
+        open: 'Abrir no teleprompter',
+        onScreen: 'Na tela',
+        words: (n: number) => (n === 1 ? '1 palavra' : `${n} palavras`),
+        confirmDelete: 'Excluir?',
+    },
+
     appearance: {
         title: 'Aparência',
         opacity: 'Opacidade do fundo',
@@ -178,6 +192,22 @@ export const pt: Messages = {
         failedTitle: 'O modelo de voz não foi baixado',
         retry: 'Tentar de novo',
         waiting: 'Aguardando o modelo de voz…',
+    },
+
+    classic: {
+        title: 'Modo de leitura',
+        voice: 'Seguir minha voz',
+        classic: 'Rolagem contínua',
+        voiceHint: 'O texto avança enquanto você lê em voz alta',
+        classicHint: 'O texto rola sozinho no tempo escolhido, sem microfone',
+        speed: 'Duração',
+        speedHint: 'Quanto dura o roteiro inteiro, o que define a velocidade (↑ ↓ na janela)',
+        faster: 'Mais curto (mais rápido)',
+        slower: 'Mais longo (mais devagar)',
+        modeVoice: 'Segue sua voz · clique para rolagem contínua',
+        modeClassic: 'Rolagem contínua · clique para seguir sua voz',
+        auto: 'auto',
+        minutesHint: 'Vazio: quanto o roteiro leva num ritmo normal',
     },
 
     scrolling: {
@@ -212,6 +242,14 @@ export const pt: Messages = {
 
     textFiles: 'Texto',
     microphone: (id: string) => `Microfone ${id}`,
+
+    errorNotice: {
+        title: 'Não foi possível começar a ouvir',
+        general:
+            'Verifique se o microfone está conectado e se nenhum outro app o está usando, e pressione Iniciar de novo. Você pode escolher outro no menu do microfone.',
+        details: 'Detalhes',
+        close: 'Fechar',
+    },
 
     errors: {
         unsupported: 'Reconhecimento de voz indisponível',

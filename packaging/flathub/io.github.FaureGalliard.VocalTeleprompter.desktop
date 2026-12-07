@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vocal Teleprompter
+Comment=Teleprompter that scrolls your script as you speak
+Exec=vocal-teleprompter
+Icon=io.github.FaureGalliard.VocalTeleprompter
+Categories=AudioVideo;Office;Presentation;
+Keywords=teleprompter;prompter;speech;presentation;script;
+StartupWMClass=vocal-teleprompter

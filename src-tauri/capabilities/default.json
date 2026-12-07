@@ -1,8 +1,8 @@
 {
     "$schema": "../gen/schemas/desktop-schema.json",
     "identifier": "default",
-    "description": "Capability for the main window",
-    "windows": ["main"],
+    "description": "Capability for the main window and the settings window",
+    "windows": ["main", "settings"],
     "permissions": [
         "core:default",
         "core:window:allow-minimize",
@@ -30,6 +30,7 @@
         "fs:allow-read-text-file",
         "core:window:allow-set-always-on-top",
         "core:window:allow-set-content-protected",
+        "core:window:allow-set-title",
         "core:webview:allow-set-webview-background-color",
         "global-shortcut:allow-register",
         "global-shortcut:allow-unregister",

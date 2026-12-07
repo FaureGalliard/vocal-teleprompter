@@ -7,6 +7,11 @@ Back to the [README](../README.md).
   most from what is right behind it, so the prompter can sit anywhere on your slides. The
   glass follows a video or a dragged window at once, on Windows 10 and 11 and on GNOME with
   its extension; the letters follow as soon as what is behind changes.
+- ⏯️ **Classic mode**, for a plain teleprompter: the text scrolls on its own, smoothly,
+  with no microphone. Set how long the whole script should take (or leave it at the
+  script's own length at an ordinary pace) and the speed follows; change it on the fly with
+  the − and + of the bottom bar or the up and down arrows. Switch modes with the second
+  button of the toolbar or in Settings → Reading.
 - 🃏 **Slide cards**: put a line with `---` between slides and each part becomes a card.
   The current card stands out, the bottom bar shows *Slide 3 / 12*, and it moves on as
   soon as you say the last word of the slide.
@@ -36,19 +41,22 @@ Back to the [README](../README.md).
 - 🧰 **Toolbar outside the text**: the round button in the bottom corner opens a row of
   controls below the prompter, so it never covers your script. The space it opens up
   lets clicks through to the apps behind.
-- 🎨 **Appearance panel**: text size, background color and opacity, text color, automatic
-  contrast and typography in one place.
+- 🎨 **Appearance** (in Settings): text size, background color and opacity, text color,
+  automatic contrast and typography in one place.
 - ✍️ **Write right in the prompter**: open the script menu (document icon) and pick
   **Edit script**, then the check mark (or `Esc`) to go back to prompting.
 - 📋 **Paste or import** your script from the clipboard or a `.txt` file, from the same
   menu. Line breaks are kept. Each one starts a new script instead of replacing yours.
-- 📚 **A library of your scripts**: the script menu lists them, latest first, to switch
-  between them, start a new one or delete one. The script on screen is saved as you edit.
+- 📚 **A library of your scripts**: the script menu lists the latest, to switch between
+  them, start a new one or delete one; **See all** opens every script in Settings, searchable
+  and with how each one begins. The script on screen is saved as you edit.
 - 🌐 **Interface in the same 9 languages** (English by default), tray menu included.
-- ⚙️ **Settings panel** behind the gear button, grouped into **Reading** (scrolling,
-  reading line, countdown, target duration), **Window** (hiding from screen sharing,
-  click-through, title bar) and **General** (interface language, AI connector, global
-  shortcuts, updates and a reset to defaults).
+- ⚙️ **Settings window** behind the gear button, with its pages on the left like most desktop
+  apps: **General** (interface language, tutorial, reset to defaults), **Appearance**,
+  **My scripts**, **Reading** (voice or
+  classic mode, scrolling, reading line, countdown, target duration), **Window** (hiding from
+  screen sharing, click-through, title bar), **Shortcuts**, **AI assistants** and **Updates**.
+  Changes apply to the prompter at once.
 - 🎓 **Guided tour** on first launch (replay it any time from the script menu).
 - 🔄 **Automatic updates**: the app tells you when a new version is out and updates itself
   in one click.
@@ -72,8 +80,8 @@ Back to the [README](../README.md).
 |---|---|
 | `Space` | Start listening / pause / resume |
 | `Esc` | Stop listening |
-| `→` `↓` | Next word |
-| `←` `↑` | Previous word |
+| `→` `↓` | Next word (in classic mode, `↓` slows the scroll down) |
+| `←` `↑` | Previous word (in classic mode, `↑` speeds the scroll up) |
 | `PageDown` / `PageUp` | Next / previous slide card (10 words without cards) |
 | `+` / `-` | Bigger / smaller text |
 

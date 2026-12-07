@@ -14,6 +14,7 @@ export const es: Messages = {
         clearScript: 'Borrar guion',
         newScript: 'Nuevo guion',
         myScripts: 'Mis guiones',
+        allScripts: (n: number) => `Ver todos (${n})`,
         untitled: 'Guion sin título',
         deleteScript: 'Borrar este guion',
         start: 'INICIAR',
@@ -52,6 +53,9 @@ export const es: Messages = {
         sectionReading: 'Lectura',
         sectionWindow: 'Ventana',
         sectionGeneral: 'General',
+        sectionShortcuts: 'Atajos',
+        sectionAssistants: 'Asistentes de IA',
+        sectionUpdates: 'Actualizaciones',
     },
 
     tour: {
@@ -68,15 +72,15 @@ export const es: Messages = {
         language: 'Elige el idioma en el que vas a hablar.',
         micTitle: 'Micrófono',
         mic: 'Elige qué micrófono escucha y revisa su nivel.',
-        lookTitle: 'Hazlo tuyo',
-        look: 'Tamaño del texto, colores, contraste automático y tipografía.',
         settingsTitle: 'Ajustes',
         settings:
-            'Cómo avanza el texto, la cuenta atrás, ocultarlo al compartir pantalla, el idioma de la interfaz y más.',
+            'Tamaño del texto, colores y tipografía, cómo avanza el texto, todos tus guiones, atajos y más, en su propia ventana.',
         canvasTitle: 'Editar o saltar',
         canvas: 'Haz click en una palabra para seguir leyendo desde ella. Vuelve a hacer click en ella, o haz click entre palabras, para editar el guion justo ahí.',
         menuTitle: 'Barra de herramientas',
         menu: 'Abre o cierra la barra aquí. Mantén pulsado el botón para mover la ventana.',
+        modeTitle: 'Voz o desplazamiento continuo',
+        mode: 'El texto sigue tu voz mientras lees. Haz clic aquí para el modo clásico: se desplaza solo, en el tiempo que elijas, sin micrófono.',
     },
 
     cards: {
@@ -155,6 +159,16 @@ export const es: Messages = {
         restart: (app: string) => `Listo. Reinicia ${app} para usarlo`,
     },
 
+    library: {
+        search: 'Busca en tus guiones',
+        noMatches: 'Ningún guion tiene esas palabras',
+        empty: 'Aún no hay guiones',
+        open: 'Ábrelo en el teleprompter',
+        onScreen: 'En pantalla',
+        words: (n: number) => (n === 1 ? '1 palabra' : `${n} palabras`),
+        confirmDelete: '¿Borrar?',
+    },
+
     appearance: {
         title: 'Apariencia',
         opacity: 'Opacidad del fondo',
@@ -179,6 +193,22 @@ export const es: Messages = {
         failedTitle: 'No se pudo descargar el modelo de voz',
         retry: 'Reintentar',
         waiting: 'Esperando el modelo de voz…',
+    },
+
+    classic: {
+        title: 'Modo de lectura',
+        voice: 'Seguir mi voz',
+        classic: 'Desplazamiento continuo',
+        voiceHint: 'El texto avanza mientras lo lees en voz alta',
+        classicHint: 'El texto se desplaza solo en el tiempo que elijas, sin micrófono',
+        speed: 'Duración',
+        speedHint: 'Cuánto dura todo el guion, lo que fija la velocidad (↑ ↓ en la ventana)',
+        faster: 'Más corto (más rápido)',
+        slower: 'Más largo (más lento)',
+        modeVoice: 'Sigue tu voz · clic para desplazamiento continuo',
+        modeClassic: 'Desplazamiento continuo · clic para seguir tu voz',
+        auto: 'auto',
+        minutesHint: 'Vacío: lo que dura el guion a un ritmo normal',
     },
 
     scrolling: {
@@ -214,6 +244,14 @@ export const es: Messages = {
 
     textFiles: 'Texto',
     microphone: (id: string) => `Micrófono ${id}`,
+
+    errorNotice: {
+        title: 'No se pudo empezar a escuchar',
+        general:
+            'Revisa que el micrófono esté conectado y que ninguna otra app lo esté usando, y pulsa Iniciar de nuevo. Puedes elegir otro en el menú del micrófono.',
+        details: 'Detalle',
+        close: 'Cerrar',
+    },
 
     errors: {
         unsupported: 'Reconocimiento de voz no disponible',

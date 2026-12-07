@@ -14,6 +14,7 @@ export const it: Messages = {
         clearScript: 'Cancella copione',
         newScript: 'Nuovo copione',
         myScripts: 'I miei copioni',
+        allScripts: (n: number) => `Vedi tutti (${n})`,
         untitled: 'Copione senza titolo',
         deleteScript: 'Elimina questo copione',
         start: 'AVVIA',
@@ -52,6 +53,9 @@ export const it: Messages = {
         sectionReading: 'Lettura',
         sectionWindow: 'Finestra',
         sectionGeneral: 'Generale',
+        sectionShortcuts: 'Scorciatoie',
+        sectionAssistants: 'Assistenti IA',
+        sectionUpdates: 'Aggiornamenti',
     },
 
     tour: {
@@ -68,15 +72,15 @@ export const it: Messages = {
         language: 'Scegli la lingua in cui parlerai.',
         micTitle: 'Microfono',
         mic: 'Scegli quale microfono ascoltare e controllane il livello.',
-        lookTitle: 'Personalizzalo',
-        look: 'Dimensione del testo, colori, contrasto automatico e tipografia.',
         settingsTitle: 'Impostazioni',
         settings:
-            "Come scorre il testo, conto alla rovescia, nascondere durante la condivisione dello schermo, lingua dell'interfaccia e altro.",
+            'Dimensione del testo, colori e tipografia, come scorre il testo, tutti i tuoi copioni, scorciatoie e altro, in una finestra a parte.',
         canvasTitle: 'Modifica o salta',
         canvas: 'Fai clic su una parola per riprendere a leggere da lì. Fai di nuovo clic su di essa, o tra due parole, per modificare il copione proprio lì.',
         menuTitle: 'Barra degli strumenti',
         menu: 'Apri o chiudi la barra da qui. Tieni premuto il pulsante per spostare la finestra.',
+        modeTitle: 'Voce o scorrimento costante',
+        mode: 'Il testo segue la tua voce mentre leggi. Clicca qui per la modalità classica: scorre da solo, nel tempo scelto, senza microfono.',
     },
 
     cards: {
@@ -155,6 +159,16 @@ export const it: Messages = {
         restart: (app: string) => `Fatto. Riavvia ${app} per usarlo`,
     },
 
+    library: {
+        search: 'Cerca nei tuoi copioni',
+        noMatches: 'Nessun copione contiene queste parole',
+        empty: 'Ancora nessun copione',
+        open: 'Aprilo nel gobbo',
+        onScreen: 'Sullo schermo',
+        words: (n: number) => (n === 1 ? '1 parola' : `${n} parole`),
+        confirmDelete: 'Eliminare?',
+    },
+
     appearance: {
         title: 'Aspetto',
         opacity: 'Opacità dello sfondo',
@@ -179,6 +193,22 @@ export const it: Messages = {
         failedTitle: 'Il modello vocale non è stato scaricato',
         retry: 'Riprova',
         waiting: 'In attesa del modello vocale…',
+    },
+
+    classic: {
+        title: 'Modalità di lettura',
+        voice: 'Segui la mia voce',
+        classic: 'Scorrimento costante',
+        voiceHint: 'Il testo avanza mentre lo leggi ad alta voce',
+        classicHint: 'Il testo scorre da solo nel tempo scelto, senza microfono',
+        speed: 'Durata',
+        speedHint: 'Quanto dura tutto il testo, che fissa la velocità (↑ ↓ nella finestra)',
+        faster: 'Più breve (più veloce)',
+        slower: 'Più lungo (più lento)',
+        modeVoice: 'Segue la tua voce · clic per lo scorrimento costante',
+        modeClassic: 'Scorrimento costante · clic per seguire la tua voce',
+        auto: 'auto',
+        minutesHint: 'Vuoto: quanto dura il testo a un ritmo normale',
     },
 
     scrolling: {
@@ -213,6 +243,14 @@ export const it: Messages = {
 
     textFiles: 'Testo',
     microphone: (id: string) => `Microfono ${id}`,
+
+    errorNotice: {
+        title: "Impossibile iniziare l'ascolto",
+        general:
+            "Controlla che il microfono sia collegato e che nessun'altra app lo stia usando, poi premi di nuovo Avvia. Puoi sceglierne un altro nel menu del microfono.",
+        details: 'Dettagli',
+        close: 'Chiudi',
+    },
 
     errors: {
         unsupported: 'Riconoscimento vocale non disponibile',
