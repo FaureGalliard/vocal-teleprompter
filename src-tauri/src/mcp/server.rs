@@ -188,6 +188,8 @@ fn tools() -> Value {
                     "textAlign": { "type": "string", "enum": ["center", "left"] },
                     "scrolling": { "type": "string", "enum": ["ahead", "fixed"], "description": "ahead: the text holds still until the current line nears the bottom; fixed: the current line stays at one height" },
                     "linesBelow": { "type": "integer", "minimum": 1, "maximum": 6, "description": "In ahead scrolling, lines kept visible below the current one" },
+                    "readingMode": { "type": "string", "enum": ["voice", "classic"], "description": "voice: the text follows the speaker's voice; classic: it scrolls on its own at classicSpeed, no microphone" },
+                    "classicSpeed": { "type": "integer", "minimum": 40, "maximum": 300, "description": "Words per minute the text scrolls at in classic mode" },
                     "titleBar": { "type": "boolean", "description": "Show the title bar" },
                     "targetMinutes": { "type": "integer", "minimum": 0, "maximum": 180, "description": "Target duration of the talk; 0 turns it off" },
                     "countdownSeconds": { "type": "integer", "enum": [0, 3, 5, 10], "description": "Countdown before listening starts; 0 turns it off" },
