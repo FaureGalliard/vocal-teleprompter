@@ -53,7 +53,7 @@ function App() {
     const { isSpeechActive, isPaused, countdown } = session
     const { listening: isRecognizing, error, heard: heardText } = speech.recognition
 
-    const { classicMode, classic, changeSpeed } = useClassicMode(settings, session, script)
+    const { classicMode, classic, minutes, changeSpeed } = useClassicMode(settings, session, script)
 
     // Listening and editing exclude each other: the script must hold still
     const editAt = (caret: number | null) => {
@@ -248,13 +248,13 @@ function App() {
                             onPreviousCard={() => script.goToCard(currentCard - 1)}
                             onNextCard={() => script.goToCard(currentCard + 1)}
                             sessionActive={isSpeechActive}
-                            targetMinutes={settings.targetMinutes}
+                            targetMinutes={classicMode ? 0 : settings.targetMinutes}
                             {...pace}
                             clickThrough={settings.clickThrough}
                             heard={isSpeechActive && !isPaused ? heardText : ''}
                             error={error ? (t.errors[error] ?? error) : null}
                             countdown={countdown}
-                            classicSpeed={classicMode ? settings.classicSpeed : null}
+                            classicMinutes={classicMode ? minutes : null}
                             onSpeed={changeSpeed}
                         />
                     )}

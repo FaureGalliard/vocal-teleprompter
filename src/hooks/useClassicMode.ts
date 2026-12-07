@@ -1,4 +1,4 @@
-import { CLASSIC_SPEED, clampSpeed } from '../lib/classic'
+import { classicMinutes, speedFor, stepMinutes } from '../lib/classic'
 import type { ClassicScroll } from './useClassicScroll'
 import type { useListeningSession } from './useListeningSession'
 import type { useScript } from './useScript'
@@ -13,16 +13,17 @@ export function useClassicMode(
     script: ReturnType<typeof useScript>,
 ) {
     const classicMode = settings.readingMode === 'classic'
+    const minutes = classicMinutes(settings.classicMinutes, script.words.length)
     const classic: ClassicScroll | null = classicMode
         ? {
               running: session.isSpeechActive && !session.isPaused,
-              speed: settings.classicSpeed,
+              speed: speedFor(minutes, script.words.length),
               line: settings.scrolling.mode === 'fixed' ? settings.scrolling.anchor : 0,
               onPosition: script.jumpTo,
               onEnd: () => session.setIsPaused(true),
           }
         : null
-    const changeSpeed = (faster: 1 | -1) =>
-        settings.setClassicSpeed((v) => clampSpeed(v + faster * CLASSIC_SPEED.step))
-    return { classicMode, classic, changeSpeed }
+    // From what is shown, which may be the script's own length
+    const changeSpeed = (faster: 1 | -1) => settings.setClassicMinutes(stepMinutes(minutes, faster))
+    return { classicMode, classic, minutes, changeSpeed }
 }

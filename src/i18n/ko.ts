@@ -182,15 +182,17 @@ export const ko: Messages = {
     classic: {
         title: '읽기 모드',
         voice: '내 목소리 따라가기',
-        classic: '일정한 속도로 스크롤',
+        classic: '일정한 시간에 맞춰 스크롤',
         voiceHint: '소리 내어 읽으면 텍스트가 따라 움직입니다',
         classicHint: '마이크 없이 정한 속도로 텍스트가 저절로 스크롤됩니다',
-        speed: '속도',
-        speedHint: '스크롤 속도 (창에서 ↑ ↓)',
-        faster: '빠르게',
-        slower: '느리게',
+        speed: '길이',
+        speedHint: '원고 전체에 걸리는 시간이 속도를 정합니다 (창에서 ↑ ↓)',
+        faster: '더 짧게 (더 빠르게)',
+        slower: '더 길게 (더 느리게)',
         modeVoice: '목소리를 따라감 · 클릭하면 일정한 속도로 스크롤',
         modeClassic: '일정한 속도로 스크롤 · 클릭하면 목소리를 따라감',
+        auto: '자동',
+        minutesHint: '비워 두면: 보통 속도로 읽는 데 걸리는 시간',
     },
 
     scrolling: {

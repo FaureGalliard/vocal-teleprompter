@@ -6,6 +6,7 @@ import type { useScript } from './useScript'
 import type { Settings } from './useSettings'
 import { useSpeechModel } from './useSpeechModel'
 import { useSpeechRecognition } from './useSpeechRecognition'
+import { classicMinutes, speedFor } from '../lib/classic'
 
 // Everything between the microphone and the script: the speech model, the
 // listening session, recognition and the speaker's pace
@@ -54,8 +55,14 @@ export function useSpeech({
         sessionActive: session.isSpeechActive,
         spokenWords: script.currentWordIndex + 1,
         totalWords: script.words.length,
-        targetMinutes: settings.targetMinutes,
-        fixedWpm: classic ? settings.classicSpeed : null,
+        // Classic mode keeps the pace it is set to: no target to tell about
+        targetMinutes: classic ? 0 : settings.targetMinutes,
+        fixedWpm: classic
+            ? speedFor(
+                  classicMinutes(settings.classicMinutes, script.words.length),
+                  script.words.length,
+              )
+            : null,
     })
 
     return { microphones, refreshMicrophones, activeMic, model, session, recognition, pace }

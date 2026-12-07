@@ -37,7 +37,7 @@ assistant starts a new one.
 
 ## Settings
 - Reading: reading mode (follow the voice, or classic: a steady scroll at \
-a chosen speed in words per minute, no microphone; also the second button \
+a speed set by how many minutes the whole script should take, no microphone; also the second button \
 of the toolbar), scrolling (ahead: the text moves only as the current line nears \
 the bottom, keeping some lines visible under it; fixed: the current line \
 stays at a chosen height), reading line (fixed mode), countdown, target \
@@ -68,7 +68,7 @@ Ctrl+Alt+K or from the tray icon.
 ## Shortcuts
 In the window: Space start/pause, Esc stop, arrows move a word, PageUp and \
 PageDown change slide, + and - change the text size. In classic mode the up \
-and down arrows change the speed instead.
+and down arrows make it faster or slower, half a minute at a time.
 Global (from any app, by default): Ctrl+Alt+Space start/pause, \
 Ctrl+Alt+Left/Right previous/next slide, Ctrl+Alt+H show/hide the window, \
 Ctrl+Alt+K click-through.

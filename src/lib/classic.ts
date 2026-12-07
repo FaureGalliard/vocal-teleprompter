@@ -1,14 +1,38 @@
 // Classic mode: the script scrolls on its own at a steady speed, no
-// microphone, the way a plain teleprompter does. The speed is set in words
-// per minute, like a speaking rate, and turned into pixels per second from
-// how much height the words take, so it holds when the text size changes.
+// microphone, the way a plain teleprompter does. What is set is how long
+// the reading should last; the speed follows from it in words per minute,
+// turned into pixels per second from how much height the words take, so it
+// holds when the text size changes.
 
 export type ReadingMode = 'voice' | 'classic'
 
-export const CLASSIC_SPEED = { min: 40, max: 300, step: 10, initial: 130 }
+// Minutes the reading lasts; 0 means as long as the script takes at an
+// ordinary speaking rate
+export const CLASSIC_MINUTES = { min: 0.5, max: 180, step: 0.5 }
 
-export const clampSpeed = (wpm: number) =>
-    Math.max(CLASSIC_SPEED.min, Math.min(CLASSIC_SPEED.max, Math.round(wpm)))
+// Ordinary speaking rate, for scripts with no duration set
+export const SPEAKING_WPM = 130
+
+export const clampMinutes = (minutes: number) =>
+    Math.max(
+        CLASSIC_MINUTES.min,
+        Math.min(
+            CLASSIC_MINUTES.max,
+            Math.round(minutes / CLASSIC_MINUTES.step) * CLASSIC_MINUTES.step,
+        ),
+    )
+
+// How long the reading lasts: the minutes set, or else the script's own
+// length at an ordinary speaking rate, in half minutes
+export const classicMinutes = (set: number, words: number) =>
+    set > 0 ? clampMinutes(set) : clampMinutes(words / SPEAKING_WPM)
+
+// Words per minute that read `words` in `minutes`
+export const speedFor = (minutes: number, words: number) => (minutes > 0 ? words / minutes : 0)
+
+// A step faster (shorter) or slower (longer) from `minutes`
+export const stepMinutes = (minutes: number, faster: 1 | -1) =>
+    clampMinutes(minutes - faster * CLASSIC_MINUTES.step)
 
 // Average height per word, from the tops of the words in reading order
 // (the last line counted too, by `lineHeight`)

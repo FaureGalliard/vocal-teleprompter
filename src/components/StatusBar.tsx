@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { useT } from '../i18n'
 import { formatDuration, type PaceStatus } from '../hooks/usePace'
-import { CLASSIC_SPEED } from '../lib/classic'
+import { CLASSIC_MINUTES } from '../lib/classic'
 
 interface StatusBarProps {
     bottom: number
@@ -32,8 +32,9 @@ interface StatusBarProps {
     error: string | null
     // Seconds left before listening starts
     countdown: number | null
-    // Words per minute in classic mode, null while following the voice
-    classicSpeed: number | null
+    // Minutes classic mode takes to go through the script, null while
+    // following the voice
+    classicMinutes: number | null
     onSpeed: (faster: 1 | -1) => void
 }
 
@@ -69,7 +70,7 @@ export default function StatusBar({
     heard,
     error,
     countdown,
-    classicSpeed,
+    classicMinutes,
     onSpeed,
 }: StatusBarProps) {
     const t = useT()
@@ -175,24 +176,28 @@ export default function StatusBar({
                     </div>
                 )}
 
-                {classicSpeed !== null && (
-                    // The speed, at hand while the text scrolls
+                {classicMinutes !== null && (
+                    // How long the scroll takes, and so its speed, at hand
+                    // while the text scrolls: shorter is faster
                     <div
                         className={`${pill} pointer-events-auto tabular-nums`}
                         title={t.classic.speedHint}>
                         <button
-                            onClick={() => onSpeed(-1)}
-                            disabled={classicSpeed <= CLASSIC_SPEED.min}
-                            title={t.classic.slower}
+                            onClick={() => onSpeed(1)}
+                            disabled={classicMinutes <= CLASSIC_MINUTES.min}
+                            title={t.classic.faster}
                             className={arrow}>
                             <Minus size={11} />
                         </button>
                         <Gauge size={11} />
-                        <span className="px-0.5 text-white">{t.pace.wpm(classicSpeed)}</span>
+                        <span className="px-0.5 text-white">
+                            {formatDuration(classicMinutes * 60000)}
+                        </span>
+                        {wpm !== null && <span>· {t.pace.wpm(Math.round(wpm))}</span>}
                         <button
-                            onClick={() => onSpeed(1)}
-                            disabled={classicSpeed >= CLASSIC_SPEED.max}
-                            title={t.classic.faster}
+                            onClick={() => onSpeed(-1)}
+                            disabled={classicMinutes >= CLASSIC_MINUTES.max}
+                            title={t.classic.slower}
                             className={arrow}>
                             <Plus size={11} />
                         </button>
@@ -208,7 +213,7 @@ export default function StatusBar({
                                     {formatDuration(elapsedMs)}
                                     {target && ` / ${target}`}
                                 </span>
-                                {wpm !== null && classicSpeed === null && (
+                                {wpm !== null && classicMinutes === null && (
                                     <span>· {t.pace.wpm(Math.round(wpm))}</span>
                                 )}
                                 <span>· {t.pace.left(formatDuration(remainingMs))}</span>

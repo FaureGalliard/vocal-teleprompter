@@ -1,5 +1,5 @@
 import { Gauge, Hourglass, MoveVertical, ScanLine, Timer } from 'lucide-react'
-import { CLASSIC_SPEED, type ReadingMode } from '../lib/classic'
+import { CLASSIC_MINUTES, type ReadingMode } from '../lib/classic'
 import { useT } from '../i18n'
 import type { Settings } from '../hooks/useSettings'
 import Switch from './Switch'
@@ -51,7 +51,7 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
         setTargetMinutes: onTargetMinutesChange,
     } = settings
     const onToggleReadingLine = () => settings.setReadingLine((v) => !v)
-    const { readingMode, classicSpeed } = settings
+    const { readingMode, classicMinutes } = settings
     const t = useT()
     return (
         <>
@@ -76,20 +76,33 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                     onChange={settings.setReadingMode}
                 />
                 {readingMode === 'classic' && (
+                    // How long the whole script takes sets the speed; left
+                    // empty, as long as reading it at an ordinary rate
                     <label className="flex flex-col gap-1 pl-[26px] text-[10px] text-white/60">
-                        <span className="flex justify-between">
+                        <span className="flex items-center justify-between gap-2">
                             {t.classic.speed}
-                            <span className="tabular-nums">{t.pace.wpm(classicSpeed)}</span>
+                            <span className="flex items-center gap-1 bg-white/10 rounded-md px-2 py-1">
+                                <input
+                                    type="number"
+                                    min={CLASSIC_MINUTES.min}
+                                    max={CLASSIC_MINUTES.max}
+                                    step={CLASSIC_MINUTES.step}
+                                    value={classicMinutes || ''}
+                                    placeholder={t.classic.auto}
+                                    onChange={(e) => {
+                                        const val = parseFloat(e.target.value)
+                                        settings.setClassicMinutes(
+                                            isNaN(val)
+                                                ? 0
+                                                : Math.max(0, Math.min(CLASSIC_MINUTES.max, val)),
+                                        )
+                                    }}
+                                    className="w-10 text-[11px] text-white bg-transparent text-right focus:outline-none placeholder:text-white/40"
+                                />
+                                <span className="text-[10px] text-white/40">min</span>
+                            </span>
                         </span>
-                        <input
-                            type="range"
-                            min={CLASSIC_SPEED.min}
-                            max={CLASSIC_SPEED.max}
-                            step={CLASSIC_SPEED.step}
-                            value={classicSpeed}
-                            onChange={(e) => settings.setClassicSpeed(Number(e.target.value))}
-                            className="accent-[#445ade]"
-                        />
+                        <span className="text-white/40 leading-snug">{t.classic.minutesHint}</span>
                     </label>
                 )}
             </div>
@@ -190,25 +203,30 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                 </select>
             </Row>
 
-            <Row
-                icon={<Timer size={14} />}
-                label={t.settings.targetDuration}
-                hint={t.settings.targetDurationHint}>
-                <div className="flex items-center gap-1 bg-white/10 rounded-md px-2 py-1">
-                    <input
-                        type="number"
-                        min={0}
-                        max={180}
-                        value={targetMinutes}
-                        onChange={(e) => {
-                            const val = parseInt(e.target.value)
-                            onTargetMinutesChange(isNaN(val) ? 0 : Math.max(0, Math.min(180, val)))
-                        }}
-                        className="w-8 text-[11px] text-white bg-transparent text-right focus:outline-none"
-                    />
-                    <span className="text-[10px] text-white/40">min</span>
-                </div>
-            </Row>
+            {/* Classic mode's own duration is its target */}
+            {readingMode !== 'classic' && (
+                <Row
+                    icon={<Timer size={14} />}
+                    label={t.settings.targetDuration}
+                    hint={t.settings.targetDurationHint}>
+                    <div className="flex items-center gap-1 bg-white/10 rounded-md px-2 py-1">
+                        <input
+                            type="number"
+                            min={0}
+                            max={180}
+                            value={targetMinutes}
+                            onChange={(e) => {
+                                const val = parseInt(e.target.value)
+                                onTargetMinutesChange(
+                                    isNaN(val) ? 0 : Math.max(0, Math.min(180, val)),
+                                )
+                            }}
+                            className="w-8 text-[11px] text-white bg-transparent text-right focus:outline-none"
+                        />
+                        <span className="text-[10px] text-white/40">min</span>
+                    </div>
+                </Row>
+            )}
         </>
     )
 }

@@ -14,18 +14,18 @@ const fakeSettings = () => {
 describe('applySettings: classic mode', () => {
     it('switches the reading mode and the speed', () => {
         const { settings, setters } = fakeSettings()
-        const result = applySettings(settings, { readingMode: 'classic', classicSpeed: 150 })
-        expect(result.applied).toEqual(['readingMode', 'classicSpeed'])
+        const result = applySettings(settings, { readingMode: 'classic', classicMinutes: 2.5 })
+        expect(result.applied).toEqual(['readingMode', 'classicMinutes'])
         expect(setters.setReadingMode).toHaveBeenCalledWith('classic')
-        expect(setters.setClassicSpeed).toHaveBeenCalledWith(150)
+        expect(setters.setClassicMinutes).toHaveBeenCalledWith(2.5)
     })
 
     it('leaves out an unknown mode and a speed out of range', () => {
         const { settings, setters } = fakeSettings()
-        const result = applySettings(settings, { readingMode: 'fast', classicSpeed: 1000 })
-        expect(result.ignored).toEqual(['readingMode', 'classicSpeed'])
+        const result = applySettings(settings, { readingMode: 'fast', classicMinutes: 500 })
+        expect(result.ignored).toEqual(['readingMode', 'classicMinutes'])
         // Never even looked up
         expect(setters.setReadingMode).toBeUndefined()
-        expect(setters.setClassicSpeed).toBeUndefined()
+        expect(setters.setClassicMinutes).toBeUndefined()
     })
 })

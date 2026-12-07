@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { clampSpeed, pixelsPerSecond, pixelsPerWord, wordBefore } from './classic'
+import {
+    classicMinutes,
+    pixelsPerSecond,
+    pixelsPerWord,
+    speedFor,
+    stepMinutes,
+    wordBefore,
+} from './classic'
 
 // Three lines 40 px apart, three words on each
 const tops = [0, 0, 0, 40, 40, 40, 80, 80, 80]
@@ -35,10 +42,30 @@ describe('speed', () => {
         // 120 wpm is 2 words a second
         expect(pixelsPerSecond(120, 10)).toBe(20)
     })
+})
 
-    it('keeps the speed in range and whole', () => {
-        expect(clampSpeed(5)).toBe(40)
-        expect(clampSpeed(1000)).toBe(300)
-        expect(clampSpeed(131.6)).toBe(132)
+describe('duration', () => {
+    it('takes the minutes set, in half minutes', () => {
+        expect(classicMinutes(3, 500)).toBe(3)
+        expect(classicMinutes(2.3, 500)).toBe(2.5)
+    })
+
+    it('lasts as long as the script at a speaking rate when none is set', () => {
+        // 390 words at 130 wpm
+        expect(classicMinutes(0, 390)).toBe(3)
+        // Never shorter than half a minute
+        expect(classicMinutes(0, 5)).toBe(0.5)
+    })
+
+    it('gives the speed that reads the script in that time', () => {
+        expect(speedFor(3, 390)).toBe(130)
+        expect(speedFor(0, 390)).toBe(0)
+    })
+
+    it('steps faster by shortening the time, within range', () => {
+        expect(stepMinutes(3, 1)).toBe(2.5)
+        expect(stepMinutes(3, -1)).toBe(3.5)
+        expect(stepMinutes(0.5, 1)).toBe(0.5)
+        expect(stepMinutes(180, -1)).toBe(180)
     })
 })
