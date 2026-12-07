@@ -4,6 +4,12 @@ What's new in each version of Vocal Teleprompter, latest first. The full notes a
 [docs/releases](docs/releases), and the downloads on the
 [Releases](https://github.com/FaureGalliard/vocal-teleprompter/releases) page.
 
+## 1.7.2 (2026-12-06)
+
+The Windows installer brings WebView2 with it, so the app opens on PCs that lacked it, and
+Claude finds the app on its own right after installing it.
+[Full notes](docs/releases/v1.7.2.md)
+
 ## 1.7.1 (2026-10-31)
 
 Live frosted glass on Windows: a video or a window dragged behind the prompter stays soft

@@ -223,6 +223,17 @@ pub fn run() {
             if let Err(e) = mcp::bridge::start(app.handle()) {
                 eprintln!("AI connector bridge unavailable: {e}");
             }
+            // Claude finds the app on its own, right after it is installed
+            let record = app
+                .path()
+                .app_data_dir()
+                .map(|dir| dir.join("assistants-connected.json"));
+            std::thread::spawn(move || {
+                mcp::clients::repair_stale_entries();
+                if let Ok(record) = record {
+                    mcp::clients::connect_found_clients(&record);
+                }
+            });
             let show = MenuItem::with_id(app, "show", "Show", true, None::<&str>)?;
             let hide = MenuItem::with_id(app, "hide", "Hide", true, None::<&str>)?;
             // Way back out of click-through mode, since the window takes no clicks then

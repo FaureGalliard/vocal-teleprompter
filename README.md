@@ -20,7 +20,7 @@ runs offline, on Windows and Linux.
 
 ## ⬇️ Download for [Windows](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter-Setup.exe) · [Linux](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage)
 
-Version **1.7.1** · [What's new](CHANGELOG.md)
+Version **1.7.2** · [What's new](CHANGELOG.md)
 
 ![Vocal Teleprompter over a presentation](docs/media/hero.png)
 
@@ -73,8 +73,9 @@ prompter's own Shell extension does it (see Download).
 ## 🤖 Ask Claude for your script
 
 Ask *"Prepare a 2-minute talk about Linux, one card per slide"* and the script lands in the
-prompter, split into slides and sized to your time. Connect Claude Desktop, Claude Code,
-Cursor or VS Code in one click from **Settings → AI connector**.
+prompter, split into slides and sized to your time. Claude Desktop and Claude Code find the
+app on their own once it is installed (restart Claude if it was open); Cursor and VS Code
+connect in one click from **Settings → AI connector**.
 [How it works →](docs/mcp.md)
 
 https://github.com/user-attachments/assets/a4621cb4-0d02-4508-ba94-87fa80212288
