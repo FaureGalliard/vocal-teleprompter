@@ -17,9 +17,36 @@ fn current_exe() -> Result<PathBuf, String> {
     }
 }
 
+/// The Flatpak this app runs in, if it does: the assistants run outside it,
+/// where its own path means nothing, so they start it through flatpak
+fn flatpak_id() -> Option<String> {
+    std::env::var("FLATPAK_ID").ok().filter(|id| !id.is_empty())
+}
+
+/// The command and arguments that start this app as an MCP server
+fn launch(flatpak: Option<&str>, exe: &Path) -> (String, Vec<String>) {
+    match flatpak {
+        Some(id) => (
+            "flatpak".into(),
+            vec!["run".into(), id.into(), "--mcp".into()],
+        ),
+        None => (exe.to_string_lossy().into_owned(), vec!["--mcp".into()]),
+    }
+}
+
+/// The user's config folder on the computer itself: inside a Flatpak the
+/// usual one is the app's own, which no assistant reads
+fn config_dir() -> Option<PathBuf> {
+    match flatpak_id() {
+        Some(_) => dirs::home_dir().map(|home| home.join(".config")),
+        None => dirs::config_dir(),
+    }
+}
+
 fn server_entry(client: &str) -> Result<Value, String> {
     let exe = current_exe()?;
-    let mut entry = json!({ "command": exe.to_string_lossy(), "args": ["--mcp"] });
+    let (command, args) = launch(flatpak_id().as_deref(), &exe);
+    let mut entry = json!({ "command": command, "args": args });
     // VS Code and Claude Code spell out the transport
     if client == "vscode" || client == "claude-code" {
         entry["type"] = json!("stdio");
@@ -32,7 +59,7 @@ fn targets(client: &str) -> Result<(Vec<PathBuf>, &'static str), String> {
     let missing = || "Could not find the user folders".to_string();
     match client {
         "claude" => {
-            let mut paths = vec![dirs::config_dir().ok_or_else(missing)?.join("Claude")];
+            let mut paths = vec![config_dir().ok_or_else(missing)?.join("Claude")];
             // The Microsoft Store build of Claude keeps its config in its package folder
             if let Some(local) = dirs::data_local_dir() {
                 if let Ok(entries) = std::fs::read_dir(local.join("Packages")) {
@@ -71,7 +98,7 @@ fn targets(client: &str) -> Result<(Vec<PathBuf>, &'static str), String> {
             "mcpServers",
         )),
         "vscode" => Ok((
-            vec![dirs::config_dir()
+            vec![config_dir()
                 .ok_or_else(missing)?
                 .join("Code")
                 .join("User")
@@ -218,8 +245,9 @@ pub fn mcp_config_snippet() -> Result<String, String> {
 /// the file they name is gone, as after reinstalling it in another folder or
 /// downloading a newer AppImage, so the user does not have to connect again
 pub fn repair_stale_entries() {
-    // A dev build would hijack the configs of the installed app
-    if cfg!(debug_assertions) {
+    // A dev build would hijack the configs of the installed app; a Flatpak
+    // is started by its id, which never goes stale
+    if cfg!(debug_assertions) || flatpak_id().is_some() {
         return;
     }
     let Ok(exe) = current_exe() else {
@@ -412,6 +440,33 @@ mod auto_tests {
         assert_eq!(
             to_connect(&["claude"], &["claude-code".to_string()]),
             ["claude"]
+        );
+    }
+}
+
+#[cfg(test)]
+mod launch_tests {
+    use super::launch;
+    use std::path::Path;
+
+    #[test]
+    fn starts_the_app_itself_outside_a_flatpak() {
+        let (command, args) = launch(None, Path::new("/opt/vt/vocal-teleprompter"));
+        assert_eq!(command, "/opt/vt/vocal-teleprompter");
+        assert_eq!(args, ["--mcp"]);
+    }
+
+    #[test]
+    fn starts_a_flatpak_through_flatpak_run() {
+        // Its own path, /app/bin/..., only exists inside the sandbox
+        let (command, args) = launch(
+            Some("io.github.FaureGalliard.VocalTeleprompter"),
+            Path::new("/app/bin/vocal-teleprompter"),
+        );
+        assert_eq!(command, "flatpak");
+        assert_eq!(
+            args,
+            ["run", "io.github.FaureGalliard.VocalTeleprompter", "--mcp"]
         );
     }
 }
