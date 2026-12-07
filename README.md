@@ -20,7 +20,7 @@ runs offline, on Windows and Linux.
 
 ## ⬇️ Download for [Windows](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter-Setup.exe) · [Linux](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage)
 
-Version **1.7.2** · [What's new](CHANGELOG.md)
+Version **1.8.0** · [What's new](CHANGELOG.md)
 
 ![Vocal Teleprompter over a presentation](docs/media/hero.png)
 
@@ -84,6 +84,7 @@ https://github.com/user-attachments/assets/a4621cb4-0d02-4508-ba94-87fa80212288
 
 ![The toolbar, below the prompter](docs/media/toolbar.png)
 
+- ⏯️ **Classic mode**: no microphone, a steady scroll that takes as long as you set.
 - 🃏 **Slide cards**: put `---` between slides; it moves to the next one as you finish.
 - ⏱️ **Pace**: time left, words per minute, and a nudge to speed up or slow down.
 - ⏳ **Countdown** before it starts listening, so you can look at the camera.
@@ -119,7 +120,6 @@ macOS is next, see the roadmap. What's new in each version: the [changelog](CHAN
 
 ## 🗺️ Roadmap
 
-- ⏱️ **Classic mode**: a steady scroll at the speed you set, no microphone needed
 - 🍎 **macOS**
 - 🐧 **Linux** on the AUR and Flathub
 - 🪟 **winget** and the **Microsoft Store**

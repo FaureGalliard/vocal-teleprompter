@@ -7,6 +7,11 @@ Back to the [README](../README.md).
   most from what is right behind it, so the prompter can sit anywhere on your slides. The
   glass follows a video or a dragged window at once, on Windows 10 and 11 and on GNOME with
   its extension; the letters follow as soon as what is behind changes.
+- ⏯️ **Classic mode**, for a plain teleprompter: the text scrolls on its own, smoothly,
+  with no microphone. Set how long the whole script should take (or leave it at the
+  script's own length at an ordinary pace) and the speed follows; change it on the fly with
+  the − and + of the bottom bar or the up and down arrows. Switch modes with the second
+  button of the toolbar or in Settings → Reading.
 - 🃏 **Slide cards**: put a line with `---` between slides and each part becomes a card.
   The current card stands out, the bottom bar shows *Slide 3 / 12*, and it moves on as
   soon as you say the last word of the slide.
@@ -45,8 +50,8 @@ Back to the [README](../README.md).
 - 📚 **A library of your scripts**: the script menu lists them, latest first, to switch
   between them, start a new one or delete one. The script on screen is saved as you edit.
 - 🌐 **Interface in the same 9 languages** (English by default), tray menu included.
-- ⚙️ **Settings panel** behind the gear button, grouped into **Reading** (scrolling,
-  reading line, countdown, target duration), **Window** (hiding from screen sharing,
+- ⚙️ **Settings panel** behind the gear button, grouped into **Reading** (voice or classic
+  mode, scrolling, reading line, countdown, target duration), **Window** (hiding from screen sharing,
   click-through, title bar) and **General** (interface language, AI connector, global
   shortcuts, updates and a reset to defaults).
 - 🎓 **Guided tour** on first launch (replay it any time from the script menu).
@@ -72,8 +77,8 @@ Back to the [README](../README.md).
 |---|---|
 | `Space` | Start listening / pause / resume |
 | `Esc` | Stop listening |
-| `→` `↓` | Next word |
-| `←` `↑` | Previous word |
+| `→` `↓` | Next word (in classic mode, `↓` slows the scroll down) |
+| `←` `↑` | Previous word (in classic mode, `↑` speeds the scroll up) |
 | `PageDown` / `PageUp` | Next / previous slide card (10 words without cards) |
 | `+` / `-` | Bigger / smaller text |
 
