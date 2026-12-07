@@ -64,7 +64,7 @@ export default function MicrophoneMenu({
                 open={open}
                 width={256}
                 className="flex flex-col py-1">
-                <span className="px-4 pt-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-white/40">
+                <span className="px-4 pt-2 pb-1 text-ui-hint font-medium uppercase tracking-wide text-white/40">
                     {t.mic.title}
                 </span>
                 {[
@@ -83,7 +83,7 @@ export default function MicrophoneMenu({
                             close()
                         }}
                         title={mic.name}
-                        className={`flex items-center gap-2 px-4 py-1.5 text-[11px] text-left transition-colors ${
+                        className={`flex items-center gap-2 px-4 py-1.5 text-ui text-left transition-colors ${
                             selected === mic.id
                                 ? 'text-white'
                                 : 'text-white/70 hover:bg-white/10 hover:text-white'
@@ -96,7 +96,7 @@ export default function MicrophoneMenu({
                     </button>
                 ))}
                 {microphones.length === 0 && (
-                    <span className="px-4 py-1.5 text-[11px] text-white/30">
+                    <span className="px-4 py-1.5 text-ui text-white/30">
                         {t.toolbar.noMicrophones}
                     </span>
                 )}
@@ -108,7 +108,7 @@ export default function MicrophoneMenu({
                         style={{ width: `${Math.round(level * 100)}%` }}
                     />
                 </div>
-                <span className="px-4 pb-2 text-[10px] text-white/40">{t.mic.level}</span>
+                <span className="px-4 pb-2 text-ui-hint text-white/40">{t.mic.level}</span>
             </Popover>
         </div>
     )

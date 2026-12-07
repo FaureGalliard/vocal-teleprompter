@@ -328,7 +328,7 @@ export default function Canvas({
                 // In the status row (hidden while editing), so the text does
                 // not shift down when editing starts
                 <p
-                    className="fixed left-3 h-6 flex items-center justify-center text-[11px] opacity-50 pointer-events-none truncate"
+                    className="fixed left-3 h-6 flex items-center justify-center text-ui opacity-50 pointer-events-none truncate"
                     style={{
                         bottom: (titleBarPosition === 'bottom' ? titleBarHeight : 0) + 6,
                         right: 44,

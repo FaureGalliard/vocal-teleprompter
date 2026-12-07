@@ -18,7 +18,7 @@ import { ghost, ICON, iconBtn, primary } from './BarButton'
 import { BarTooltip, Popover } from './Popover'
 
 const menuItem =
-    'flex items-center gap-2.5 px-4 py-2 text-[11px] text-left text-white/80 hover:bg-white/10 hover:text-white transition-colors'
+    'flex items-center gap-2.5 px-4 py-2 text-ui text-left text-white/80 hover:bg-white/10 hover:text-white transition-colors'
 
 // The script actions, used before reading rather than during it, with their
 // names spelled out, and the saved scripts to switch between; while editing
@@ -110,7 +110,7 @@ export default function ScriptMenu({
                     {t.toolbar.clearScript}
                 </button>
                 <div className="h-px my-1 bg-white/10" />
-                <span className="px-4 pt-1.5 pb-1 text-[10px] font-medium uppercase tracking-wide text-white/40">
+                <span className="px-4 pt-1.5 pb-1 text-ui-hint font-medium uppercase tracking-wide text-white/40">
                     {t.toolbar.myScripts}
                 </span>
                 <div className="max-h-48 overflow-y-auto flex flex-col">

@@ -1,5 +1,28 @@
 @import 'tailwindcss';
 
+/* Interface text, scaled by --ui with the screen (see lib/uiScale.ts); the
+   script's own text has the size the user picks. Lines kept tight so the
+   text fits its rows at any scale */
+:root {
+    --ui: 1;
+}
+@utility text-ui-hint {
+    font-size: calc(12px * var(--ui));
+    line-height: 1.25;
+}
+@utility text-ui {
+    font-size: calc(13px * var(--ui));
+    line-height: 1.25;
+}
+@utility text-ui-title {
+    font-size: calc(14px * var(--ui));
+    line-height: 1.25;
+}
+@utility text-ui-big {
+    font-size: calc(16px * var(--ui));
+    line-height: 1.25;
+}
+
 ::-webkit-scrollbar {
     display: none;
 }
@@ -13,15 +36,15 @@
     font-family: inherit;
 }
 .vt-tour .driver-popover-title {
-    font-size: 14px;
+    font-size: calc(15px * var(--ui));
     font-weight: 600;
 }
 .vt-tour .driver-popover-description {
-    font-size: 12px;
+    font-size: calc(13px * var(--ui));
     color: rgb(255 255 255 / 0.7);
 }
 .vt-tour .driver-popover-progress-text {
-    font-size: 11px;
+    font-size: calc(12px * var(--ui));
     color: rgb(255 255 255 / 0.4);
 }
 .vt-tour .driver-popover-close-btn {
@@ -36,7 +59,7 @@
     border: none;
     border-radius: 9999px;
     padding: 4px 12px;
-    font-size: 11px;
+    font-size: calc(12px * var(--ui));
     text-shadow: none;
 }
 .vt-tour .driver-popover-footer-btn:hover {

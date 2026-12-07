@@ -48,7 +48,7 @@ const RADIUS = 6
 const RING = 2 * Math.PI * RADIUS
 
 const pill =
-    'flex items-center gap-1 h-6 px-1 rounded-full bg-[#1a1a1a]/80 text-white/70 text-[10px]'
+    'flex items-center gap-1 h-6 px-1 rounded-full bg-[#1a1a1a]/80 text-white/70 text-ui-hint'
 const arrow =
     'flex items-center justify-center w-5 h-5 rounded-full hover:bg-white/15 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors'
 
@@ -112,7 +112,7 @@ export default function StatusBar({
                             transition={{ duration: 1, ease: 'linear' }}
                         />
                     </svg>
-                    <span className="text-[14px] font-semibold tabular-nums">{countdown}</span>
+                    <span className="text-ui-big font-semibold tabular-nums">{countdown}</span>
                 </div>
             )}
             <div

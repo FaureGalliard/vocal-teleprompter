@@ -12,7 +12,7 @@ interface TypographyControlsProps {
 const WEIGHTS: Typography['weight'][] = [400, 600, 700]
 
 const segment = (active: boolean) =>
-    `flex-1 h-6 rounded-md text-[10px] transition-colors ${
+    `flex-1 h-6 rounded-md text-ui-hint transition-colors ${
         active ? 'bg-[#445ade] text-white' : 'bg-white/10 text-white/70 hover:bg-white/20'
     }`
 
@@ -32,7 +32,7 @@ export default function TypographyControls({
                         key={font}
                         onClick={() => set({ font })}
                         style={{ fontFamily: FONTS[font] }}
-                        className={`h-7 rounded-md text-[12px] transition-colors ${
+                        className={`h-7 rounded-md text-ui transition-colors ${
                             value.font === font
                                 ? 'bg-[#445ade] text-white'
                                 : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -105,7 +105,7 @@ export default function TypographyControls({
 
             <button
                 onClick={() => onChange(DEFAULT_TYPOGRAPHY)}
-                className="flex items-center gap-1.5 text-[10px] text-white/40 hover:text-white transition-colors">
+                className="flex items-center gap-1.5 text-ui-hint text-white/40 hover:text-white transition-colors">
                 <RotateCcw size={10} />
                 {t.typography.reset}
             </button>

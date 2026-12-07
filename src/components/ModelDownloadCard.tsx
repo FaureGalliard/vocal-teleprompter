@@ -42,17 +42,17 @@ export default function ModelDownloadCard({
                                 size={16}
                                 className={failed ? 'text-red-400' : 'text-[#7698fe]'}
                             />
-                            <span className="text-[13px] font-medium">
+                            <span className="text-ui-title font-medium">
                                 {failed ? t.speechModel.failedTitle : t.speechModel.title(language)}
                             </span>
                         </div>
-                        <span className="text-[11px] text-white/50 leading-snug">
+                        <span className="text-ui text-white/50 leading-snug">
                             {failed ? t.speechModel.failed : t.speechModel.hint}
                         </span>
                         {failed ? (
                             <button
                                 onClick={onRetry}
-                                className="flex items-center justify-center gap-1.5 h-8 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-[12px] transition-colors">
+                                className="flex items-center justify-center gap-1.5 h-8 rounded-full bg-[#445ade] hover:bg-[#3448c5] text-ui transition-colors">
                                 <RotateCcw size={12} />
                                 {t.speechModel.retry}
                             </button>
@@ -64,7 +64,7 @@ export default function ModelDownloadCard({
                                         style={{ width: `${Math.round(progress * 100)}%` }}
                                     />
                                 </div>
-                                <div className="flex justify-between text-[10px] text-white/50 tabular-nums">
+                                <div className="flex justify-between text-ui-hint text-white/50 tabular-nums">
                                     <span>{Math.round(progress * 100)}%</span>
                                     {total > 0 && (
                                         <span>

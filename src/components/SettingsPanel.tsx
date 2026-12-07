@@ -187,13 +187,13 @@ export default function SettingsPanel({
                             setOpen(false)
                             onShowTutorial()
                         }}
-                        className="flex items-center gap-2 text-[11px] text-white/50 hover:text-white transition-colors">
+                        className="flex items-center gap-2 text-ui text-white/50 hover:text-white transition-colors">
                         <GraduationCap size={12} />
                         {t.settings.tutorial}
                     </button>
                     <button
                         onClick={() => (confirmReset ? onReset() : setConfirmReset(true))}
-                        className={`flex items-center gap-2 text-[11px] transition-colors ${
+                        className={`flex items-center gap-2 text-ui transition-colors ${
                             confirmReset
                                 ? 'text-red-400 hover:text-red-300'
                                 : 'text-white/50 hover:text-white'

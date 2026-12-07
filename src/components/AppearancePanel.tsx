@@ -16,7 +16,7 @@ interface AppearancePanelProps {
 
 const PANEL_WIDTH = 256
 
-const label = 'text-[10px] font-medium uppercase tracking-wide text-white/40'
+const label = 'text-ui-hint font-medium uppercase tracking-wide text-white/40'
 const stepper =
     'flex items-center justify-center w-6 h-6 rounded-md bg-white/10 hover:bg-white/20 transition-colors'
 
@@ -78,7 +78,7 @@ export default function AppearancePanel({ settings, onAdjustStart }: AppearanceP
                 panelRef={panelRef}
                 open={open}
                 width={PANEL_WIDTH}
-                className="p-3 flex flex-col gap-3 text-[11px] text-white">
+                className="p-3 flex flex-col gap-3 text-ui text-white">
                 <div className="flex items-center justify-between">
                     <span className={label}>{t.toolbar.size}</span>
                     <div className="flex items-center gap-1">
@@ -165,7 +165,7 @@ export default function AppearancePanel({ settings, onAdjustStart }: AppearanceP
                     }}>
                     <span className="flex items-center justify-between">
                         <span className={label}>{t.toolbar.text}</span>
-                        <span className="font-mono text-[10px] text-white/40">{textColor}</span>
+                        <span className="font-mono text-ui-hint text-white/40">{textColor}</span>
                     </span>
                     <HexColorPicker
                         color={textColor}
@@ -181,7 +181,7 @@ export default function AppearancePanel({ settings, onAdjustStart }: AppearanceP
                     />
                     <span className="flex-1 min-w-0">
                         <span className="block">{t.settings.autoContrast}</span>
-                        <span className="block text-[10px] text-white/40 leading-snug">
+                        <span className="block text-ui-hint text-white/40 leading-snug">
                             {t.settings.autoContrastHint}
                         </span>
                     </span>

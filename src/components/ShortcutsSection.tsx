@@ -75,7 +75,7 @@ export default function ShortcutsSection({
                     size={12}
                     className="text-white/40"
                 />
-                <span className="flex-1 text-[10px] font-medium uppercase tracking-wide text-white/40">
+                <span className="flex-1 text-ui-hint font-medium uppercase tracking-wide text-white/40">
                     {t.shortcuts.title}
                 </span>
                 <Switch
@@ -88,7 +88,7 @@ export default function ShortcutsSection({
                 {(Object.keys(GLOBAL_SHORTCUTS) as GlobalAction[]).map((action) => (
                     <div
                         key={action}
-                        className="flex items-center justify-between gap-2 py-0.5 text-[11px]">
+                        className="flex items-center justify-between gap-2 py-0.5 text-ui">
                         <span className="text-white/70 flex items-center gap-1 min-w-0">
                             {failed.includes(action) && (
                                 <span title={t.shortcuts.unavailable}>
@@ -106,7 +106,7 @@ export default function ShortcutsSection({
                                 setRecording(recording === action ? null : action)
                             }}
                             title={t.shortcuts.change}
-                            className={`font-mono text-[10px] rounded px-1.5 py-0.5 flex-shrink-0 transition-colors ${
+                            className={`font-mono text-ui-hint rounded px-1.5 py-0.5 flex-shrink-0 transition-colors ${
                                 recording === action
                                     ? 'bg-[#445ade] text-white animate-pulse'
                                     : 'bg-white/10 text-white/60 hover:bg-white/20 hover:text-white'
@@ -119,18 +119,18 @@ export default function ShortcutsSection({
                 ))}
 
                 {taken && (
-                    <div className="text-[10px] text-[#facc15] mt-1">
+                    <div className="text-ui-hint text-[#facc15] mt-1">
                         {t.shortcuts.taken(t.shortcuts[taken])}
                     </div>
                 )}
                 {failed.length > 0 && (
-                    <div className="text-[10px] text-white/40 mt-1">{t.shortcuts.unavailable}</div>
+                    <div className="text-ui-hint text-white/40 mt-1">{t.shortcuts.unavailable}</div>
                 )}
 
                 {!isDefault && (
                     <button
                         onClick={onReset}
-                        className="flex items-center gap-1.5 mt-1.5 text-[10px] text-white/40 hover:text-white transition-colors">
+                        className="flex items-center gap-1.5 mt-1.5 text-ui-hint text-white/40 hover:text-white transition-colors">
                         <RotateCcw size={10} />
                         {t.shortcuts.resetDefaults}
                     </button>

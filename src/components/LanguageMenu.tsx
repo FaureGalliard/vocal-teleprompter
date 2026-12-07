@@ -30,7 +30,7 @@ export default function LanguageMenu({
             <button
                 onClick={() => setOpen((v) => !v)}
                 aria-label={t.toolbar.speechLanguage}
-                className={`${iconBtn} ${open ? primary : ghost} text-[10px] font-semibold`}>
+                className={`${iconBtn} ${open ? primary : ghost} text-ui-hint font-semibold`}>
                 {speechLanguageLabel(language)}
             </button>
             <BarTooltip
@@ -50,7 +50,7 @@ export default function LanguageMenu({
                             onChange(lang.value)
                             close()
                         }}
-                        className={`px-4 py-1.5 text-[11px] font-medium text-left transition-colors ${
+                        className={`px-4 py-1.5 text-ui font-medium text-left transition-colors ${
                             language === lang.value
                                 ? 'bg-[#445ade] text-white'
                                 : 'text-white/70 hover:bg-white/10 hover:text-white'

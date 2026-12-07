@@ -25,7 +25,7 @@ function Choice<T extends string>({
                 <button
                     key={option}
                     onClick={() => onChange(option)}
-                    className={`flex-1 h-6 rounded-md text-[10px] transition-colors ${
+                    className={`flex-1 h-6 rounded-md text-ui-hint transition-colors ${
                         value === option
                             ? 'bg-[#445ade] text-white'
                             : 'bg-white/10 text-white/70 hover:bg-white/20'
@@ -61,8 +61,8 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                         <Gauge size={14} />
                     </span>
                     <div className="flex-1 min-w-0">
-                        <div className="text-[11px] text-white">{t.classic.title}</div>
-                        <div className="text-[10px] text-white/40 leading-snug">
+                        <div className="text-ui text-white">{t.classic.title}</div>
+                        <div className="text-ui-hint text-white/40 leading-snug">
                             {readingMode === 'classic'
                                 ? t.classic.classicHint
                                 : t.classic.voiceHint}
@@ -78,7 +78,7 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                 {readingMode === 'classic' && (
                     // How long the whole script takes sets the speed; left
                     // empty, as long as reading it at an ordinary rate
-                    <label className="flex flex-col gap-1 pl-[26px] text-[10px] text-white/60">
+                    <label className="flex flex-col gap-1 pl-[26px] text-ui-hint text-white/60">
                         <span className="flex items-center justify-between gap-2">
                             {t.classic.speed}
                             <span className="flex items-center gap-1 bg-white/10 rounded-md px-2 py-1">
@@ -97,9 +97,9 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                                                 : Math.max(0, Math.min(CLASSIC_MINUTES.max, val)),
                                         )
                                     }}
-                                    className="w-10 text-[11px] text-white bg-transparent text-right focus:outline-none placeholder:text-white/40"
+                                    className="w-10 text-ui text-white bg-transparent text-right focus:outline-none placeholder:text-white/40"
                                 />
-                                <span className="text-[10px] text-white/40">min</span>
+                                <span className="text-ui-hint text-white/40">min</span>
                             </span>
                         </span>
                         <span className="text-white/40 leading-snug">{t.classic.minutesHint}</span>
@@ -113,8 +113,8 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                         <MoveVertical size={14} />
                     </span>
                     <div className="flex-1 min-w-0">
-                        <div className="text-[11px] text-white">{t.scrolling.title}</div>
-                        <div className="text-[10px] text-white/40 leading-snug">
+                        <div className="text-ui text-white">{t.scrolling.title}</div>
+                        <div className="text-ui-hint text-white/40 leading-snug">
                             {scrolling.mode === 'fixed'
                                 ? t.scrolling.fixedHint
                                 : t.scrolling.aheadHint}
@@ -130,7 +130,7 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                 {scrolling.mode === 'ahead' ? (
                     // Classic mode reads at the top, with the rest below
                     readingMode !== 'classic' && (
-                        <label className="flex items-center justify-between pl-[26px] text-[10px] text-white/60">
+                        <label className="flex items-center justify-between pl-[26px] text-ui-hint text-white/60">
                             {t.scrolling.linesBelow}
                             <input
                                 type="number"
@@ -142,12 +142,12 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                                     if (linesBelow >= 1 && linesBelow <= 6)
                                         onScrollingChange({ ...scrolling, linesBelow })
                                 }}
-                                className="w-10 h-6 rounded-md bg-white/10 text-center text-[11px] text-white tabular-nums focus:outline-none"
+                                className="w-10 h-6 rounded-md bg-white/10 text-center text-ui text-white tabular-nums focus:outline-none"
                             />
                         </label>
                     )
                 ) : (
-                    <label className="flex flex-col gap-1 pl-[26px] text-[10px] text-white/60">
+                    <label className="flex flex-col gap-1 pl-[26px] text-ui-hint text-white/60">
                         <span className="flex justify-between">
                             {t.scrolling.position}
                             <span className="tabular-nums">
@@ -221,9 +221,9 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                                     isNaN(val) ? 0 : Math.max(0, Math.min(180, val)),
                                 )
                             }}
-                            className="w-8 text-[11px] text-white bg-transparent text-right focus:outline-none"
+                            className="w-8 text-ui text-white bg-transparent text-right focus:outline-none"
                         />
-                        <span className="text-[10px] text-white/40">min</span>
+                        <span className="text-ui-hint text-white/40">min</span>
                     </div>
                 </Row>
             )}
