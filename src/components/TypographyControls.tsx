@@ -5,8 +5,6 @@ import { DEFAULT_TYPOGRAPHY, FONTS, type FontKey, type Typography } from '../lib
 interface TypographyControlsProps {
     value: Typography
     onChange: (value: Typography) => void
-    // Hide the toolbar while dragging a slider so the text change shows
-    onAdjustStart: () => void
 }
 
 const WEIGHTS: Typography['weight'][] = [400, 600, 700]
@@ -16,11 +14,7 @@ const segment = (active: boolean) =>
         active ? 'bg-[#445ade] text-white' : 'bg-white/10 text-white/70 hover:bg-white/20'
     }`
 
-export default function TypographyControls({
-    value,
-    onChange,
-    onAdjustStart,
-}: TypographyControlsProps) {
+export default function TypographyControls({ value, onChange }: TypographyControlsProps) {
     const t = useT()
     const set = (patch: Partial<Typography>) => onChange({ ...value, ...patch })
 
@@ -65,7 +59,6 @@ export default function TypographyControls({
                     max={2.6}
                     step={0.1}
                     value={value.lineHeight}
-                    onMouseDown={onAdjustStart}
                     onChange={(e) => set({ lineHeight: Number(e.target.value) })}
                     className="accent-[#445ade]"
                 />
@@ -82,7 +75,6 @@ export default function TypographyControls({
                     max={100}
                     step={5}
                     value={value.width}
-                    onMouseDown={onAdjustStart}
                     onChange={(e) => set({ width: Number(e.target.value) })}
                     className="accent-[#445ade]"
                 />

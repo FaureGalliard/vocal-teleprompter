@@ -35,10 +35,6 @@ export function tourSteps(t: Messages, classic: boolean): DriveStep[] {
                   },
               ]),
         {
-            element: at('look'),
-            popover: { title: t.tour.lookTitle, description: t.tour.look },
-        },
-        {
             element: at('settings'),
             popover: { title: t.tour.settingsTitle, description: t.tour.settings },
         },
