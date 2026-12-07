@@ -6,13 +6,24 @@ import type { Settings } from '../hooks/useSettings'
 import type { useUpdater } from '../hooks/useUpdater'
 import { displayShortcut } from '../lib/shortcuts'
 import AiConnectorSection from './AiConnectorSection'
+import AppearanceSettings from './AppearanceSettings'
+import ScriptsPage from './ScriptsPage'
 import ReadingSettings from './ReadingSettings'
 import { Row, selectClass } from './SettingsRows'
 import ShortcutsSection from './ShortcutsSection'
 import Switch from './Switch'
 import UpdatesSection from './UpdatesSection'
 
-export const PAGES = ['general', 'reading', 'window', 'shortcuts', 'assistants', 'updates'] as const
+export const PAGES = [
+    'general',
+    'appearance',
+    'reading',
+    'scripts',
+    'window',
+    'shortcuts',
+    'assistants',
+    'updates',
+] as const
 export type Page = (typeof PAGES)[number]
 
 interface PageProps {
@@ -44,6 +55,10 @@ export default function SettingsPage({
                     onReset={onReset}
                 />
             )
+        case 'appearance':
+            return <AppearanceSettings settings={settings} />
+        case 'scripts':
+            return <ScriptsPage language={settings.uiLanguage} />
         case 'reading':
             return <ReadingSettings settings={settings} />
         case 'window':

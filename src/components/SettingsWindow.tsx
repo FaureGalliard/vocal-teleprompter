@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react'
-import { emit } from '@tauri-apps/api/event'
+import { emit, listen } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { BookOpen, Keyboard, PanelTop, RefreshCw, Settings as Gear, Sparkles } from 'lucide-react'
+import {
+    BookOpen,
+    Files,
+    Keyboard,
+    Palette,
+    PanelTop,
+    RefreshCw,
+    Settings as Gear,
+    Sparkles,
+} from 'lucide-react'
 import { I18nProvider, getMessages } from '../i18n'
 import { useSettings } from '../hooks/useSettings'
 import { useUpdater } from '../hooks/useUpdater'
@@ -11,11 +20,13 @@ import {
     useSharedState,
 } from '../hooks/usePersistentState'
 import type { GlobalAction } from '../hooks/useGlobalShortcuts'
-import { APP_RESET, SHOW_TUTORIAL, inApp } from '../lib/settingSync'
+import { APP_RESET, SETTINGS_PAGE, SHOW_TUTORIAL, inApp } from '../lib/settingSync'
 import SettingsPage, { PAGES, type Page } from './SettingsPages'
 
 const ICONS: Record<Page, typeof Gear> = {
     general: Gear,
+    appearance: Palette,
+    scripts: Files,
     reading: BookOpen,
     window: PanelTop,
     shortcuts: Keyboard,
@@ -26,16 +37,24 @@ const ICONS: Record<Page, typeof Gear> = {
 // The settings in a window of their own, laid out like most desktop apps:
 // the pages on the left, the chosen one on the right. Every change reaches
 // the prompter window at once (see usePersistentState).
+// The page named in the address, General when none or an unknown one is
+function pageFrom(search: string): Page {
+    const asked = new URLSearchParams(search).get('page')
+    return PAGES.find((p) => p === asked) ?? 'general'
+}
+
 export default function SettingsWindow() {
     const settings = useSettings()
     const t = getMessages(settings.uiLanguage)
     const updater = useUpdater(false)
-    const [page, setPage] = useState<Page>('general')
+    const [page, setPage] = useState<Page>(() => pageFrom(window.location.search))
     const [failedShortcuts] = usePersistentState<GlobalAction[]>('failedShortcuts', [])
     const [, setRecordingShortcut] = useSharedState('recordingShortcut', false)
 
     const names: Record<Page, string> = {
         general: t.settings.sectionGeneral,
+        appearance: t.appearance.title,
+        scripts: t.toolbar.myScripts,
         reading: t.settings.sectionReading,
         window: t.settings.sectionWindow,
         shortcuts: t.settings.sectionShortcuts,
@@ -59,6 +78,17 @@ export default function SettingsWindow() {
             .setContentProtected(settings.hiddenFromCapture)
             .catch((e) => console.error(e))
     }, [settings.hiddenFromCapture])
+
+    // Asked for a page while already open (see open_settings in lib.rs)
+    useEffect(() => {
+        if (!inApp()) return
+        const unlisten = listen<string>(SETTINGS_PAGE, ({ payload }) =>
+            setPage(pageFrom(`?page=${payload}`)),
+        )
+        return () => {
+            unlisten.then((off) => off())
+        }
+    }, [])
 
     // Esc closes it (while recording a shortcut, Esc cancels that instead)
     useEffect(() => {

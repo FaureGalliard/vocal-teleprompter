@@ -6,6 +6,7 @@ import {
     FilePlus,
     FileText,
     FileUp,
+    Files,
     Pencil,
     Trash2,
     X,
@@ -16,6 +17,9 @@ import { useT } from '../i18n'
 import { useOutsideClick } from '../hooks/useOutsideClick'
 import { ghost, ICON, iconBtn, primary } from './BarButton'
 import { BarTooltip, Popover } from './Popover'
+
+// Scripts listed in the menu; the settings window holds them all
+const RECENT = 5
 
 const menuItem =
     'flex items-center gap-2.5 px-4 py-2 text-ui text-left text-white/80 hover:bg-white/10 hover:text-white transition-colors'
@@ -33,6 +37,7 @@ export default function ScriptMenu({
     onNewScript,
     onOpenScript,
     onShowTutorial,
+    onShowAll,
 }: {
     isEditing: boolean
     onToggleEdit: () => void
@@ -43,6 +48,7 @@ export default function ScriptMenu({
     onNewScript: () => void
     onOpenScript: (id: string) => void
     onShowTutorial: () => void
+    onShowAll: () => void
 }) {
     const t = useT()
     const [open, setOpen] = useState(false)
@@ -113,8 +119,8 @@ export default function ScriptMenu({
                 <span className="px-4 pt-1.5 pb-1 text-ui-hint font-medium uppercase tracking-wide text-white/40">
                     {t.toolbar.myScripts}
                 </span>
-                <div className="max-h-48 overflow-y-auto flex flex-col">
-                    {library.scripts.map((saved) => {
+                <div className="flex flex-col">
+                    {library.scripts.slice(0, RECENT).map((saved) => {
                         const current = saved.id === library.currentId
                         return (
                             <div
@@ -144,6 +150,14 @@ export default function ScriptMenu({
                         )
                     })}
                 </div>
+                {library.scripts.length > 1 && (
+                    <button
+                        onClick={pick(onShowAll)}
+                        className={`${menuItem} text-[#7698fe] hover:text-[#a3b8ff]`}>
+                        <Files size={ICON} />
+                        {t.toolbar.allScripts(library.scripts.length)}
+                    </button>
+                )}
                 <div className="h-px my-1 bg-white/10" />
                 <button
                     onClick={pick(onShowTutorial)}

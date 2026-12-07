@@ -12,6 +12,7 @@ export const en = {
         clearScript: 'Clear script',
         newScript: 'New script',
         myScripts: 'My scripts',
+        allScripts: (n: number) => `See all (${n})`,
         untitled: 'Untitled script',
         deleteScript: 'Delete this script',
         start: 'START',
@@ -69,11 +70,9 @@ export const en = {
         language: 'Pick the language you are going to speak in.',
         micTitle: 'Microphone',
         mic: 'Choose which microphone to listen to, and check its level.',
-        lookTitle: 'Make it yours',
-        look: 'Text size, colors, automatic contrast and typography.',
         settingsTitle: 'Settings',
         settings:
-            'How the text scrolls, the countdown, hiding from screen sharing, interface language and more.',
+            'Text size, colors and typography, how the text scrolls, all your scripts, shortcuts and more, in a window of their own.',
         canvasTitle: 'Edit or jump',
         canvas: 'Click a word to continue reading from it. Click it again, or click between words, to edit the script right there.',
         menuTitle: 'Toolbar',
@@ -156,6 +155,16 @@ export const en = {
         copy: 'Copy the config for another app',
         copied: 'Copied',
         restart: (app: string) => `Done. Restart ${app} to use it`,
+    },
+
+    library: {
+        search: 'Search your scripts',
+        noMatches: 'No script has those words',
+        empty: 'No scripts yet',
+        open: 'Open it on the prompter',
+        onScreen: 'On screen',
+        words: (n: number) => (n === 1 ? '1 word' : `${n} words`),
+        confirmDelete: 'Delete?',
     },
 
     appearance: {

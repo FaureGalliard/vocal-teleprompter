@@ -14,6 +14,7 @@ export const ko: Messages = {
         clearScript: '원고 지우기',
         newScript: '새 원고',
         myScripts: '내 원고',
+        allScripts: (n: number) => `모두 보기 (${n})`,
         untitled: '제목 없는 원고',
         deleteScript: '이 원고 삭제',
         start: '시작',
@@ -71,10 +72,9 @@ export const ko: Messages = {
         language: '말할 언어를 선택하세요.',
         micTitle: '마이크',
         mic: '들을 마이크를 고르고 입력 레벨을 확인하세요.',
-        lookTitle: '나만의 스타일',
-        look: '글자 크기, 색상, 자동 대비, 타이포그래피.',
         settingsTitle: '설정',
-        settings: '텍스트 스크롤 방식, 카운트다운, 화면 공유 시 숨기기, 인터페이스 언어 등.',
+        settings:
+            '글자 크기, 색상, 타이포그래피, 텍스트 스크롤 방식, 모든 대본, 단축키 등을 별도의 창에서.',
         canvasTitle: '편집 또는 이동',
         canvas: '단어를 클릭하면 그 단어부터 이어서 읽습니다. 다시 클릭하거나 단어 사이를 클릭하면 그 위치에서 원고를 편집합니다.',
         menuTitle: '도구 모음',
@@ -157,6 +157,16 @@ export const ko: Messages = {
         copy: '다른 앱용 설정 복사',
         copied: '복사됨',
         restart: (app: string) => `완료. ${app}을(를) 다시 시작하면 사용할 수 있습니다`,
+    },
+
+    library: {
+        search: '대본 검색',
+        noMatches: '그 단어가 있는 대본이 없습니다',
+        empty: '아직 대본이 없습니다',
+        open: '프롬프터에서 열기',
+        onScreen: '화면에 표시 중',
+        words: (n: number) => `${n}단어`,
+        confirmDelete: '삭제할까요?',
     },
 
     appearance: {

@@ -24,14 +24,16 @@ holding the round button drags the window. The window reopens where and as big a
 appears while listening.
 - Speech language (EN, ES...) and microphone: any input device, with a live \
 level meter to test it.
-- Appearance (palette icon): text size, background color and opacity, text \
-color, automatic contrast, and typography (font, weight, line spacing, text \
-width, alignment).
-- Settings (gear) opens a settings window that holds the rest, in pages: \nGeneral (interface language, tutorial, reset), Reading, Window, Shortcuts, \nAI assistants and Updates.
+- Settings (gear) opens a settings window, in pages: General (interface \
+language, tutorial, reset), Appearance (text size, background color and \
+opacity, text color, automatic contrast, typography: font, weight, line \
+spacing, text width, alignment), Reading, My scripts (every saved script, \
+searchable, to open or delete), Window, Shortcuts, AI assistants and Updates.
 - Script menu (document icon): New script, Edit script (write in place; \
 the same button, now a check mark, or Esc finishes), Paste from clipboard, \
-Import a .txt file, Clear script, the saved scripts (My scripts, latest \
-first, to switch between or delete), and Show tutorial. The script on \
+Import a .txt file, Clear script, the latest saved scripts (My scripts, \
+to switch between or delete; See all opens them all in Settings), and \
+Show tutorial. The script on \
 screen is always saved; pasting, importing or loading one from an \
 assistant starts a new one.
 
@@ -59,7 +61,7 @@ elapsed time, words per minute, time left and pace against the target.
 screenshots leave the window out, while the speaker still sees it.
 - Automatic contrast keeps the text readable. With a see-through background \
 (the default) the prompter can sit anywhere on the slides: what shows through \
-is softened like frosted glass (Appearance > Soften what is behind) and every \
+is softened like frosted glass (Settings > Appearance > Soften what is behind) and every \
 letter takes the color that stands out most from what is right behind it.
 - Click-through lets clicks reach the app behind the window. Turned off with \
 Ctrl+Alt+K or from the tray icon.

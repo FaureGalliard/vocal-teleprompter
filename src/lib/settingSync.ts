@@ -30,3 +30,11 @@ export const inApp = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__
 // Asked of the prompter window by the settings window (see useSettingsBridge)
 export const SHOW_TUTORIAL = 'show-tutorial'
 export const APP_RESET = 'app-reset'
+
+// The Scripts page of the settings window works on the prompter's library:
+// open or delete the script with the id given, or start a new one
+export const LIBRARY_OPEN = 'library-open'
+export const LIBRARY_REMOVE = 'library-remove'
+export const LIBRARY_NEW = 'library-new'
+// Sent to the settings window to show one of its pages
+export const SETTINGS_PAGE = 'settings-page'

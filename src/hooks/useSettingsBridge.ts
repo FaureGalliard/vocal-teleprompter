@@ -2,7 +2,14 @@ import { useEffect, useRef } from 'react'
 import { listen } from '@tauri-apps/api/event'
 import { TITLE_BAR_HEIGHT } from '../components/TitleBar'
 import { UI_LANGUAGES, getMessages } from '../i18n'
-import { APP_RESET, SHOW_TUTORIAL, inApp } from '../lib/settingSync'
+import {
+    APP_RESET,
+    LIBRARY_NEW,
+    LIBRARY_OPEN,
+    LIBRARY_REMOVE,
+    SHOW_TUTORIAL,
+    inApp,
+} from '../lib/settingSync'
 import type { GlobalAction } from './useGlobalShortcuts'
 import { usePersistentState } from './usePersistentState'
 import type { Settings } from './useSettings'
@@ -14,6 +21,12 @@ interface Props {
     resizeFrame: (delta: number, position: 'top' | 'bottom') => Promise<unknown>
     failedShortcuts: GlobalAction[]
     onShowTutorial: () => void
+    // The Scripts page of the settings window works on the library
+    library: {
+        open: (id: string) => void
+        remove: (id: string) => void
+        create: () => void
+    }
 }
 
 // What the prompter window does when something changes in the settings
@@ -25,6 +38,7 @@ export function useSettingsBridge({
     resizeFrame,
     failedShortcuts,
     onShowTutorial,
+    library,
 }: Props) {
     const { uiLanguage, titleBarVisible, titleBarPosition } = settings
 
@@ -57,12 +71,20 @@ export function useSettingsBridge({
     const [, setFailed] = usePersistentState<GlobalAction[]>('failedShortcuts', [])
     useEffect(() => setFailed(failedShortcuts), [failedShortcuts, setFailed])
 
-    const showTutorial = useRef(onShowTutorial)
-    showTutorial.current = onShowTutorial
+    // The latest callbacks, for listeners set up once
+    const latest = useRef({ onShowTutorial, library })
+    latest.current = { onShowTutorial, library }
     useEffect(() => {
         if (!inApp()) return
         const offs = [
-            listen(SHOW_TUTORIAL, () => showTutorial.current()),
+            listen(SHOW_TUTORIAL, () => latest.current.onShowTutorial()),
+            listen<{ id: string }>(LIBRARY_OPEN, ({ payload }) =>
+                latest.current.library.open(payload.id),
+            ),
+            listen<{ id: string }>(LIBRARY_REMOVE, ({ payload }) =>
+                latest.current.library.remove(payload.id),
+            ),
+            listen(LIBRARY_NEW, () => latest.current.library.create()),
             listen(APP_RESET, () => window.location.reload()),
         ]
         return () => offs.forEach((off) => off.then((f) => f()))

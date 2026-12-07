@@ -14,6 +14,7 @@ export const it: Messages = {
         clearScript: 'Cancella copione',
         newScript: 'Nuovo copione',
         myScripts: 'I miei copioni',
+        allScripts: (n: number) => `Vedi tutti (${n})`,
         untitled: 'Copione senza titolo',
         deleteScript: 'Elimina questo copione',
         start: 'AVVIA',
@@ -71,11 +72,9 @@ export const it: Messages = {
         language: 'Scegli la lingua in cui parlerai.',
         micTitle: 'Microfono',
         mic: 'Scegli quale microfono ascoltare e controllane il livello.',
-        lookTitle: 'Personalizzalo',
-        look: 'Dimensione del testo, colori, contrasto automatico e tipografia.',
         settingsTitle: 'Impostazioni',
         settings:
-            "Come scorre il testo, conto alla rovescia, nascondere durante la condivisione dello schermo, lingua dell'interfaccia e altro.",
+            'Dimensione del testo, colori e tipografia, come scorre il testo, tutti i tuoi copioni, scorciatoie e altro, in una finestra a parte.',
         canvasTitle: 'Modifica o salta',
         canvas: 'Fai clic su una parola per riprendere a leggere da lì. Fai di nuovo clic su di essa, o tra due parole, per modificare il copione proprio lì.',
         menuTitle: 'Barra degli strumenti',
@@ -158,6 +157,16 @@ export const it: Messages = {
         copy: "Copia la configurazione per un'altra app",
         copied: 'Copiato',
         restart: (app: string) => `Fatto. Riavvia ${app} per usarlo`,
+    },
+
+    library: {
+        search: 'Cerca nei tuoi copioni',
+        noMatches: 'Nessun copione contiene queste parole',
+        empty: 'Ancora nessun copione',
+        open: 'Aprilo nel gobbo',
+        onScreen: 'Sullo schermo',
+        words: (n: number) => (n === 1 ? '1 parola' : `${n} parole`),
+        confirmDelete: 'Eliminare?',
     },
 
     appearance: {

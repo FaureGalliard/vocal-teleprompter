@@ -41,17 +41,19 @@ Back to the [README](../README.md).
 - 🧰 **Toolbar outside the text**: the round button in the bottom corner opens a row of
   controls below the prompter, so it never covers your script. The space it opens up
   lets clicks through to the apps behind.
-- 🎨 **Appearance panel**: text size, background color and opacity, text color, automatic
-  contrast and typography in one place.
+- 🎨 **Appearance** (in Settings): text size, background color and opacity, text color,
+  automatic contrast and typography in one place.
 - ✍️ **Write right in the prompter**: open the script menu (document icon) and pick
   **Edit script**, then the check mark (or `Esc`) to go back to prompting.
 - 📋 **Paste or import** your script from the clipboard or a `.txt` file, from the same
   menu. Line breaks are kept. Each one starts a new script instead of replacing yours.
-- 📚 **A library of your scripts**: the script menu lists them, latest first, to switch
-  between them, start a new one or delete one. The script on screen is saved as you edit.
+- 📚 **A library of your scripts**: the script menu lists the latest, to switch between
+  them, start a new one or delete one; **See all** opens every script in Settings, searchable
+  and with how each one begins. The script on screen is saved as you edit.
 - 🌐 **Interface in the same 9 languages** (English by default), tray menu included.
 - ⚙️ **Settings window** behind the gear button, with its pages on the left like most desktop
-  apps: **General** (interface language, tutorial, reset to defaults), **Reading** (voice or
+  apps: **General** (interface language, tutorial, reset to defaults), **Appearance**,
+  **My scripts**, **Reading** (voice or
   classic mode, scrolling, reading line, countdown, target duration), **Window** (hiding from
   screen sharing, click-through, title bar), **Shortcuts**, **AI assistants** and **Updates**.
   Changes apply to the prompter at once.

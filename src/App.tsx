@@ -4,7 +4,6 @@ import TitleBar from './components/TitleBar'
 import Toolbar from './components/Toolbar'
 import ToolbarToggle from './components/ToolbarToggle'
 import { OpenTowardsContext } from './components/Popover'
-import AppearancePanel from './components/AppearancePanel'
 import SettingsButton from './components/SettingsButton'
 import Canvas from './components/Canvas'
 import Frame from './components/Frame'
@@ -28,9 +27,9 @@ import { useTour } from './hooks/useTour'
 import { useTextColors } from './hooks/useTextColors'
 import { useSharedState } from './hooks/usePersistentState'
 import { useSettingsBridge } from './hooks/useSettingsBridge'
+import { openSettings } from './lib/openSettings'
 import { LANGUAGES } from './constants/languages'
 import { useClassicMode } from './hooks/useClassicMode'
-import { useAdjusting } from './hooks/useAdjusting'
 import { I18nProvider, getMessages } from './i18n'
 
 function App() {
@@ -41,7 +40,6 @@ function App() {
     const { content, currentWordIndex, currentCard } = script
     const [toolbarVisible, setToolbarVisible] = useState(false)
     const [titleBarHeight, setTitleBarHeight] = useState(0)
-    const { isAdjusting, startAdjusting } = useAdjusting()
     const [isEditing, setIsEditing] = useState(false)
     const [editCaret, setEditCaret] = useState<number | null>(null)
     // Set by the settings window while it records a new combination
@@ -167,6 +165,11 @@ function App() {
         resizeFrame,
         failedShortcuts,
         onShowTutorial: tour.show,
+        library: {
+            open: actions.openScript,
+            remove: actions.library.remove,
+            create: actions.newScript,
+        },
     })
     usePassThroughGaps(expansion !== null && (toolbarVisible || !KEEPS_ROOM))
     const toolbarPlacement: React.CSSProperties = expansion
@@ -277,7 +280,6 @@ function App() {
                         // Shown once the window has made room, so it does not
                         // flash over the text first
                         visible={toolbarVisible && toolbarReady}
-                        isAdjusting={isAdjusting}
                         placement={toolbarPlacement}
                         session={session}
                         isRecognizing={isRecognizing}
@@ -297,13 +299,10 @@ function App() {
                         onClear={actions.clear}
                         onToggleEdit={() => (isEditing ? setIsEditing(false) : editAt(null))}
                         onShowTutorial={tour.show}
-                        appearance={
-                            <AppearancePanel
-                                settings={settings}
-                                onAdjustStart={startAdjusting}
-                            />
-                        }
                         settingsButton={<SettingsButton hidden={settings.hiddenFromCapture} />}
+                        onShowAllScripts={() =>
+                            openSettings(t.settings.title, settings.hiddenFromCapture, 'scripts')
+                        }
                     />
                 </OpenTowardsContext.Provider>
             </div>

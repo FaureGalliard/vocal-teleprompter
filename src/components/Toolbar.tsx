@@ -14,7 +14,6 @@ import ScriptMenu from './ScriptMenu'
 
 interface ToolbarProps {
     visible: boolean
-    isAdjusting: boolean
     // Where the toolbar sits: in the room the window made for it, or over
     // the bottom of the teleprompter when the window could not grow
     placement: CSSProperties
@@ -38,9 +37,10 @@ interface ToolbarProps {
     onOpenScript: (id: string) => void
     onToggleEdit: () => void
     onShowTutorial: () => void
-    // Panels built by App, which owns their state
-    appearance: ReactNode
+    // Built by App, which knows the settings
     settingsButton: ReactNode
+    // Opens the Scripts page of the settings window
+    onShowAllScripts: () => void
 }
 
 const divider = <div className="h-5 w-px mx-0.5 bg-white/15" />
@@ -52,7 +52,6 @@ export default function Toolbar(props: ToolbarProps) {
 // What is used while reading stays on the bar; the script actions, used
 // before, live in the script menu with their names spelled out
 function ToolbarBar({
-    isAdjusting,
     placement,
     session,
     isRecognizing,
@@ -72,7 +71,7 @@ function ToolbarBar({
     onOpenScript,
     onToggleEdit,
     onShowTutorial,
-    appearance,
+    onShowAllScripts,
     settingsButton,
 }: ToolbarProps) {
     const t = useT()
@@ -87,7 +86,7 @@ function ToolbarBar({
     return (
         <motion.div
             initial={{ opacity: 0, y: shift }}
-            animate={{ opacity: isAdjusting ? 0 : 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: shift }}
             transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
             // Centered on the point it is placed at
@@ -153,8 +152,6 @@ function ToolbarBar({
 
             {divider}
 
-            <div data-tour="look">{appearance}</div>
-
             {settingsButton}
 
             {divider}
@@ -169,6 +166,7 @@ function ToolbarBar({
                 onNewScript={onNewScript}
                 onOpenScript={onOpenScript}
                 onShowTutorial={onShowTutorial}
+                onShowAll={onShowAllScripts}
             />
         </motion.div>
     )

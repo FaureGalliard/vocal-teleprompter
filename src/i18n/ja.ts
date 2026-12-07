@@ -14,6 +14,7 @@ export const ja: Messages = {
         clearScript: '原稿を消去',
         newScript: '新しい原稿',
         myScripts: 'マイ原稿',
+        allScripts: (n: number) => `すべて表示 (${n})`,
         untitled: '無題の原稿',
         deleteScript: 'この原稿を削除',
         start: '開始',
@@ -71,10 +72,9 @@ export const ja: Messages = {
         language: '話す言語を選んでください。',
         micTitle: 'マイク',
         mic: '聞き取るマイクを選び、入力レベルを確認します。',
-        lookTitle: 'お好みに',
-        look: '文字サイズ、色、自動コントラスト、タイポグラフィ。',
         settingsTitle: '設定',
-        settings: 'テキストのスクロール、カウントダウン、画面共有時に隠す、表示言語など。',
+        settings:
+            '文字サイズ、色、タイポグラフィ、テキストのスクロール、すべての台本、ショートカットなどを専用のウィンドウで。',
         canvasTitle: '編集またはジャンプ',
         canvas: '単語をクリックするとその単語から読み進めます。もう一度クリックするか、単語の間をクリックすると、その場所で原稿を編集できます。',
         menuTitle: 'ツールバー',
@@ -157,6 +157,16 @@ export const ja: Messages = {
         copy: 'ほかのアプリ用の設定をコピー',
         copied: 'コピーしました',
         restart: (app: string) => `完了しました。${app} を再起動してください`,
+    },
+
+    library: {
+        search: '台本を検索',
+        noMatches: 'その言葉を含む台本はありません',
+        empty: 'まだ台本がありません',
+        open: 'プロンプターで開く',
+        onScreen: '表示中',
+        words: (n: number) => `${n} 語`,
+        confirmDelete: '削除しますか？',
     },
 
     appearance: {

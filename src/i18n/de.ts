@@ -14,6 +14,7 @@ export const de: Messages = {
         clearScript: 'Skript leeren',
         newScript: 'Neues Skript',
         myScripts: 'Meine Skripte',
+        allScripts: (n: number) => `Alle anzeigen (${n})`,
         untitled: 'Skript ohne Titel',
         deleteScript: 'Dieses Skript löschen',
         start: 'STARTEN',
@@ -71,11 +72,9 @@ export const de: Messages = {
         language: 'Wähle die Sprache, in der du sprechen wirst.',
         micTitle: 'Mikrofon',
         mic: 'Wähle das Mikrofon, auf das er hört, und prüfe den Pegel.',
-        lookTitle: 'Mach es dir passend',
-        look: 'Textgröße, Farben, automatischer Kontrast und Typografie.',
         settingsTitle: 'Einstellungen',
         settings:
-            'Wie der Text scrollt, Countdown, Ausblenden bei Bildschirmfreigabe, Sprache der Oberfläche und mehr.',
+            'Textgröße, Farben und Typografie, wie der Text scrollt, alle deine Skripte, Tastenkürzel und mehr, in einem eigenen Fenster.',
         canvasTitle: 'Bearbeiten oder springen',
         canvas: 'Klicke auf ein Wort, um ab dort weiterzulesen. Klicke es erneut an, oder klicke zwischen zwei Wörter, um das Skript genau dort zu bearbeiten.',
         menuTitle: 'Werkzeugleiste',
@@ -158,6 +157,16 @@ export const de: Messages = {
         copy: 'Konfiguration für eine andere App kopieren',
         copied: 'Kopiert',
         restart: (app: string) => `Fertig. Starte ${app} neu, um ihn zu nutzen`,
+    },
+
+    library: {
+        search: 'In deinen Skripten suchen',
+        noMatches: 'Kein Skript enthält diese Wörter',
+        empty: 'Noch keine Skripte',
+        open: 'Im Teleprompter öffnen',
+        onScreen: 'Auf dem Bildschirm',
+        words: (n: number) => (n === 1 ? '1 Wort' : `${n} Wörter`),
+        confirmDelete: 'Löschen?',
     },
 
     appearance: {

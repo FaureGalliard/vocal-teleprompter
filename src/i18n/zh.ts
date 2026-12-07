@@ -14,6 +14,7 @@ export const zh: Messages = {
         clearScript: '清空稿子',
         newScript: '新建稿子',
         myScripts: '我的稿子',
+        allScripts: (n: number) => `查看全部 (${n})`,
         untitled: '未命名稿子',
         deleteScript: '删除这份稿子',
         start: '开始',
@@ -70,10 +71,8 @@ export const zh: Messages = {
         language: '选择你要说的语言。',
         micTitle: '麦克风',
         mic: '选择要使用的麦克风，并查看输入音量。',
-        lookTitle: '按你的喜好',
-        look: '字号、颜色、自动对比度和字体排版。',
         settingsTitle: '设置',
-        settings: '文字滚动方式、倒计时、共享屏幕时隐藏、界面语言等。',
+        settings: '字号、颜色和字体排版、文字滚动方式、你的所有稿子、快捷键等，都在单独的窗口中。',
         canvasTitle: '编辑或跳转',
         canvas: '点击一个词即可从这个词继续朗读。再点一次，或点击词与词之间，即可在那里编辑稿子。',
         menuTitle: '工具栏',
@@ -150,6 +149,16 @@ export const zh: Messages = {
         copy: '复制给其他应用的配置',
         copied: '已复制',
         restart: (app: string) => `完成。重启 ${app} 后即可使用`,
+    },
+
+    library: {
+        search: '搜索你的稿子',
+        noMatches: '没有稿子包含这些词',
+        empty: '还没有稿子',
+        open: '在提词器中打开',
+        onScreen: '正在显示',
+        words: (n: number) => `${n} 个词`,
+        confirmDelete: '删除？',
     },
 
     appearance: {

@@ -14,6 +14,7 @@ export const es: Messages = {
         clearScript: 'Borrar guion',
         newScript: 'Nuevo guion',
         myScripts: 'Mis guiones',
+        allScripts: (n: number) => `Ver todos (${n})`,
         untitled: 'Guion sin título',
         deleteScript: 'Borrar este guion',
         start: 'INICIAR',
@@ -71,11 +72,9 @@ export const es: Messages = {
         language: 'Elige el idioma en el que vas a hablar.',
         micTitle: 'Micrófono',
         mic: 'Elige qué micrófono escucha y revisa su nivel.',
-        lookTitle: 'Hazlo tuyo',
-        look: 'Tamaño del texto, colores, contraste automático y tipografía.',
         settingsTitle: 'Ajustes',
         settings:
-            'Cómo avanza el texto, la cuenta atrás, ocultarlo al compartir pantalla, el idioma de la interfaz y más.',
+            'Tamaño del texto, colores y tipografía, cómo avanza el texto, todos tus guiones, atajos y más, en su propia ventana.',
         canvasTitle: 'Editar o saltar',
         canvas: 'Haz click en una palabra para seguir leyendo desde ella. Vuelve a hacer click en ella, o haz click entre palabras, para editar el guion justo ahí.',
         menuTitle: 'Barra de herramientas',
@@ -158,6 +157,16 @@ export const es: Messages = {
         copy: 'Copiar la configuración para otra app',
         copied: 'Copiado',
         restart: (app: string) => `Listo. Reinicia ${app} para usarlo`,
+    },
+
+    library: {
+        search: 'Busca en tus guiones',
+        noMatches: 'Ningún guion tiene esas palabras',
+        empty: 'Aún no hay guiones',
+        open: 'Ábrelo en el teleprompter',
+        onScreen: 'En pantalla',
+        words: (n: number) => (n === 1 ? '1 palabra' : `${n} palabras`),
+        confirmDelete: '¿Borrar?',
     },
 
     appearance: {

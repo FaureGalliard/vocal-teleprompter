@@ -14,6 +14,7 @@ export const fr: Messages = {
         clearScript: 'Effacer le texte',
         newScript: 'Nouveau texte',
         myScripts: 'Mes textes',
+        allScripts: (n: number) => `Tout voir (${n})`,
         untitled: 'Texte sans titre',
         deleteScript: 'Supprimer ce texte',
         start: 'DÉMARRER',
@@ -71,11 +72,9 @@ export const fr: Messages = {
         language: 'Choisissez la langue dans laquelle vous allez parler.',
         micTitle: 'Microphone',
         mic: 'Choisissez le microphone à écouter et vérifiez son niveau.',
-        lookTitle: 'Personnalisez',
-        look: 'Taille du texte, couleurs, contraste automatique et typographie.',
         settingsTitle: 'Paramètres',
         settings:
-            "Défilement du texte, compte à rebours, masquage lors du partage d'écran, langue de l'interface et plus.",
+            'Taille du texte, couleurs et typographie, défilement, tous vos scripts, raccourcis et plus, dans une fenêtre à part.',
         canvasTitle: 'Modifier ou sauter',
         canvas: 'Cliquez sur un mot pour reprendre la lecture à partir de lui. Cliquez-le à nouveau, ou cliquez entre deux mots, pour modifier le texte à cet endroit.',
         menuTitle: "Barre d'outils",
@@ -158,6 +157,16 @@ export const fr: Messages = {
         copy: 'Copier la configuration pour une autre app',
         copied: 'Copié',
         restart: (app: string) => `C'est fait. Redémarrez ${app} pour l'utiliser`,
+    },
+
+    library: {
+        search: 'Rechercher dans vos scripts',
+        noMatches: 'Aucun script ne contient ces mots',
+        empty: 'Pas encore de scripts',
+        open: "L'ouvrir dans le prompteur",
+        onScreen: "À l'écran",
+        words: (n: number) => (n === 1 ? '1 mot' : `${n} mots`),
+        confirmDelete: 'Supprimer ?',
     },
 
     appearance: {

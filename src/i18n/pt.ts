@@ -14,6 +14,7 @@ export const pt: Messages = {
         clearScript: 'Limpar roteiro',
         newScript: 'Novo roteiro',
         myScripts: 'Meus roteiros',
+        allScripts: (n: number) => `Ver todos (${n})`,
         untitled: 'Roteiro sem título',
         deleteScript: 'Excluir este roteiro',
         start: 'INICIAR',
@@ -71,11 +72,9 @@ export const pt: Messages = {
         language: 'Escolha o idioma em que você vai falar.',
         micTitle: 'Microfone',
         mic: 'Escolha qual microfone ele escuta e confira o nível.',
-        lookTitle: 'Do seu jeito',
-        look: 'Tamanho do texto, cores, contraste automático e tipografia.',
         settingsTitle: 'Configurações',
         settings:
-            'Como o texto rola, contagem regressiva, ocultar ao compartilhar a tela, idioma da interface e mais.',
+            'Tamanho do texto, cores e tipografia, como o texto rola, todos os seus roteiros, atalhos e mais, em uma janela própria.',
         canvasTitle: 'Editar ou pular',
         canvas: 'Clique em uma palavra para continuar lendo a partir dela. Clique nela de novo, ou entre as palavras, para editar o roteiro ali mesmo.',
         menuTitle: 'Barra de ferramentas',
@@ -158,6 +157,16 @@ export const pt: Messages = {
         copy: 'Copiar a configuração para outro app',
         copied: 'Copiado',
         restart: (app: string) => `Pronto. Reinicie o ${app} para usar`,
+    },
+
+    library: {
+        search: 'Pesquise nos seus roteiros',
+        noMatches: 'Nenhum roteiro tem essas palavras',
+        empty: 'Ainda não há roteiros',
+        open: 'Abrir no teleprompter',
+        onScreen: 'Na tela',
+        words: (n: number) => (n === 1 ? '1 palavra' : `${n} palavras`),
+        confirmDelete: 'Excluir?',
     },
 
     appearance: {

@@ -32,3 +32,25 @@ export function saveScript(list: SavedScript[], id: string, text: string, now = 
 export function byRecent(list: SavedScript[]) {
     return [...list].sort((a, b) => b.updatedAt - a.updatedAt)
 }
+
+// Lowercase and without accents, so "camion" finds "Camión"
+const folded = (text: string) =>
+    text
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase()
+
+// The scripts holding every word of `query`, anywhere in their text
+export function findScripts(list: SavedScript[], query: string) {
+    const words = folded(query).split(/\s+/).filter(Boolean)
+    if (!words.length) return list
+    return list.filter((s) => {
+        const text = folded(s.text)
+        return words.every((w) => text.includes(w))
+    })
+}
+
+// Words in a script, slide breaks aside
+export function wordCount(text: string) {
+    return text.split(/\s+/).filter((w) => w && w !== '---').length
+}
