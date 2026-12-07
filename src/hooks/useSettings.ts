@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import { LANGUAGES } from '../constants/languages'
 import { DEFAULT_UI_LANGUAGE } from '../i18n'
 import { DEFAULT_SCROLLING, type Scrolling } from '../lib/scrolling'
 import type { ReadingMode } from '../lib/classic'
 import { DEFAULT_TYPOGRAPHY, type Typography } from '../lib/typography'
 import { GLOBAL_SHORTCUTS, type GlobalAction } from './useGlobalShortcuts'
-import { usePersistentState } from './usePersistentState'
+import { usePersistentState, useSharedState } from './usePersistentState'
 
 // Speech language matching the system's, so a first run listens in the
 // language the user most likely speaks
@@ -45,7 +45,7 @@ export function useSettings() {
     const [hiddenFromCapture, setHiddenFromCapture] = usePersistentState('hiddenFromCapture', true)
     // Clicks go to whatever is behind the window. Not saved, so a restart
     // always brings the window back to normal
-    const [clickThrough, setClickThrough] = useState(false)
+    const [clickThrough, setClickThrough] = useSharedState('clickThrough', false)
 
     // Minutes the speaker wants the presentation to last; 0 means no target
     const [targetMinutes, setTargetMinutes] = usePersistentState('targetMinutes', 0)
