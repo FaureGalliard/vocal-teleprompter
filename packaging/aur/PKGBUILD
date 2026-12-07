@@ -1,0 +1,33 @@
+# Maintainer: FaureGalliard <https://github.com/FaureGalliard>
+#
+# The prebuilt app from the release's .deb, plus the GNOME Shell extension
+# installed for every user (enable it with gnome-extensions enable, after
+# logging in again). packaging/update-checksums.sh fills the version and the
+# checksums for each release.
+pkgname=vocal-teleprompter-bin
+pkgver=1.8.0
+pkgrel=1
+pkgdesc="Voice-synced teleprompter that scrolls your script as you speak"
+arch=('x86_64')
+url="https://github.com/FaureGalliard/vocal-teleprompter"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'alsa-lib')
+optdepends=('gnome-shell: frosted glass, adaptive letters and hiding from screen sharing on GNOME')
+provides=('vocal-teleprompter')
+conflicts=('vocal-teleprompter')
+_extension=vocal-teleprompter@faure-galliard.github.io
+source=("${url}/releases/download/v${pkgver}/vocal-teleprompter_${pkgver}_amd64.deb"
+        "${url}/releases/download/v${pkgver}/${_extension}.shell-extension.zip"
+        "LICENSE::https://raw.githubusercontent.com/FaureGalliard/vocal-teleprompter/v${pkgver}/LICENSE")
+noextract=("${_extension}.shell-extension.zip")
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP')
+
+package() {
+    bsdtar -xf data.tar.gz -C "${pkgdir}"
+    install -d "${pkgdir}/usr/share/gnome-shell/extensions/${_extension}"
+    bsdtar -xf "${_extension}.shell-extension.zip" \
+        -C "${pkgdir}/usr/share/gnome-shell/extensions/${_extension}"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

@@ -1,0 +1,54 @@
+# Flathub manifest: the prebuilt app from the release's .deb, in the GNOME
+# runtime (WebKitGTK 4.1 comes with it). Not built nor tested yet: try it on
+# Linux with
+#   flatpak-builder --user --install --force-clean build io.github.FaureGalliard.VocalTeleprompter.yml
+# packaging/update-checksums.sh fills the version and the checksums.
+app-id: io.github.FaureGalliard.VocalTeleprompter
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: vocal-teleprompter
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # The prompter's GNOME Shell extension: glass, letter colors, always on
+  # top and hiding from screen sharing
+  - --talk-name=org.gnome.Shell
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # The screen sharing portal
+  - --talk-name=org.freedesktop.portal.Desktop
+  # Script files to import, and the AI assistants' config files to connect
+  - --filesystem=home
+modules:
+  # Tray icon, from Flathub's shared-modules (a git submodule of the
+  # Flathub repository)
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+  - name: vocal-teleprompter
+    buildsystem: simple
+    build-commands:
+      - ar x vocal-teleprompter.deb
+      - tar -xf data.tar.gz
+      - install -Dm755 usr/bin/vocal-teleprompter /app/bin/vocal-teleprompter
+      - cp -r usr/lib/vocal-teleprompter /app/lib/vocal-teleprompter
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/vocal-teleprompter.png
+        /app/share/icons/hicolor/128x128/apps/io.github.FaureGalliard.VocalTeleprompter.png
+      - install -Dm644 usr/share/icons/hicolor/32x32/apps/vocal-teleprompter.png
+        /app/share/icons/hicolor/32x32/apps/io.github.FaureGalliard.VocalTeleprompter.png
+      - install -Dm644 io.github.FaureGalliard.VocalTeleprompter.desktop
+        /app/share/applications/io.github.FaureGalliard.VocalTeleprompter.desktop
+      - install -Dm644 io.github.FaureGalliard.VocalTeleprompter.metainfo.xml
+        /app/share/metainfo/io.github.FaureGalliard.VocalTeleprompter.metainfo.xml
+    sources:
+      - type: file
+        url: https://github.com/FaureGalliard/vocal-teleprompter/releases/download/v1.8.0/vocal-teleprompter_1.8.0_amd64.deb
+        dest-filename: vocal-teleprompter.deb
+        sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+        only-arches: [x86_64]
+      - type: file
+        path: io.github.FaureGalliard.VocalTeleprompter.desktop
+      - type: file
+        path: io.github.FaureGalliard.VocalTeleprompter.metainfo.xml

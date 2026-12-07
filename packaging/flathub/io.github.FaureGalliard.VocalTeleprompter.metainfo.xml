@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.FaureGalliard.VocalTeleprompter</id>
+  <name>Vocal Teleprompter</name>
+  <summary>Teleprompter that follows your voice word by word</summary>
+  <developer id="io.github.FaureGalliard">
+    <name>Angel Gabriel Crispin Valdivia</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/FaureGalliard/vocal-teleprompter</url>
+  <url type="bugtracker">https://github.com/FaureGalliard/vocal-teleprompter/issues</url>
+  <url type="donation">https://github.com/sponsors/FaureGalliard</url>
+  <launchable type="desktop-id">io.github.FaureGalliard.VocalTeleprompter.desktop</launchable>
+  <description>
+    <p>
+      A floating teleprompter that scrolls your script as you read it aloud. Speech is
+      recognized offline, on your own computer, or the text scrolls at a steady pace with no
+      microphone.
+    </p>
+    <ul>
+      <li>Follows your voice word by word, in 9 languages</li>
+      <li>Classic mode: a steady scroll that takes as long as you set</li>
+      <li>Reads over anything: each letter takes the color that stands out from what is behind it</li>
+      <li>Stays out of screen shares and recordings on GNOME</li>
+      <li>Works with Claude to write and load your scripts</li>
+    </ul>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/FaureGalliard/vocal-teleprompter/main/docs/media/hero.png</image>
+      <caption>The prompter over a slide, its letters colored to stand out</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.8.0" date="2026-12-06">
+      <description>
+        <p>Classic mode: a steady scroll with no microphone, which takes as long as you set.</p>
+      </description>
+    </release>
+  </releases>
+</component>
