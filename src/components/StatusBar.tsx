@@ -26,6 +26,8 @@ interface StatusBarProps {
     wpm: number | null
     remainingMs: number
     estimatedMs: number
+    // Share of the script read so far, 0 to 1
+    progress: number
     targetMinutes: number
     status: PaceStatus | null
     clickThrough: boolean
@@ -68,6 +70,7 @@ export default function StatusBar({
     wpm,
     remainingMs,
     estimatedMs,
+    progress,
     targetMinutes,
     status,
     clickThrough,
@@ -84,6 +87,21 @@ export default function StatusBar({
 
     return (
         <>
+            {progress > 0 && (
+                // How much of the script is behind, along the bottom edge
+                <div
+                    className="fixed left-3 right-3 z-30 h-[2px] rounded-full bg-white/10 overflow-hidden pointer-events-none"
+                    style={{ bottom: Math.max(1, bottom - 4) }}
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(progress * 100)}>
+                    <div
+                        className="h-full rounded-full bg-[#445ade] transition-[width] duration-300 ease-out"
+                        style={{ width: `${progress * 100}%` }}
+                    />
+                </div>
+            )}
             {countdown !== null && (
                 // Centered in the row and in full color, so it is noticed
                 // without covering the text

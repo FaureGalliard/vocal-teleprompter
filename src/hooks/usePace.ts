@@ -63,8 +63,13 @@ export function usePace({
         remainingMs: Math.max(0, remainingMs),
         status,
         estimatedMs: (totalWords / (fixedWpm ?? DEFAULT_WPM)) * 60000,
+        progress: scriptProgress(spokenWords, totalWords),
     }
 }
+
+// Share of the script already read, 0 to 1
+export const scriptProgress = (spokenWords: number, totalWords: number) =>
+    totalWords > 0 ? Math.max(0, Math.min(1, spokenWords / totalWords)) : 0
 
 export function formatDuration(ms: number): string {
     const total = Math.round(ms / 1000)
