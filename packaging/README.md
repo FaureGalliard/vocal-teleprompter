@@ -60,7 +60,7 @@ flatpak run io.github.FaureGalliard.VocalTeleprompter
 
 Things to check there: the microphone, the GNOME Shell extension (it is not part of the
 Flatpak; install it from the release as usual), the tray icon, and Connect in
-Settings → AI connector (inside a Flatpak, assistants start it with `flatpak run`).
+Settings → AI assistants (inside a Flatpak, assistants start it with `flatpak run`).
 
 To publish: open a pull request against the `new-pr` branch of
 <https://github.com/flathub/flathub> with these files, as their submission guide says.

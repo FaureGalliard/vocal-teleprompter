@@ -75,7 +75,7 @@ prompter's own Shell extension does it (see Download).
 Ask *"Prepare a 2-minute talk about Linux, one card per slide"* and the script lands in the
 prompter, split into slides and sized to your time. Claude Desktop and Claude Code find the
 app on their own once it is installed (restart Claude if it was open); Cursor and VS Code
-connect in one click from **Settings → AI connector**.
+connect in one click from **Settings → AI assistants**.
 [How it works →](docs/mcp.md)
 
 https://github.com/user-attachments/assets/a4621cb4-0d02-4508-ba94-87fa80212288

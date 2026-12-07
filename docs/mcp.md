@@ -7,7 +7,7 @@ assistants can write your script and load it straight into the prompter. Ask som
 like *"Prepare a 10-minute presentation about my thesis, one card per slide"* and the script
 shows up ready to read, already split into slide cards and sized to your time.
 
-**Connect it:** open **Settings → AI connector** and click **Connect** next to Claude
+**Connect it:** open **Settings → AI assistants** and click **Connect** next to Claude
 Desktop, Claude Code, Cursor or VS Code, then restart that app (or open a new Claude Code
 session). For any other MCP client, use
 **Copy the config**, or add this by hand:
