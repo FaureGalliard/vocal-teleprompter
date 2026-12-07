@@ -7,6 +7,8 @@ What's new in each version of Vocal Teleprompter, latest first. The full notes a
 ## 1.8.0 (2026-12-06)
 
 Classic mode: the script scrolls on its own, with no microphone, taking as long as you set.
+And a settings window, text that grows with the screen, a microphone meter, a progress bar
+and errors that explain themselves.
 [Full notes](docs/releases/v1.8.0.md)
 
 ## 1.7.2 (2026-12-06)
