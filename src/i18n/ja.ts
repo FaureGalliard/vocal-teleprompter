@@ -179,6 +179,20 @@ export const ja: Messages = {
         waiting: '音声モデルを待っています…',
     },
 
+    classic: {
+        title: '読み上げモード',
+        voice: '声に合わせる',
+        classic: '一定速度でスクロール',
+        voiceHint: '声に出して読むと文章が進みます',
+        classicHint: 'マイクなしで、設定した速さで自動的にスクロールします',
+        speed: '速さ',
+        speedHint: 'スクロールの速さ（ウィンドウ内で ↑ ↓）',
+        faster: '速く',
+        slower: '遅く',
+        modeVoice: '声に合わせて進行 · クリックで一定速度に',
+        modeClassic: '一定速度でスクロール · クリックで声に合わせる',
+    },
+
     scrolling: {
         title: 'スクロール',
         ahead: '下に行を残す',

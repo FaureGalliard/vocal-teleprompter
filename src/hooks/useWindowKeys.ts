@@ -14,6 +14,7 @@ export function useWindowKeys({
     onMove,
     onPage,
     onTextSize,
+    onSpeed,
 }: {
     disabled: boolean
     onToggleListening: () => void
@@ -24,6 +25,9 @@ export function useWindowKeys({
     // To the next or previous slide card
     onPage: (direction: 1 | -1) => void
     onTextSize: (change: number) => void
+    // Classic mode: the up and down arrows change the scrolling speed
+    // instead of moving a word
+    onSpeed?: (faster: 1 | -1) => void
 }) {
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
@@ -35,12 +39,18 @@ export function useWindowKeys({
                 case 'Escape':
                     if (!onStop()) return
                     break
-                case 'ArrowRight':
+                case 'ArrowUp':
+                    if (onSpeed) onSpeed(1)
+                    else onMove(-1)
+                    break
                 case 'ArrowDown':
+                    if (onSpeed) onSpeed(-1)
+                    else onMove(1)
+                    break
+                case 'ArrowRight':
                     onMove(1)
                     break
                 case 'ArrowLeft':
-                case 'ArrowUp':
                     onMove(-1)
                     break
                 case 'PageDown':

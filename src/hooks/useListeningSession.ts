@@ -4,10 +4,13 @@ import type { useSpeechModel } from './useSpeechModel'
 // Whether the prompter is listening, paused or counting down to start
 export function useListeningSession({
     speechModel,
+    needsModel,
     countdownSeconds,
     onStart,
 }: {
     speechModel: ReturnType<typeof useSpeechModel>
+    // Classic mode scrolls without listening, so it waits for no model
+    needsModel: boolean
     countdownSeconds: number
     // Listening and editing exclude each other: the script must hold still
     onStart: () => void
@@ -28,9 +31,12 @@ export function useListeningSession({
     // Start a fresh session, after the countdown when one is set. Resuming from
     // a pause goes through setIsPaused instead and skips it.
     const startListening = async () => {
-        if (countdownTimerRef.current || speechModel.downloading) return
-        // The first time in a language, fetch its speech model, then go on
-        if (speechModel.installed !== true && !(await speechModel.download())) return
+        if (countdownTimerRef.current) return
+        if (needsModel) {
+            if (speechModel.downloading) return
+            // The first time in a language, fetch its speech model, then go on
+            if (speechModel.installed !== true && !(await speechModel.download())) return
+        }
         onStart()
         setIsPaused(false)
         if (countdownSeconds <= 0) {

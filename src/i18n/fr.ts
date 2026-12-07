@@ -181,6 +181,20 @@ export const fr: Messages = {
         waiting: 'En attente du modèle vocal…',
     },
 
+    classic: {
+        title: 'Mode de lecture',
+        voice: 'Suivre ma voix',
+        classic: 'Défilement continu',
+        voiceHint: 'Le texte avance pendant que vous le lisez à voix haute',
+        classicHint: 'Le texte défile tout seul à la vitesse choisie, sans micro',
+        speed: 'Vitesse',
+        speedHint: 'Vitesse de défilement (↑ ↓ dans la fenêtre)',
+        faster: 'Plus vite',
+        slower: 'Plus lent',
+        modeVoice: 'Suit votre voix · cliquez pour un défilement continu',
+        modeClassic: 'Défilement continu · cliquez pour suivre votre voix',
+    },
+
     scrolling: {
         title: 'Défilement',
         ahead: 'Lignes en dessous',

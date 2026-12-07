@@ -180,6 +180,20 @@ export const pt: Messages = {
         waiting: 'Aguardando o modelo de voz…',
     },
 
+    classic: {
+        title: 'Modo de leitura',
+        voice: 'Seguir minha voz',
+        classic: 'Rolagem contínua',
+        voiceHint: 'O texto avança enquanto você lê em voz alta',
+        classicHint: 'O texto rola sozinho na velocidade escolhida, sem microfone',
+        speed: 'Velocidade',
+        speedHint: 'Velocidade da rolagem (↑ ↓ na janela)',
+        faster: 'Mais rápido',
+        slower: 'Mais devagar',
+        modeVoice: 'Segue sua voz · clique para rolagem contínua',
+        modeClassic: 'Rolagem contínua · clique para seguir sua voz',
+    },
+
     scrolling: {
         title: 'Rolagem',
         ahead: 'Linhas abaixo',

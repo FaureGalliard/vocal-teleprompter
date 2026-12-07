@@ -14,6 +14,8 @@ interface UsePaceProps {
     spokenWords: number
     totalWords: number
     targetMinutes: number
+    // A rate set beforehand (classic mode) instead of the one measured
+    fixedWpm?: number | null
 }
 
 export function usePace({
@@ -22,6 +24,7 @@ export function usePace({
     spokenWords,
     totalWords,
     targetMinutes,
+    fixedWpm = null,
 }: UsePaceProps) {
     const [elapsedMs, setElapsedMs] = useState(0)
 
@@ -42,7 +45,8 @@ export function usePace({
 
     const minutes = elapsedMs / 60000
     // Too little data in the first seconds for a meaningful rate
-    const wpm = elapsedMs > 10000 && spokenWords > 0 ? spokenWords / minutes : null
+    const measured = elapsedMs > 10000 && spokenWords > 0 ? spokenWords / minutes : null
+    const wpm = fixedWpm ?? measured
     const remainingMs = ((totalWords - spokenWords) / (wpm ?? DEFAULT_WPM)) * 60000
 
     let status: PaceStatus | null = null
@@ -58,7 +62,7 @@ export function usePace({
         wpm,
         remainingMs: Math.max(0, remainingMs),
         status,
-        estimatedMs: (totalWords / DEFAULT_WPM) * 60000,
+        estimatedMs: (totalWords / (fixedWpm ?? DEFAULT_WPM)) * 60000,
     }
 }
 

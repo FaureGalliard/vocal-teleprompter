@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { LANGUAGES } from '../constants/languages'
 import { DEFAULT_UI_LANGUAGE } from '../i18n'
 import { DEFAULT_SCROLLING, type Scrolling } from '../lib/scrolling'
+import { CLASSIC_SPEED, type ReadingMode } from '../lib/classic'
 import { DEFAULT_TYPOGRAPHY, type Typography } from '../lib/typography'
 import { GLOBAL_SHORTCUTS, type GlobalAction } from './useGlobalShortcuts'
 import { usePersistentState } from './usePersistentState'
@@ -50,6 +51,13 @@ export function useSettings() {
     const [targetMinutes, setTargetMinutes] = usePersistentState('targetMinutes', 0)
     const [readingLine, setReadingLine] = usePersistentState('readingLine', false)
     const [scrolling, setScrolling] = usePersistentState<Scrolling>('scrolling', DEFAULT_SCROLLING)
+    // Follow the voice, or scroll on its own at a steady speed (classic)
+    const [readingMode, setReadingMode] = usePersistentState<ReadingMode>('readingMode', 'voice')
+    // Words per minute the classic mode scrolls at
+    const [classicSpeed, setClassicSpeed] = usePersistentState(
+        'classicSpeed',
+        CLASSIC_SPEED.initial,
+    )
     // Seconds counted down before listening starts; 0 starts right away
     const [countdownSeconds, setCountdownSeconds] = usePersistentState('countdownSeconds', 3)
 
@@ -109,6 +117,10 @@ export function useSettings() {
         setReadingLine,
         scrolling,
         setScrolling,
+        readingMode,
+        setReadingMode,
+        classicSpeed,
+        setClassicSpeed,
         countdownSeconds,
         setCountdownSeconds,
         tourSeen,

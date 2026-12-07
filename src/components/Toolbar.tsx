@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pause, Play, Square } from 'lucide-react'
+import { AudioLines, Pause, Play, ScrollText, Square } from 'lucide-react'
 import { useT } from '../i18n'
 import type { Microphone } from '../hooks/useMicrophones'
 import type { useListeningSession } from '../hooks/useListeningSession'
@@ -56,7 +56,7 @@ function ToolbarBar({
     placement,
     session,
     isRecognizing,
-    isDownloadingModel,
+    isDownloadingModel: downloading,
     content,
     isEditing,
     settings,
@@ -79,6 +79,9 @@ function ToolbarBar({
     const towards = useOpenTowards()
     const { isSpeechActive, isPaused } = session
     const running = isSpeechActive || session.countdown !== null
+    const classic = settings.readingMode === 'classic'
+    // Classic mode needs no speech model to start
+    const isDownloadingModel = downloading && !classic
 
     const shift = towards === 'down' ? -8 : 8
     return (
@@ -103,7 +106,7 @@ function ToolbarBar({
                 disabled={!content || isDownloadingModel}
                 className={`${running ? 'bg-red-500 text-white hover:bg-red-600' : primary} ${
                     // Session on but the recognizer is (re)connecting
-                    isSpeechActive && !isPaused && !isRecognizing ? 'animate-pulse' : ''
+                    isSpeechActive && !isPaused && !isRecognizing && !classic ? 'animate-pulse' : ''
                 }`}>
                 {running ? <Square size={ICON} /> : <Play size={ICON} />}
             </BarButton>
@@ -119,18 +122,32 @@ function ToolbarBar({
 
             {divider}
 
-            <LanguageMenu
-                language={settings.language}
-                onChange={settings.setLanguage}
-            />
+            <BarButton
+                // Says how the text moves now; a click switches
+                label={classic ? t.classic.modeClassic : t.classic.modeVoice}
+                onClick={() => settings.setReadingMode(classic ? 'voice' : 'classic')}
+                disabled={running}
+                className={ghost}>
+                {classic ? <ScrollText size={ICON} /> : <AudioLines size={ICON} />}
+            </BarButton>
 
-            <MicrophoneMenu
-                microphones={microphones}
-                onRefresh={onRefreshMicrophones}
-                selected={activeMic}
-                listening={isRecognizing}
-                onChange={settings.setSelectedMic}
-            />
+            {/* Nothing to listen to in classic mode */}
+            {!classic && (
+                <>
+                    <LanguageMenu
+                        language={settings.language}
+                        onChange={settings.setLanguage}
+                    />
+
+                    <MicrophoneMenu
+                        microphones={microphones}
+                        onRefresh={onRefreshMicrophones}
+                        selected={activeMic}
+                        listening={isRecognizing}
+                        onChange={settings.setSelectedMic}
+                    />
+                </>
+            )}
 
             {divider}
 

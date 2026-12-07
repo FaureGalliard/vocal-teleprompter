@@ -12,6 +12,7 @@ export function useFollowWord({
     scrolling,
     lineHeight,
     position,
+    enabled = true,
 }: {
     container: RefObject<HTMLElement | null>
     word: RefObject<HTMLElement | null>
@@ -20,8 +21,11 @@ export function useFollowWord({
     lineHeight: number
     // Changes whenever the reading position does
     position: unknown
+    // Off while something else moves the text (classic mode)
+    enabled?: boolean
 }) {
     useEffect(() => {
+        if (!enabled) return
         const box = container.current
         const current = word.current
         if (!box || !current) return
@@ -34,5 +38,5 @@ export function useFollowWord({
             after ? { top: after.offsetTop, height: after.offsetHeight } : undefined,
         )
         if (top !== null) box.scrollTo({ top, left: 0, behavior: 'smooth' })
-    }, [container, word, next, scrolling, lineHeight, position])
+    }, [container, word, next, scrolling, lineHeight, position, enabled])
 }

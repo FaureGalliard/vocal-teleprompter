@@ -179,6 +179,20 @@ export const en = {
         waiting: 'Waiting for the speech model…',
     },
 
+    classic: {
+        title: 'Reading mode',
+        voice: 'Follow my voice',
+        classic: 'Steady scroll',
+        voiceHint: 'The text moves as you read it aloud',
+        classicHint: 'The text scrolls on its own at the speed you set, no microphone',
+        speed: 'Speed',
+        speedHint: 'Scrolling speed (↑ ↓ in the window)',
+        faster: 'Faster',
+        slower: 'Slower',
+        modeVoice: 'Follows your voice · click for a steady scroll',
+        modeClassic: 'Steady scroll · click to follow your voice',
+    },
+
     scrolling: {
         title: 'Scrolling',
         ahead: 'Lines below',

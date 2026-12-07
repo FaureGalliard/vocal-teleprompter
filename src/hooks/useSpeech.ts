@@ -33,8 +33,10 @@ export function useSpeech({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [model.installed])
 
+    const classic = settings.readingMode === 'classic'
     const session = useListeningSession({
         speechModel: model,
+        needsModel: !classic,
         countdownSeconds: settings.countdownSeconds,
         onStart,
     })
@@ -44,7 +46,8 @@ export function useSpeech({
         deviceId: activeMic,
         vocabulary: script.words,
         onTranscript: script.processTranscript,
-        enabled: running,
+        // The microphone stays closed in classic mode
+        enabled: running && !classic,
     })
     const pace = usePace({
         running,
@@ -52,6 +55,7 @@ export function useSpeech({
         spokenWords: script.currentWordIndex + 1,
         totalWords: script.words.length,
         targetMinutes: settings.targetMinutes,
+        fixedWpm: classic ? settings.classicSpeed : null,
     })
 
     return { microphones, refreshMicrophones, activeMic, model, session, recognition, pace }

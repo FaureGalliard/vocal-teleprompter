@@ -179,6 +179,20 @@ export const ko: Messages = {
         waiting: '음성 모델을 기다리는 중…',
     },
 
+    classic: {
+        title: '읽기 모드',
+        voice: '내 목소리 따라가기',
+        classic: '일정한 속도로 스크롤',
+        voiceHint: '소리 내어 읽으면 텍스트가 따라 움직입니다',
+        classicHint: '마이크 없이 정한 속도로 텍스트가 저절로 스크롤됩니다',
+        speed: '속도',
+        speedHint: '스크롤 속도 (창에서 ↑ ↓)',
+        faster: '빠르게',
+        slower: '느리게',
+        modeVoice: '목소리를 따라감 · 클릭하면 일정한 속도로 스크롤',
+        modeClassic: '일정한 속도로 스크롤 · 클릭하면 목소리를 따라감',
+    },
+
     scrolling: {
         title: '스크롤',
         ahead: '아래 줄 유지',

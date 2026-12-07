@@ -1,4 +1,5 @@
-import { Hourglass, MoveVertical, ScanLine, Timer } from 'lucide-react'
+import { Gauge, Hourglass, MoveVertical, ScanLine, Timer } from 'lucide-react'
+import { CLASSIC_SPEED, type ReadingMode } from '../lib/classic'
 import { useT } from '../i18n'
 import type { Settings } from '../hooks/useSettings'
 import Switch from './Switch'
@@ -6,8 +7,39 @@ import { Row, selectClass } from './SettingsRows'
 
 const COUNTDOWN_OPTIONS = [0, 3, 5, 10]
 
-// The Reading section of the settings: how the script scrolls, the reading
-// line, the countdown and the target duration
+// Two to three choices side by side, the chosen one filled
+function Choice<T extends string>({
+    options,
+    value,
+    label,
+    onChange,
+}: {
+    options: readonly T[]
+    value: T
+    label: (option: T) => string
+    onChange: (option: T) => void
+}) {
+    return (
+        <div className="flex gap-1 pl-[26px]">
+            {options.map((option) => (
+                <button
+                    key={option}
+                    onClick={() => onChange(option)}
+                    className={`flex-1 h-6 rounded-md text-[10px] transition-colors ${
+                        value === option
+                            ? 'bg-[#445ade] text-white'
+                            : 'bg-white/10 text-white/70 hover:bg-white/20'
+                    }`}>
+                    {label(option)}
+                </button>
+            ))}
+        </div>
+    )
+}
+
+// The Reading section of the settings: following the voice or scrolling at
+// a steady speed, how the script scrolls, the reading line, the countdown
+// and the target duration
 export default function ReadingSettings({ settings }: { settings: Settings }) {
     const {
         scrolling,
@@ -19,9 +51,49 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
         setTargetMinutes: onTargetMinutesChange,
     } = settings
     const onToggleReadingLine = () => settings.setReadingLine((v) => !v)
+    const { readingMode, classicSpeed } = settings
     const t = useT()
     return (
         <>
+            <div className="px-4 py-2.5 flex flex-col gap-2">
+                <div className="flex items-center gap-3">
+                    <span className="text-white/50 flex-shrink-0">
+                        <Gauge size={14} />
+                    </span>
+                    <div className="flex-1 min-w-0">
+                        <div className="text-[11px] text-white">{t.classic.title}</div>
+                        <div className="text-[10px] text-white/40 leading-snug">
+                            {readingMode === 'classic'
+                                ? t.classic.classicHint
+                                : t.classic.voiceHint}
+                        </div>
+                    </div>
+                </div>
+                <Choice<ReadingMode>
+                    options={['voice', 'classic']}
+                    value={readingMode}
+                    label={(mode) => t.classic[mode]}
+                    onChange={settings.setReadingMode}
+                />
+                {readingMode === 'classic' && (
+                    <label className="flex flex-col gap-1 pl-[26px] text-[10px] text-white/60">
+                        <span className="flex justify-between">
+                            {t.classic.speed}
+                            <span className="tabular-nums">{t.pace.wpm(classicSpeed)}</span>
+                        </span>
+                        <input
+                            type="range"
+                            min={CLASSIC_SPEED.min}
+                            max={CLASSIC_SPEED.max}
+                            step={CLASSIC_SPEED.step}
+                            value={classicSpeed}
+                            onChange={(e) => settings.setClassicSpeed(Number(e.target.value))}
+                            className="accent-[#445ade]"
+                        />
+                    </label>
+                )}
+            </div>
+
             <div className="px-4 py-2.5 flex flex-col gap-2">
                 <div className="flex items-center gap-3">
                     <span className="text-white/50 flex-shrink-0">
@@ -36,36 +108,31 @@ export default function ReadingSettings({ settings }: { settings: Settings }) {
                         </div>
                     </div>
                 </div>
-                <div className="flex gap-1 pl-[26px]">
-                    {(['ahead', 'fixed'] as const).map((mode) => (
-                        <button
-                            key={mode}
-                            onClick={() => onScrollingChange({ ...scrolling, mode })}
-                            className={`flex-1 h-6 rounded-md text-[10px] transition-colors ${
-                                scrolling.mode === mode
-                                    ? 'bg-[#445ade] text-white'
-                                    : 'bg-white/10 text-white/70 hover:bg-white/20'
-                            }`}>
-                            {t.scrolling[mode]}
-                        </button>
-                    ))}
-                </div>
+                <Choice
+                    options={['ahead', 'fixed'] as const}
+                    value={scrolling.mode}
+                    label={(mode) => t.scrolling[mode]}
+                    onChange={(mode) => onScrollingChange({ ...scrolling, mode })}
+                />
                 {scrolling.mode === 'ahead' ? (
-                    <label className="flex items-center justify-between pl-[26px] text-[10px] text-white/60">
-                        {t.scrolling.linesBelow}
-                        <input
-                            type="number"
-                            min={1}
-                            max={6}
-                            value={scrolling.linesBelow}
-                            onChange={(e) => {
-                                const linesBelow = parseInt(e.target.value)
-                                if (linesBelow >= 1 && linesBelow <= 6)
-                                    onScrollingChange({ ...scrolling, linesBelow })
-                            }}
-                            className="w-10 h-6 rounded-md bg-white/10 text-center text-[11px] text-white tabular-nums focus:outline-none"
-                        />
-                    </label>
+                    // Classic mode reads at the top, with the rest below
+                    readingMode !== 'classic' && (
+                        <label className="flex items-center justify-between pl-[26px] text-[10px] text-white/60">
+                            {t.scrolling.linesBelow}
+                            <input
+                                type="number"
+                                min={1}
+                                max={6}
+                                value={scrolling.linesBelow}
+                                onChange={(e) => {
+                                    const linesBelow = parseInt(e.target.value)
+                                    if (linesBelow >= 1 && linesBelow <= 6)
+                                        onScrollingChange({ ...scrolling, linesBelow })
+                                }}
+                                className="w-10 h-6 rounded-md bg-white/10 text-center text-[11px] text-white tabular-nums focus:outline-none"
+                            />
+                        </label>
+                    )
                 ) : (
                     <label className="flex flex-col gap-1 pl-[26px] text-[10px] text-white/60">
                         <span className="flex justify-between">

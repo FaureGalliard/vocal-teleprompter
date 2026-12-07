@@ -172,6 +172,20 @@ export const zh: Messages = {
         waiting: '正在等待语音模型…',
     },
 
+    classic: {
+        title: '阅读模式',
+        voice: '跟随我的声音',
+        classic: '匀速滚动',
+        voiceHint: '朗读时文本随之前进',
+        classicHint: '文本按设定的速度自动滚动，无需麦克风',
+        speed: '速度',
+        speedHint: '滚动速度（在窗口中按 ↑ ↓）',
+        faster: '更快',
+        slower: '更慢',
+        modeVoice: '跟随你的声音 · 点击切换为匀速滚动',
+        modeClassic: '匀速滚动 · 点击切换为跟随声音',
+    },
+
     scrolling: {
         title: '滚动',
         ahead: '保留下方行',

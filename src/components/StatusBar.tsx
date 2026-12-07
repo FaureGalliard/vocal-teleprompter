@@ -1,7 +1,17 @@
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Mic, MousePointerClick, Timer } from 'lucide-react'
+import {
+    ChevronLeft,
+    ChevronRight,
+    Gauge,
+    Mic,
+    Minus,
+    MousePointerClick,
+    Plus,
+    Timer,
+} from 'lucide-react'
 import { useT } from '../i18n'
 import { formatDuration, type PaceStatus } from '../hooks/usePace'
+import { CLASSIC_SPEED } from '../lib/classic'
 
 interface StatusBarProps {
     bottom: number
@@ -22,6 +32,9 @@ interface StatusBarProps {
     error: string | null
     // Seconds left before listening starts
     countdown: number | null
+    // Words per minute in classic mode, null while following the voice
+    classicSpeed: number | null
+    onSpeed: (faster: 1 | -1) => void
 }
 
 const STATUS_COLOR: Record<PaceStatus, string> = {
@@ -56,6 +69,8 @@ export default function StatusBar({
     heard,
     error,
     countdown,
+    classicSpeed,
+    onSpeed,
 }: StatusBarProps) {
     const t = useT()
     const target = targetMinutes > 0 ? formatDuration(targetMinutes * 60000) : null
@@ -160,6 +175,30 @@ export default function StatusBar({
                     </div>
                 )}
 
+                {classicSpeed !== null && (
+                    // The speed, at hand while the text scrolls
+                    <div
+                        className={`${pill} pointer-events-auto tabular-nums`}
+                        title={t.classic.speedHint}>
+                        <button
+                            onClick={() => onSpeed(-1)}
+                            disabled={classicSpeed <= CLASSIC_SPEED.min}
+                            title={t.classic.slower}
+                            className={arrow}>
+                            <Minus size={11} />
+                        </button>
+                        <Gauge size={11} />
+                        <span className="px-0.5 text-white">{t.pace.wpm(classicSpeed)}</span>
+                        <button
+                            onClick={() => onSpeed(1)}
+                            disabled={classicSpeed >= CLASSIC_SPEED.max}
+                            title={t.classic.faster}
+                            className={arrow}>
+                            <Plus size={11} />
+                        </button>
+                    </div>
+                )}
+
                 {estimatedMs > 0 && (
                     <div className={`${pill} px-2.5 gap-1.5 tabular-nums`}>
                         <Timer size={11} />
@@ -169,7 +208,9 @@ export default function StatusBar({
                                     {formatDuration(elapsedMs)}
                                     {target && ` / ${target}`}
                                 </span>
-                                {wpm !== null && <span>· {t.pace.wpm(Math.round(wpm))}</span>}
+                                {wpm !== null && classicSpeed === null && (
+                                    <span>· {t.pace.wpm(Math.round(wpm))}</span>
+                                )}
                                 <span>· {t.pace.left(formatDuration(remainingMs))}</span>
                                 {status && (
                                     <span

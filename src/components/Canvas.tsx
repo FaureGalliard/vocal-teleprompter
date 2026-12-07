@@ -3,6 +3,7 @@ import type { Card, CardSegment } from '../lib/cards'
 import { FONTS, type Typography } from '../lib/typography'
 import type { Scrolling } from '../lib/scrolling'
 import { useFollowWord } from '../hooks/useFollowWord'
+import { useClassicScroll, type ClassicScroll } from '../hooks/useClassicScroll'
 import ReadingLine from './ReadingLine'
 import { PAINT_FADE, paintFrom } from '../lib/wordPaint'
 import { useBackdropPaint } from '../hooks/useBackdropPaint'
@@ -42,6 +43,8 @@ interface CanvasProps {
     // Hold the current line at a fixed height, near a top-mounted camera
     readingLine: boolean
     scrolling: Scrolling
+    // Classic mode: the text scrolls on its own; null follows the voice
+    classic: ClassicScroll | null
     typography: Typography
     titleBarHeight: number
     // Room kept free at the bottom for the toolbar, when it sits over the text
@@ -68,6 +71,7 @@ export default function Canvas({
     seen,
     readingLine,
     scrolling,
+    classic,
     typography,
     titleBarHeight,
     bottomInset,
@@ -109,7 +113,15 @@ export default function Canvas({
         scrolling,
         lineHeight: fontSize * typography.lineHeight,
         position: `${currentWordIndex}:${heard}`,
+        enabled: !classic,
     })
+    useClassicScroll(
+        containerRef,
+        isEditing ? null : classic,
+        currentWordIndex,
+        fontSize * typography.lineHeight,
+    )
+    const classicRunning = classic?.running ?? false
 
     let prevWord = -1
     // Words just read stay almost as bright, so the speaker can glance back
@@ -124,6 +136,9 @@ export default function Canvas({
     // The reading line marks where fixed scrolling holds the current line
     const showReadingLine = readingLine && scrolling.mode === 'fixed'
     const readingLineAt = scrolling.anchor
+    // The text starts on the reading line, and can scroll all of itself
+    // past it: with the line shown, and always in classic mode
+    const startsOnLine = showReadingLine || (classic !== null && scrolling.mode === 'fixed')
     // Shared by the prompter text and the editor so editing looks the same
     const textStyle: React.CSSProperties = {
         fontFamily: FONTS[typography.font],
@@ -159,7 +174,8 @@ export default function Canvas({
         // Only a word actually heard gets the highlight; after a manual move
         // the next word to read is just underlined
         const isCurrentWord = heard && i === currentWordIndex
-        const isNextWord = !heard && i === currentWordIndex + 1
+        // While classic mode scrolls, the reading line is the marker
+        const isNextWord = !heard && !classicRunning && i === currentWordIndex + 1
         const isPast = i < currentWordIndex || (!heard && i === currentWordIndex)
         const isNearby = i > currentWordIndex && i <= currentWordIndex + 8
         // The word reading continues from; clicking it again edits there
@@ -176,6 +192,7 @@ export default function Canvas({
                           : null
                 }
                 data-at={segment.offset}
+                data-word={i}
                 onClick={() => (editsOnClick ? onEditAt(segment.offset) : onContinueFrom(i))}
                 className={editsOnClick ? 'cursor-text' : 'cursor-pointer'}
                 style={{
@@ -242,14 +259,16 @@ export default function Canvas({
                     }}
                     // Start the text on the reading line and leave room to bring
                     // the last lines up to it
-                    style={
-                        showReadingLine
-                            ? {
-                                  paddingTop: `calc((var(--frame-h) - ${top + bottom}px) * ${readingLineAt} - ${fontSize}px)`,
-                                  paddingBottom: 'calc(var(--frame-h) * 0.6)',
-                              }
-                            : undefined
-                    }>
+                    style={{
+                        paddingTop: startsOnLine
+                            ? `calc((var(--frame-h) - ${top + bottom}px) * ${readingLineAt} - ${fontSize}px)`
+                            : undefined,
+                        paddingBottom: classic
+                            ? 'var(--frame-h)'
+                            : startsOnLine
+                              ? 'calc(var(--frame-h) * 0.6)'
+                              : undefined,
+                    }}>
                     {isEditing ? (
                         <ScriptEditor
                             editorRef={editorRef}

@@ -28,6 +28,8 @@ import { useTour } from './hooks/useTour'
 import { useTextColors } from './hooks/useTextColors'
 import { clearPersistentState } from './hooks/usePersistentState'
 import { LANGUAGES } from './constants/languages'
+import { useClassicMode } from './hooks/useClassicMode'
+import { useAdjusting } from './hooks/useAdjusting'
 import { I18nProvider, UI_LANGUAGES, getMessages } from './i18n'
 
 function App() {
@@ -38,7 +40,7 @@ function App() {
     const { content, currentWordIndex, currentCard } = script
     const [toolbarVisible, setToolbarVisible] = useState(false)
     const [titleBarHeight, setTitleBarHeight] = useState(0)
-    const [isAdjusting, setIsAdjusting] = useState(false)
+    const { isAdjusting, startAdjusting } = useAdjusting()
     const [isEditing, setIsEditing] = useState(false)
     const [editCaret, setEditCaret] = useState<number | null>(null)
     const [recordingShortcut, setRecordingShortcut] = useState(false)
@@ -50,6 +52,8 @@ function App() {
     const { session, pace, activeMic, model: speechModel } = speech
     const { isSpeechActive, isPaused, countdown } = session
     const { listening: isRecognizing, error, heard: heardText } = speech.recognition
+
+    const { classicMode, classic, changeSpeed } = useClassicMode(settings, session, script)
 
     // Listening and editing exclude each other: the script must hold still
     const editAt = (caret: number | null) => {
@@ -114,6 +118,7 @@ function App() {
         onMove: (words) => script.jumpTo(currentWordIndex + words),
         onPage: script.page,
         onTextSize: (change) => settings.setFontSize((v) => Math.max(6, Math.min(200, v + change))),
+        onSpeed: classicMode ? changeSpeed : undefined,
     })
 
     useLayoutEffect(() => {
@@ -131,17 +136,6 @@ function App() {
             session.stopListening()
             script.reset()
         } else session.startListening()
-    }
-
-    const handleAdjustStart = () => {
-        setIsAdjusting(true)
-        const onUp = () => {
-            setIsAdjusting(false)
-            window.removeEventListener('mouseup', onUp)
-            window.removeEventListener('touchend', onUp)
-        }
-        window.addEventListener('mouseup', onUp)
-        window.addEventListener('touchend', onUp)
     }
 
     const colors = useTextColors(settings, isEditing)
@@ -219,6 +213,7 @@ function App() {
                         seen={colors.seen}
                         readingLine={settings.readingLine}
                         scrolling={settings.scrolling}
+                        classic={classic}
                         typography={settings.typography}
                         titleBarHeight={titleBarRoom}
                         bottomInset={bottomInset}
@@ -259,6 +254,8 @@ function App() {
                             heard={isSpeechActive && !isPaused ? heardText : ''}
                             error={error ? (t.errors[error] ?? error) : null}
                             countdown={countdown}
+                            classicSpeed={classicMode ? settings.classicSpeed : null}
+                            onSpeed={changeSpeed}
                         />
                     )}
                 </Frame>
@@ -291,7 +288,7 @@ function App() {
                         appearance={
                             <AppearancePanel
                                 settings={settings}
-                                onAdjustStart={handleAdjustStart}
+                                onAdjustStart={startAdjusting}
                             />
                         }
                         settingsPanel={

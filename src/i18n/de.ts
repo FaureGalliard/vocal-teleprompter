@@ -181,6 +181,20 @@ export const de: Messages = {
         waiting: 'Warte auf das Sprachmodell…',
     },
 
+    classic: {
+        title: 'Lesemodus',
+        voice: 'Meiner Stimme folgen',
+        classic: 'Gleichmäßiger Lauf',
+        voiceHint: 'Der Text bewegt sich, während Sie ihn vorlesen',
+        classicHint: 'Der Text läuft von selbst im gewählten Tempo, ohne Mikrofon',
+        speed: 'Tempo',
+        speedHint: 'Lauftempo (↑ ↓ im Fenster)',
+        faster: 'Schneller',
+        slower: 'Langsamer',
+        modeVoice: 'Folgt Ihrer Stimme · klicken für gleichmäßigen Lauf',
+        modeClassic: 'Gleichmäßiger Lauf · klicken, um Ihrer Stimme zu folgen',
+    },
+
     scrolling: {
         title: 'Bildlauf',
         ahead: 'Zeilen darunter',
