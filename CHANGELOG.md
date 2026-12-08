@@ -4,6 +4,12 @@ What's new in each version of Vocal Teleprompter, latest first. The full notes a
 [docs/releases](docs/releases), and the downloads on the
 [Releases](https://github.com/FaureGalliard/vocal-teleprompter/releases) page.
 
+## 1.9.0 (2026-12-07)
+
+Vocal Teleprompter on the Mac, Apple silicon and Intel, with everything the other systems
+have, hiding from screen sharing included.
+[Full notes](docs/releases/v1.9.0.md)
+
 ## 1.8.0 (2026-12-06)
 
 Classic mode: the script scrolls on its own, with no microphone, taking as long as you set.

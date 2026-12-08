@@ -8,17 +8,18 @@
 
 The script moves as you speak and waits when you pause. Keep it over your slides or right
 under your webcam, and hide it from screen sharing if you want. Free, open source, and it
-runs offline, on Windows and Linux.
+runs offline, on Windows, macOS and Linux.
 
 [![Download](https://img.shields.io/github/v/release/FaureGalliard/vocal-teleprompter?label=download&color=445ade)](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/FaureGalliard/vocal-teleprompter/total?color=445ade)](https://github.com/FaureGalliard/vocal-teleprompter/releases)
 [![Stars](https://img.shields.io/github/stars/FaureGalliard/vocal-teleprompter?style=flat&color=facc15)](https://github.com/FaureGalliard/vocal-teleprompter/stargazers)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
+![macOS](https://img.shields.io/badge/macOS-11%2B-555555)
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb%20%7C%20rpm-f6ad1b)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/FaureGalliard)
 
-## ⬇️ Download for [Windows](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter-Setup.exe) · [Linux](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage)
+## ⬇️ Download for [Windows](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter-Setup.exe) · [macOS](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.dmg) · [Linux](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage)
 
 Version **1.8.0** · [What's new](CHANGELOG.md)
 
@@ -57,7 +58,7 @@ behind it. You never pick a color or hunt for an empty corner.
 
 ## 🕶️ Your audience never sees it
 
-Share your screen and only your slides go out. On Windows, Zoom, Google Meet, Teams, OBS,
+Share your screen and only your slides go out. On Windows and macOS, Zoom, Google Meet, Teams, OBS,
 Discord and screenshots leave the prompter out, while you keep reading from it, right under
 your webcam. On Linux, Wayland lets only the desktop hide a window, so on GNOME the
 prompter's own Shell extension does it (see Download).
@@ -114,6 +115,11 @@ page.
 > **Windows SmartScreen** may warn you because the installer is not code-signed yet:
 > **More info → Run anyway**. The source is all here.
 
+**macOS** (11 Big Sur or later, Apple silicon or Intel): the
+[disk image](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.dmg). Open it and drag the app to Applications. It
+is not notarized by Apple yet, so the first time macOS stops it: **System Settings →
+Privacy & Security → Open Anyway**. Then allow the microphone.
+
 **Linux:** the [AppImage](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest/download/VocalTeleprompter.AppImage),
 or the `.deb` or `.rpm` from the
 [Releases](https://github.com/FaureGalliard/vocal-teleprompter/releases/latest) page. On
@@ -121,11 +127,10 @@ GNOME, also install the extension from the same release, which lets the prompter
 behind its window and hide from screen sharing; the
 [extension's README](linux/gnome-shell-extension/README.md) says how.
 
-macOS is next, see the roadmap. What's new in each version: the [changelog](CHANGELOG.md).
+What's new in each version: the [changelog](CHANGELOG.md).
 
 ## 🗺️ Roadmap
 
-- 🍎 **macOS**
 - 🐧 **Linux** on the AUR and Flathub
 - 🪟 **winget** and the **Microsoft Store**
 - 🎨 **A fresh look** for the interface
