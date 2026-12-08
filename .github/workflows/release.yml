@@ -1,7 +1,7 @@
 name: Release
 
-# Pushing a version tag (v1.2.0) builds the Windows installers and the Linux
-# packages, signs the updater artifacts and opens a draft release with them and latest.json.
+# Pushing a version tag (v1.2.0) builds the Windows installers, the Linux
+# packages and the macOS app (one for Apple silicon and Intel alike), signs the updater artifacts and opens a draft release with them and latest.json.
 # Publishing the draft is what makes installed apps see the update.
 on:
   push:
@@ -22,7 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04]
+        include:
+          - os: windows-latest
+          - os: ubuntu-22.04
+          - os: macos-latest
+            args: --target universal-apple-darwin
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +48,9 @@ jobs:
           cache: pnpm
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          # Both Mac chips, joined into one app
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
         with:
@@ -62,6 +69,7 @@ jobs:
           releaseBody: See the release notes below.
           releaseDraft: true
           prerelease: false
+          args: ${{ matrix.args }}
 
       # Same installer under a name that never changes, so a plain link to
       # releases/latest/download/VocalTeleprompter-Setup.exe always works
@@ -73,6 +81,14 @@ jobs:
         run: |
           cp src-tauri/target/release/bundle/nsis/*-setup.exe VocalTeleprompter-Setup.exe
           gh release upload "${{ github.ref_name }}" VocalTeleprompter-Setup.exe --clobber
+
+      - name: Upload the macOS disk image with a fixed name
+        if: runner.os == 'macOS'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg VocalTeleprompter.dmg
+          gh release upload "${{ github.ref_name }}" VocalTeleprompter.dmg --clobber
 
       - name: Upload AppImage with a fixed name
         if: runner.os == 'Linux'
