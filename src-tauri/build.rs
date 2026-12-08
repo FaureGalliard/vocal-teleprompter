@@ -23,7 +23,12 @@ mod vosk {
 
     /// The release folder for the target system, the file the linker needs
     /// from it and the libraries the app loads at run time
-    fn release() -> (&'static str, &'static str, &'static str, &'static [&'static str]) {
+    fn release() -> (
+        &'static str,
+        &'static str,
+        &'static str,
+        &'static [&'static str],
+    ) {
         let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap();
         let arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
         match (os.as_str(), arch.as_str()) {
